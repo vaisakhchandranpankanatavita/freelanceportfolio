@@ -34,8 +34,11 @@ function PubList({ items }: { items: Pub[] }) {
     <ol className="pubs">
       {items.map(p => (
         <li key={p.title}>
-          <p className="pt">{p.href ? <Ext href={p.href}>{p.title}</Ext> : p.title}</p>
-          <p className="pm"><i>{p.venue}</i>. {p.detail}. {p.date}.</p>
+          <span className="py">{p.date.match(/\d{4}/)?.[0]}</span>
+          <div>
+            <p className="pt">{p.href ? <Ext href={p.href}>{p.title}</Ext> : p.title}</p>
+            <p className="pm"><i>{p.venue}</i>. {p.detail}. {p.date}.</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -54,6 +57,7 @@ function Bio() {
             disability are represented in literature and media, at eugenics and trauma, and at how English is taught
             and how classrooms can include every learner.
           </p>
+          <p className="facts">{ARTICLES.length + CHAPTERS.length + CONFERENCE_PAPERS.length} papers and chapters · {PATENTS.length} patents · {TALKS.length} talks since 2019</p>
           <p className="links">
             <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV</a>
             {PROFILES.slice(0, 3).map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}
@@ -68,7 +72,11 @@ function Bio() {
         </Row>
         <Row label="Research areas">
           <ul className="plain">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
-          <p className="soft">Fifteen peer-reviewed papers and chapters, two granted patents and conference papers in Oman, India, Bahrain and the UAE. <a href="#/publications">See publications</a>.</p>
+          <p className="soft">Fifteen papers, chapters and conference papers, two patents, and talks in Oman, India, Bahrain and the UAE. <a href="#/publications">See publications</a>.</p>
+        </Row>
+        <Row label="Recent publications">
+          <PubList items={[...ARTICLES.slice(0, 3)]} />
+          <p className="more"><a href="#/publications">All publications</a></p>
         </Row>
         <Row label="Education">
           <ul className="edu">
@@ -106,7 +114,7 @@ function Publications() {
         <Row label="Student collaborations">
           <p className="soft lead-in">Papers written with students at Al Bayan College, and creative writing magazines produced under supervision.</p>
           <ol className="pubs">
-            {STUDENT_WORK.map(s => <li key={s.title}><p className="pt"><Ext href={s.href}>{s.title}</Ext></p><p className="pm">{s.detail}.</p></li>)}
+            {STUDENT_WORK.map(s => <li key={s.title} className="flat"><p className="pt"><Ext href={s.href}>{s.title}</Ext></p><p className="pm">{s.detail}.</p></li>)}
           </ol>
           <ul className="edu mags">{MAGAZINES.map(m => <li key={m.title}><span className="yr">{m.year}</span><span><i>{m.title}</i>, creative writing magazine</span></li>)}</ul>
         </Row>
@@ -193,14 +201,14 @@ export default function App() {
           {ROUTES.map(r => <a key={r.id} href={r.hash} className={route === r.id ? 'on' : ''} aria-current={route === r.id ? 'page' : undefined}>{r.label}</a>)}
         </nav>
       </header>
-      <main>
+      <main key={route}>
         {route === 'bio' && <Bio />}
         {route === 'publications' && <Publications />}
         {route === 'talks' && <Talks />}
         {route === 'teaching' && <Teaching />}
         {route === 'contact' && <Contact />}
       </main>
-      <footer><span>{NAME}</span><span>{BASE}</span></footer>
+      <footer><span>{NAME}, {BASE}</span><span className="fl"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href="#/contact">Contact</a></span></footer>
     </div>
   )
 }
