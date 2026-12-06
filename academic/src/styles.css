@@ -359,3 +359,18 @@ img{max-width:100%}
   :root{--yrw:68px;--yrgap:12px}
   .pubs>li:not(.flat),.edu li{grid-template-columns:var(--yrw) minmax(0,1fr);gap:0 var(--yrgap)}
 }
+
+/* ---- alignment lines: label | year | text — every section's text starts on the same line ---- */
+.row h2{display:block}
+@media (min-width:821px){
+  :root{--yrw:136px;--yrgap:20px;--ind:calc(var(--yrw) + var(--yrgap))}
+  .row-body>*:not(.edu):not(.pubs):not(.skills){margin-left:var(--ind)}
+  .pubs>li.flat{margin-left:var(--ind)}
+  .skills li{grid-template-columns:var(--yrw) minmax(0,1fr);gap:4px var(--yrgap)}
+}
+/* phones: year sits above its entry, so all text shares one left edge */
+@media (max-width:820px){
+  .pubs>li:not(.flat),.edu li{display:block}
+  .py,.edu .yr{display:block;padding-top:0;margin-bottom:3px}
+  .edu li{padding:9px 0}
+}
