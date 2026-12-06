@@ -396,7 +396,7 @@ function LinkModal() {
 export default function App() {
   const route = useRoute()
   const [splash, setSplash] = useState(() => {
-    try { if (sessionStorage.getItem('dh-splash') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; sessionStorage.setItem('dh-splash', '1') } catch { /* ignore */ }
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false } catch { /* ignore */ }
     return true
   })
   useSmooth()
