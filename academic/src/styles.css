@@ -299,3 +299,20 @@ main{padding-top:clamp(24px,3.5vw,48px)}
 main,.row-body,.row-body *{overflow-wrap:anywhere;min-width:0}
 .portrait{border-bottom:0!important}
 .shell{overflow-x:clip}
+
+/* icons */
+.ic{flex:none;vertical-align:-3px}
+.pl{display:inline-flex;align-items:center;gap:8px;text-decoration:none!important;background:none!important}
+.pl .ic:last-child:not(:first-child){opacity:.55;margin-left:-2px;transition:transform .35s cubic-bezier(.22,.7,.2,1),opacity .3s}
+a.pl:hover .ic:last-child:not(:first-child){transform:translate(2px,-2px);opacity:1}
+a.pl{border-bottom:1px solid rgba(14,14,16,.45);padding-bottom:3px}
+a.pl:hover{border-bottom-color:var(--rose)}
+.pl.big{font:500 clamp(20px,2.4vw,30px)/1.2 var(--head);letter-spacing:-.02em;border:0!important;gap:12px}
+.pl.big .ic{color:var(--sage)}
+.interests li{display:flex;align-items:center;gap:10px}
+.interests li .ic{color:var(--sage);opacity:.95}
+.interests li:nth-child(4n+2) .ic{color:var(--blue)}.interests li:nth-child(4n+3) .ic{color:var(--rose)}.interests li:nth-child(4n) .ic{color:var(--sand)}
+.card dt{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}.card dt .ic{margin-top:1px}
+.card div{grid-template-columns:104px 1fr}
+.pico{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid #0E0E10;margin-bottom:22px}
+.links{gap:10px 26px}

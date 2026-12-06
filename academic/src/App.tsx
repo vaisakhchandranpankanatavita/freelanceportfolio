@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
+import { Icon, INTEREST_ICON, PROFILE_ICON } from './icons'
 import portrait from './assets/portrait.png'
 import {
   NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
@@ -24,6 +25,10 @@ function useRoute(): Id {
 
 const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer">{children}</a>
+)
+
+const PLink = ({ label, href }: { label: string; href: string }) => (
+  <a className="pl" href={href} target="_blank" rel="noreferrer"><Icon name={PROFILE_ICON[label] ?? 'out'} size={16} />{label}<Icon name="out" size={12} /></a>
 )
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -57,19 +62,19 @@ function Bio() {
             I research how autism and disability are represented in literature and media, and how English can be taught inclusively. I teach English literature at Al Bayan College, Muscat, Oman.
           </p>
           <p className="ilabel">Research interests</p>
-          <ul className="interests" aria-label="Research interests">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
+          <ul className="interests" aria-label="Research interests">{INTERESTS.map(i => <li key={i}><Icon name={INTEREST_ICON[i]} size={17} />{i}</li>)}</ul>
           <p className="facts">{ARTICLES.length + CHAPTERS.length + CONFERENCE_PAPERS.length} papers and chapters · {PATENTS.length} patents · {TALKS.length} talks since 2019</p>
           <p className="links">
-            <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV</a>
-            {PROFILES.slice(0, 3).map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}
+            <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf" className="pl"><Icon name="download" size={16} />Download CV</a>
+            {PROFILES.slice(0, 3).map(p => <PLink key={p.label} {...p} />)}
           </p>
         </div>
         <aside className="side">
           <figure className="portrait"><img data-speed="0.07" src={portrait} alt={`Portrait of ${NAME}`} /></figure>
           <dl className="card">
-            <div><dt>Position</dt><dd>Lecturer in English literature, Al Bayan College</dd></div>
-            <div><dt>Based in</dt><dd>{BASE}</dd></div>
-            <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+            <div><dt><Icon name="cap" size={15} />Position</dt><dd>Lecturer in English literature, Al Bayan College</dd></div>
+            <div><dt><Icon name="pin" size={15} />Based in</dt><dd>{BASE}</dd></div>
+            <div><dt><Icon name="mail" size={15} />Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
           </dl>
         </aside>
       </section>
@@ -119,7 +124,7 @@ function Bio() {
 function Publications() {
   return (
     <>
-      <PageHead title="Selected publications" lead="Journal articles, book chapters, conference papers and patents, newest first within each group." />
+      <PageHead icon="book" title="Selected publications" lead="Journal articles, book chapters, conference papers and patents, newest first within each group." />
       <div className="rows">
         <Row label={`Book chapters (${CHAPTERS.length})`}><PubList items={CHAPTERS} /></Row>
         <Row label={`Conference papers (${CONFERENCE_PAPERS.length})`}><PubList items={CONFERENCE_PAPERS} /></Row>
@@ -133,7 +138,7 @@ function Publications() {
           <ul className="edu mags">{MAGAZINES.map(m => <li key={m.title}><span className="yr">{m.year}</span><span><i>{m.title}</i>, creative writing magazine</span></li>)}</ul>
         </Row>
         <Row label="Profiles">
-          <p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p>
+          <p className="links tight">{PROFILES.map(p => <PLink key={p.label} {...p} />)}</p>
         </Row>
       </div>
     </>
@@ -144,7 +149,7 @@ function Talks() {
   const years = Array.from(new Set(TALKS.map(t => t.year)))
   return (
     <>
-      <PageHead title="Talks" lead="Papers presented and conferences attended, from 2019 to 2025." />
+      <PageHead icon="mic" title="Talks" lead="Papers presented and conferences attended, from 2019 to 2025." />
       <div className="rows">
         {years.map(y => (
           <Row key={y} label={y}>
@@ -167,7 +172,7 @@ function Teaching() {
   const T = TEACHING
   return (
     <>
-      <PageHead title="Teaching" lead="English language and literature, writing support and inclusive practice in higher education." />
+      <PageHead icon="cap" title="Teaching" lead="English language and literature, writing support and inclusive practice in higher education." />
       <div className="rows">
         <Row label="Current position">
           <p><b>{T.position.title}</b>, {T.position.where}. {T.position.when}.</p>
@@ -192,23 +197,23 @@ function Teaching() {
 function Contact() {
   return (
     <>
-      <PageHead title="Contact" lead={`Based in ${BASE}. Happy to hear from researchers, editors and students.`} />
+      <PageHead icon="mail" title="Contact" lead={`Based in ${BASE}. Happy to hear from researchers, editors and students.`} />
       <div className="rows">
-        <Row label="Email"><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></Row>
-        <Row label="Phone"><p>{PHONE}</p></Row>
+        <Row label="Email"><p><a className="pl big" href={`mailto:${EMAIL}`}><Icon name="mail" size={20} />{EMAIL}</a></p></Row>
+        <Row label="Phone"><p className="pl big"><Icon name="phone" size={20} />{PHONE}</p></Row>
         <Row label="Profiles">
-          <p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p>
-          <p className="soft">Scopus author ID {SCOPUS_ID}</p>
+          <p className="links tight">{PROFILES.map(p => <PLink key={p.label} {...p} />)}</p>
+          <p className="soft pl"><Icon name="scopus" size={16} />Scopus author ID {SCOPUS_ID}</p>
         </Row>
-        <Row label="Languages"><p>{LANGUAGES.join(', ')}</p></Row>
-        <Row label="CV"><p><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV (PDF)</a></p></Row>
+        <Row label="Languages"><p className="pl"><Icon name="langs" size={18} />{LANGUAGES.join(', ')}</p></Row>
+        <Row label="CV"><p><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf" className="pl"><Icon name="download" size={16} />Download CV (PDF)</a></p></Row>
       </div>
     </>
   )
 }
 
-function PageHead({ title, lead }: { title: string; lead: string }) {
-  return <header className="phead"><h1>{title}</h1><p className="lede sm">{lead}</p></header>
+function PageHead({ title, lead, icon }: { title: string; lead: string; icon?: string }) {
+  return <header className="phead">{icon && <span className="pico"><Icon name={icon} size={26} /></span>}<h1>{title}</h1><p className="lede sm">{lead}</p></header>
 }
 
 function Splash({ onDone }: { onDone: () => void }) {
