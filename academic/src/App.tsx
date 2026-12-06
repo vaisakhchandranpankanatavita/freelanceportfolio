@@ -1,0 +1,206 @@
+import { useEffect, useState } from 'react'
+import portrait from './assets/portrait.png'
+import {
+  NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
+  CHAPTERS, CONFERENCE_PAPERS, ARTICLES, PATENTS, BOOKS, STUDENT_WORK, MAGAZINES, TALKS, TEACHING, type Pub,
+} from './data'
+
+type Id = (typeof ROUTES)[number]['id']
+
+function useRoute(): Id {
+  const read = (): Id => {
+    const h = window.location.hash.replace(/^#\/?/, '')
+    return (ROUTES.find(r => r.id === h)?.id ?? 'bio') as Id
+  }
+  const [r, setR] = useState<Id>(read)
+  useEffect(() => {
+    const on = () => { setR(read()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  return r
+}
+
+const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer">{children}</a>
+)
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return <section className="row"><h2>{label}</h2><div className="row-body">{children}</div></section>
+}
+
+function PubList({ items }: { items: Pub[] }) {
+  return (
+    <ol className="pubs">
+      {items.map(p => (
+        <li key={p.title}>
+          <p className="pt">{p.href ? <Ext href={p.href}>{p.title}</Ext> : p.title}</p>
+          <p className="pm"><i>{p.venue}</i>. {p.detail}. {p.date}.</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Bio() {
+  return (
+    <>
+      <section className="intro">
+        <div className="intro-text">
+          <p className="kicker">English literature / disability studies / inclusive education</p>
+          <h1>{NAME}</h1>
+          <p className="lede">
+            I teach English literature at Al Bayan College in Muscat, Oman. My research looks at how autism and
+            disability are represented in literature and media, at eugenics and trauma, and at how English is taught
+            and how classrooms can include every learner.
+          </p>
+          <p className="links">
+            <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV</a>
+            {PROFILES.slice(0, 3).map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}
+          </p>
+        </div>
+        <figure className="portrait"><img src={portrait} alt={`Portrait of ${NAME}`} /></figure>
+      </section>
+
+      <div className="rows">
+        <Row label="Position">
+          <p>Lecturer in English literature, Al Bayan College, Halban, Muscat, since 2019. Coordinator of the General Requirement Unit, 2023–24. Editor of the college newsletter, <i>Bayan Post</i>.</p>
+        </Row>
+        <Row label="Research areas">
+          <ul className="plain">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
+          <p className="soft">Fifteen peer-reviewed papers and chapters, two granted patents and conference papers in Oman, India, Bahrain and the UAE. <a href="#/publications">See publications</a>.</p>
+        </Row>
+        <Row label="Education">
+          <ul className="edu">
+            {EDUCATION.map(e => (
+              <li key={e.what}>
+                <span className="yr">{e.when}</span>
+                <span><b>{e.what}</b>, {e.where}.{e.note ? <> <span className="soft">{e.note}.</span></> : null}</span>
+              </li>
+            ))}
+          </ul>
+        </Row>
+        <Row label="Recognition">
+          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.text}</span></li>)}</ul>
+        </Row>
+        <Row label="Books and anthologies">
+          <ul className="edu">{BOOKS.map(b => <li key={b.title}><span className="yr">{b.year}</span><span><i>{b.title}</i>. <span className="soft">{b.detail}.</span></span></li>)}</ul>
+        </Row>
+        <Row label="Memberships">
+          <ul className="plain stack">{MEMBERSHIPS.map(m => <li key={m}>{m}</li>)}</ul>
+        </Row>
+      </div>
+    </>
+  )
+}
+
+function Publications() {
+  return (
+    <>
+      <PageHead title="Selected publications" lead="Journal articles, book chapters, conference papers and patents, newest first within each group." />
+      <div className="rows">
+        <Row label={`Book chapters (${CHAPTERS.length})`}><PubList items={CHAPTERS} /></Row>
+        <Row label={`Conference papers (${CONFERENCE_PAPERS.length})`}><PubList items={CONFERENCE_PAPERS} /></Row>
+        <Row label={`Journal articles (${ARTICLES.length})`}><PubList items={ARTICLES} /></Row>
+        <Row label={`Patents (${PATENTS.length})`}><PubList items={PATENTS} /></Row>
+        <Row label="Student collaborations">
+          <p className="soft lead-in">Papers written with students at Al Bayan College, and creative writing magazines produced under supervision.</p>
+          <ol className="pubs">
+            {STUDENT_WORK.map(s => <li key={s.title}><p className="pt"><Ext href={s.href}>{s.title}</Ext></p><p className="pm">{s.detail}.</p></li>)}
+          </ol>
+          <ul className="edu mags">{MAGAZINES.map(m => <li key={m.title}><span className="yr">{m.year}</span><span><i>{m.title}</i>, creative writing magazine</span></li>)}</ul>
+        </Row>
+        <Row label="Profiles">
+          <p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p>
+        </Row>
+      </div>
+    </>
+  )
+}
+
+function Talks() {
+  const years = Array.from(new Set(TALKS.map(t => t.year)))
+  return (
+    <>
+      <PageHead title="Talks" lead="Papers presented and conferences attended, from 2019 to 2025." />
+      <div className="rows">
+        {years.map(y => (
+          <Row key={y} label={y}>
+            <ul className="talks">
+              {TALKS.filter(t => t.year === y).map(t => (
+                <li key={t.title + t.date}>
+                  <p className="pt">{t.title}</p>
+                  <p className="pm">{t.event}, {t.where}. {t.date}. <span className={`role ${t.role === 'Attended' ? 'dim' : ''}`}>{t.role}</span></p>
+                </li>
+              ))}
+            </ul>
+          </Row>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function Teaching() {
+  const T = TEACHING
+  return (
+    <>
+      <PageHead title="Teaching" lead="English language and literature, writing support and inclusive practice in higher education." />
+      <div className="rows">
+        <Row label="Current position">
+          <p><b>{T.position.title}</b>, {T.position.where}. {T.position.when}.</p>
+          <p className="soft">{T.coordinator}.</p>
+          <ul className="bul">{T.duties.map(d => <li key={d}>{d}</li>)}</ul>
+        </Row>
+        <Row label="Earlier roles">
+          <ul className="edu">{T.earlier.map(e => <li key={e.role}><span className="yr">{e.when}</span><span><b>{e.role}</b>, {e.where}.</span></li>)}</ul>
+        </Row>
+        <Row label="Training and certification">
+          <ul className="edu">{T.training.map(t => <li key={t.what}><span className="yr">{t.when || ' '}</span><span>{t.what}</span></li>)}</ul>
+        </Row>
+        <Row label="Platforms"><p>{T.tools}</p></Row>
+      </div>
+    </>
+  )
+}
+
+function Contact() {
+  return (
+    <>
+      <PageHead title="Contact" lead={`Based in ${BASE}. Happy to hear from researchers, editors and students.`} />
+      <div className="rows">
+        <Row label="Email"><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></Row>
+        <Row label="Phone"><p>{PHONE}</p></Row>
+        <Row label="Profiles"><p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p></Row>
+        <Row label="CV"><p><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV (PDF)</a></p></Row>
+      </div>
+    </>
+  )
+}
+
+function PageHead({ title, lead }: { title: string; lead: string }) {
+  return <header className="phead"><h1>{title}</h1><p className="lede sm">{lead}</p></header>
+}
+
+export default function App() {
+  const route = useRoute()
+  useEffect(() => { document.title = `${route === 'bio' ? NAME : ROUTES.find(r => r.id === route)!.label} · ${NAME}` }, [route])
+  return (
+    <div className="shell">
+      <header className="top">
+        <a className="mark" href="#/">{NAME}</a>
+        <nav aria-label="Primary">
+          {ROUTES.map(r => <a key={r.id} href={r.hash} className={route === r.id ? 'on' : ''} aria-current={route === r.id ? 'page' : undefined}>{r.label}</a>)}
+        </nav>
+      </header>
+      <main>
+        {route === 'bio' && <Bio />}
+        {route === 'publications' && <Publications />}
+        {route === 'talks' && <Talks />}
+        {route === 'teaching' && <Teaching />}
+        {route === 'contact' && <Contact />}
+      </main>
+      <footer><span>{NAME}</span><span>{BASE}</span></footer>
+    </div>
+  )
+}
