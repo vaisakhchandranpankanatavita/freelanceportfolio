@@ -662,3 +662,7 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 @keyframes sxBar{to{transform:scaleX(1)}}
 @keyframes sxFade{to{opacity:0;transform:translateY(-10px)}}
 @keyframes sxOut{to{transform:translateY(-100%)}}
+
+/* home name: heavier, tighter display typography */
+.intro-text h1{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.sx-name{font-weight:800;letter-spacing:-.03em}
