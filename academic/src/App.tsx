@@ -54,8 +54,9 @@ function Bio() {
           <p className="kicker">Academic Portfolio</p>
           <h1 data-speed="0.04">{NAME}</h1>
           <p className="lede" data-speed="0.025">
-            My research asks how autism and disability are represented in literature and media, how eugenics and trauma shape those stories, and how English can be taught in classrooms that include every learner. I teach English literature at Al Bayan College in Muscat, Oman.
+            I research how autism and disability are represented in literature and media, and how English can be taught inclusively. I teach English literature at Al Bayan College, Muscat, Oman.
           </p>
+          <p className="ilabel">Research interests</p>
           <ul className="interests" aria-label="Research interests">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
           <p className="facts">{ARTICLES.length + CHAPTERS.length + CONFERENCE_PAPERS.length} papers and chapters · {PATENTS.length} patents · {TALKS.length} talks since 2019</p>
           <p className="links">
@@ -67,10 +68,6 @@ function Bio() {
       </section>
 
       <div className="rows">
-        <Row label="Research interests">
-          <ul className="plain">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
-          <p className="soft">Fifteen papers, chapters and conference papers, two patents, and talks in Oman, India, Bahrain and the UAE. <a href="#/publications">See publications</a>.</p>
-        </Row>
         <Row label="About"><p>{ABOUT}</p></Row>
         <Row label="Position">
           <p>Lecturer in English literature, Al Bayan College, Halban, Muscat, since 2019. Coordinator of the General Requirement Unit, 2023–24. Editor of the college newsletter, <i>Bayan Post</i>.</p>
