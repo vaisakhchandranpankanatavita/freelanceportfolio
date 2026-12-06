@@ -23,7 +23,7 @@ function useRoute(): Id {
 }
 
 const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer">{children}</a>
+  <a className="xl" href={href} target="_blank" rel="noreferrer">{children}<Icon name={/youtu/.test(href) ? 'play' : 'out'} size={13} /></a>
 )
 
 function chipFor(href: string, label?: string) {
