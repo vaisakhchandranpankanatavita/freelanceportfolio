@@ -339,6 +339,48 @@ function useReveal(dep: string) {
   }, [dep])
 }
 
+function LinkModal() {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const el = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null
+      if (!el || el.hasAttribute('download') || el.closest('.lm')) return
+      const h = el.getAttribute('href') || ''
+      if (!/^https?:\/\//i.test(h) || el.hostname === location.hostname) return
+      e.preventDefault(); setUrl(h)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+  useEffect(() => {
+    if (!url) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setUrl(null) }
+    document.addEventListener('keydown', key)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = prev }
+  }, [url])
+  if (!url) return null
+  const vid = /youtu/.test(url) ? ytId(url) : undefined
+  const src = vid ? `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0` : url
+  let host = ''
+  try { host = new URL(url).hostname.replace(/^www\./, '') } catch { /* ignore */ }
+  return (
+    <div className="lm" role="dialog" aria-modal="true" aria-label={`Preview of ${host}`} data-lenis-prevent onClick={e => { if (e.target === e.currentTarget) setUrl(null) }}>
+      <div className="lm-box">
+        <div className="lm-bar">
+          <span className="lm-host">{host}</span>
+          <a className="lm-open" href={url} target="_blank" rel="noreferrer">Open in new tab<Icon name="out" size={12} /></a>
+          <button type="button" className="lm-x" aria-label="Close preview" onClick={() => setUrl(null)}><Icon name="close" size={18} /></button>
+        </div>
+        <iframe key={src} className="lm-frame" src={src} title={host} allow="autoplay; encrypted-media; fullscreen" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
+        <p className="lm-note">If the page stays blank, the site does not allow previews. Use Open in new tab.</p>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   const route = useRoute()
   const [splash, setSplash] = useState(() => {
@@ -351,6 +393,7 @@ export default function App() {
   return (
     <>
     {splash && <Splash onDone={() => setSplash(false)} />}
+    <LinkModal />
     <div className="shell">
       <header className="top">
         <a className="mark" href="#/">{NAME}</a>
