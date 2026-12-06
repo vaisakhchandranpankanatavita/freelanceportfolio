@@ -500,3 +500,25 @@ a.vid .vid-go .ic{color:var(--lk)}
 .top .mark,.top .mark:hover{text-transform:uppercase;font:500 12.5px/1 var(--sans);letter-spacing:.16em;color:#16171a;padding:0 0 6px;background:linear-gradient(var(--lk),var(--lk)) left bottom/100% 2px no-repeat;max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s cubic-bezier(.22,.7,.2,1),transform .55s cubic-bezier(.22,.7,.2,1),max-height .45s cubic-bezier(.22,.7,.2,1)}
 html[data-name-in="1"] .top .mark{max-height:24px;opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.top .mark{transition:opacity .2s}}
+
+/* hero: one shared grid so left and right rules sit on the same lines; name in caps */
+.intro-text h1{text-transform:uppercase;letter-spacing:-.025em;font-size:clamp(34px,6.4vw,88px);line-height:1}
+@media (max-width:820px){.intro-text h1{font-size:clamp(30px,9.4vw,64px)}}
+@media (min-width:821px){
+  .intro{grid-template-columns:minmax(0,1fr) minmax(220px,320px);grid-template-rows:auto auto auto auto auto auto;align-items:start}
+  .intro-text,.intro .side{display:contents}
+  .intro-text h1{grid-column:1;grid-row:1}
+  .intro-text .lede{grid-column:1;grid-row:2}
+  .intro-text .ilabel{grid-column:1;grid-row:3}
+  .intro-text .interests{grid-column:1;grid-row:4}
+  .intro-text .facts{grid-column:1;grid-row:5}
+  .intro-text .links{grid-column:1;grid-row:6}
+  .intro .portrait{grid-column:2;grid-row:1/4;align-self:start}
+  .intro .card{grid-column:2;grid-row:4;align-self:start;margin:14px 0 0}
+  .card div{min-height:44px;align-items:center;padding-block:7px}
+}
+
+/* hero rows: no row gap; interest icons are plain coloured glyphs */
+@media (min-width:821px){.intro{row-gap:0}}
+.interests li .ic,.interests li:hover .ic{background:none!important;padding:0!important;border-radius:0;box-sizing:border-box}
+@media (hover:hover){.interests li:hover .ic{transform:scale(1.1)}}

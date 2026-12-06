@@ -58,7 +58,7 @@ function ScrollUi() {
         const max = document.documentElement.scrollHeight - window.innerHeight
         document.documentElement.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
         setShow(window.scrollY > 700)
-        const h = document.querySelector('h1[data-speed]')
+        const h = document.querySelector('.intro-text h1')
         document.documentElement.dataset.nameIn = !h || h.getBoundingClientRect().bottom < 72 ? '1' : '0'
       })
     }
@@ -101,8 +101,8 @@ function Bio() {
     <>
       <section className="intro">
         <div className="intro-text">
-          <h1 data-speed="0.04">{NAME}</h1>
-          <p className="lede" data-speed="0.025">
+          <h1>{NAME}</h1>
+          <p className="lede">
             I research how autism and disability are represented in literature and media, and how English can be taught inclusively. I teach English literature at Al Bayan College, Muscat, Oman.
           </p>
           <p className="ilabel">Research interests</p>
@@ -114,7 +114,7 @@ function Bio() {
           </p>
         </div>
         <aside className="side">
-          <figure className="portrait"><img data-speed="0.07" src={portrait} alt={`Portrait of ${NAME}`} /></figure>
+          <figure className="portrait"><img src={portrait} alt={`Portrait of ${NAME}`} /></figure>
           <dl className="card">
             <div><dt><Icon name="cap" size={15} />Position</dt><dd>Lecturer in English literature, Al Bayan College</dd></div>
             <div><dt><Icon name="pin" size={15} />Based in</dt><dd>{BASE}</dd></div>
