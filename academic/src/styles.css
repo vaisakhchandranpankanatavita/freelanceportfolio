@@ -557,3 +557,6 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 .lm{padding:clamp(20px,5vw,72px)}
 .lm-box{height:min(84vh,840px);max-height:100%}
 @media (max-width:620px){.lm{padding:16px}.lm-box{height:calc(100% - 8px);border-radius:16px}}
+
+/* active nav tab: no pill, bold black */
+.top nav a.on,.top nav a[aria-current=page],.top nav a.on:hover{background:none!important;box-shadow:none!important;color:#000!important;font-weight:700!important}
