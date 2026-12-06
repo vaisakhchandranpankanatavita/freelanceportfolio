@@ -448,3 +448,14 @@ main{counter-reset:sec}
 @media (max-width:380px){.top nav a{padding:9px 9px;font-size:12.5px}}
 .shell{padding-top:64px}
 @media (max-width:820px){.shell{padding-top:92px}}
+
+/* ---- consistent link style: entries (titles, books, awards) are never underlined at rest;
+   linked ones reveal an underline + arrow on hover, so linked and plain entries look identical ---- */
+.row-body li a,.pt a,.talks a,.pubs a{background-size:0 1px;text-decoration:none;padding-bottom:1px;transition:background-size .45s cubic-bezier(.22,.7,.2,1),color .25s}
+@media (hover:hover){
+  .row-body li a:hover,.pt a:hover,.talks a:hover,.pubs a:hover{background-size:100% 1px}
+  .row-body li a[target=_blank]::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.35em;background:currentColor;opacity:0;transform:translate(-3px,3px);transition:opacity .25s,transform .3s cubic-bezier(.22,.7,.2,1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
+  .row-body li a[target=_blank]:hover::after{opacity:.7;transform:none}
+}
+/* no reserved arrow space: linked entries reveal only the animated underline on hover */
+.row-body li a[target=_blank]::after,.pt a[target=_blank]::after{content:none!important;display:none!important}
