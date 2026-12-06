@@ -152,7 +152,7 @@ function Bio() {
           </ul>
         </Row>
         <Row label="Recognition">
-          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.href ? <Ext href={r.href}>{r.text}</Ext> : r.text}<Chips href={r.href} /></span></li>)}</ul>
+          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.href ? <Ext href={r.href}>{r.text}</Ext> : r.text}{r.href && !/youtu/.test(r.href) && <Chips href={r.href} />}</span></li>)}</ul>
         </Row>
         <Row label="Featured video">
           <a className="vid" href={VIDEO.href} target="_blank" rel="noreferrer">
