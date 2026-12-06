@@ -492,3 +492,6 @@ a.chip .ic{color:var(--lk);opacity:.9}
 a.chip .ic:last-child{opacity:.55}
 @media (hover:hover){a.xl:hover .ic{opacity:1}a.chip:hover{border-color:var(--lk)}a.chip:hover .ic{opacity:1}}
 a.vid .vid-go .ic{color:var(--lk)}
+
+/* remove DH monogram from title bar */
+.top .mark::before{content:none!important;display:none!important}
