@@ -56,7 +56,6 @@ function Bio() {
     <>
       <section className="intro">
         <div className="intro-text">
-          <p className="kicker">Academic Portfolio</p>
           <h1 data-speed="0.04">{NAME}</h1>
           <p className="lede" data-speed="0.025">
             I research how autism and disability are represented in literature and media, and how English can be taught inclusively. I teach English literature at Al Bayan College, Muscat, Oman.
