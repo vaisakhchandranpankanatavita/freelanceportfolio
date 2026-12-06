@@ -299,17 +299,10 @@ function Splash({ onDone }: { onDone: () => void }) {
 function useSmooth() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 })
+    const l = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: 0.85, touchMultiplier: 1.4 })
     let id = 0
     const raf = (t: number) => {
       l.raf(t)
-      const y = window.scrollY
-      document.documentElement.style.setProperty('--bgy', String(-y * 0.04))
-      document.querySelectorAll<HTMLElement>('[data-speed]').forEach(e => {
-        const r = e.getBoundingClientRect()
-        const off = (r.top + r.height / 2 - window.innerHeight / 2) * Number(e.dataset.speed)
-        e.style.translate = `0 ${-off}px`
-      })
       id = requestAnimationFrame(raf)
     }
     id = requestAnimationFrame(raf)

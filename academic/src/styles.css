@@ -522,3 +522,8 @@ html[data-name-in="1"] .top .mark{max-height:24px;opacity:1;transform:none;point
 @media (min-width:821px){.intro{row-gap:0}}
 .interests li .ic,.interests li:hover .ic{background:none!important;padding:0!important;border-radius:0;box-sizing:border-box}
 @media (hover:hover){.interests li:hover .ic{transform:scale(1.1)}}
+
+/* smoother scrolling: no per-frame background repaint, GPU-friendly header */
+body{background-position:0 0!important}
+.top{will-change:transform;transform:translateZ(0)}
+html{scroll-behavior:auto}
