@@ -64,7 +64,14 @@ function Bio() {
             {PROFILES.slice(0, 3).map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}
           </p>
         </div>
-        <figure className="portrait"><img data-speed="0.07" src={portrait} alt={`Portrait of ${NAME}`} /></figure>
+        <aside className="side">
+          <figure className="portrait"><img data-speed="0.07" src={portrait} alt={`Portrait of ${NAME}`} /></figure>
+          <dl className="card">
+            <div><dt>Position</dt><dd>Lecturer in English literature, Al Bayan College</dd></div>
+            <div><dt>Based in</dt><dd>{BASE}</dd></div>
+            <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+          </dl>
+        </aside>
       </section>
 
       <div className="rows">
