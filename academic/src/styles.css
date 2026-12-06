@@ -527,3 +527,12 @@ html[data-name-in="1"] .top .mark{max-height:24px;opacity:1;transform:none;point
 body{background-position:0 0!important}
 .top{will-change:transform;transform:translateZ(0)}
 html{scroll-behavior:auto}
+
+/* any YouTube link renders as a thumbnail card */
+a.vthumb{position:relative;display:block;width:min(100%,280px);aspect-ratio:16/9;margin-top:12px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2c2d31,#54555b)!important;background-image:none;box-shadow:0 12px 26px -18px rgba(14,14,16,.6);text-decoration:none}
+a.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+a.vthumb .vid-play{width:44px;height:44px;margin:-22px 0 0 -22px}
+a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
+.vthumb-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:20px 12px 9px;background:linear-gradient(transparent,rgba(14,14,16,.7));color:#fff;font:500 11.5px/1 var(--sans);letter-spacing:.02em}
+.vthumb-cap .ic{color:#fff}
+@media (hover:hover){a.vthumb:hover img{transform:scale(1.05)}a.vthumb:hover .vid-play{transform:scale(1.08)}}

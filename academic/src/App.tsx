@@ -33,8 +33,17 @@ function chipFor(href: string, label?: string) {
   if (/\.pdf($|\?)/.test(href)) return { label: label ?? 'PDF', icon: 'file' }
   return { label: label ?? 'Read online', icon: 'out' }
 }
+const ytId = (u: string) => u.match(/youtu\.be\/([\w-]{6,})|[?&]v=([\w-]{6,})|embed\/([\w-]{6,})/)?.slice(1).find(Boolean)
 const Chips = ({ href, label }: { href?: string; label?: string }) => {
   if (!href) return null
+  const vid = /youtu/.test(href) ? ytId(href) : undefined
+  if (vid) return (
+    <a className="vthumb" href={href} target="_blank" rel="noreferrer" aria-label="Watch video on YouTube">
+      <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = 'none' }} />
+      <span className="vid-play"><Icon name="play" size={22} /></span>
+      <span className="vthumb-cap"><Icon name="play" size={12} />Watch on YouTube</span>
+    </a>
+  )
   const c = chipFor(href, label)
   return <span className="lk"><a className="chip" href={href} target="_blank" rel="noreferrer"><Icon name={c.icon} size={13} />{c.label}<Icon name="out" size={10} /></a></span>
 }
