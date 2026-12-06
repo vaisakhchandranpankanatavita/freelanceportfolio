@@ -297,22 +297,19 @@ function Splash({ onDone }: { onDone: () => void }) {
     const t = setTimeout(() => { document.documentElement.classList.remove('splashing'); onDone() }, 3000)
     return () => { clearTimeout(t); document.documentElement.classList.remove('splashing') }
   }, [onDone])
-  const word = 'portfolio.'
   return (
-    <div className="splash" aria-hidden="true">
-      <h2 className="sp-title">
-        {word.split('').map((c, i) => <span key={i} className="sp-mask"><span style={{ animationDelay: `${0.25 + i * 0.055}s` }}>{c}</span></span>)}
-      </h2>
-      <i className="sp-v" /><i className="sp-h" />
-      <div className="sp-meta">
-        <p className="sp-name">
+    <div className="splash sx" aria-hidden="true">
+      <div className="sx-c">
+        <p className="sx-sub">Academic portfolio</p>
+        <h2 className="sx-name">
           {['DIVYA', 'HARIHARAN'].map((w, r) => (
-            <span key={w} className="sp-row">{w.split('').map((c, i) => <span key={i} style={{ animationDelay: `${1 + r * 0.25 + i * 0.045}s` }}>{c}</span>)}</span>
+            <span key={w} className="sx-row">{w.split('').map((c, i) => <span key={i} className="sx-ch" style={{ animationDelay: `${0.35 + r * 0.28 + i * 0.045}s` }}>{c}</span>)}</span>
           ))}
-        </p>
-        <p className="sp-sub">Academic portfolio</p>
+        </h2>
+        <i className="sx-line" />
+        <p className="sx-foot">English literature · Muscat, Oman</p>
       </div>
-      <p className="sp-foot">ENGLISH LITERATURE</p>
+      <i className="sx-bar" />
     </div>
   )
 }
