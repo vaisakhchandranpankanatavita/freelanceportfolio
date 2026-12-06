@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Lenis from 'lenis'
 import portrait from './assets/portrait.png'
 import {
   NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
@@ -190,8 +191,34 @@ function PageHead({ title, lead }: { title: string; lead: string }) {
   return <header className="phead"><h1>{title}</h1><p className="lede sm">{lead}</p></header>
 }
 
+function useSmooth() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 })
+    let id = 0
+    const raf = (t: number) => { l.raf(t); id = requestAnimationFrame(raf) }
+    id = requestAnimationFrame(raf)
+    const to = () => l.scrollTo(0, { immediate: true })
+    window.addEventListener('hashchange', to)
+    return () => { cancelAnimationFrame(id); window.removeEventListener('hashchange', to); l.destroy() }
+  }, [])
+}
+
+function useReveal(dep: string) {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.row, .intro-text, .portrait, .phead'))
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    els.forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--d', `${Math.min(i, 4) * 70}ms`) })
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
+    els.forEach(e => io.observe(e))
+    return () => io.disconnect()
+  }, [dep])
+}
+
 export default function App() {
   const route = useRoute()
+  useSmooth()
+  useReveal(route)
   useEffect(() => { document.title = `${route === 'bio' ? NAME : ROUTES.find(r => r.id === route)!.label} · ${NAME}` }, [route])
   return (
     <div className="shell">
