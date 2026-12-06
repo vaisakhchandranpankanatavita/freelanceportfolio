@@ -12,6 +12,7 @@ const P: Record<string, ReactNode> = {
   wos: <path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5" />,
   linkedin: <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V16M8 8v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0V16" /></>,
   blog: <path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1zM14 7l3 3" />,
+  scopusp: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></>,
   scopus: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></>,
   access: <><circle cx="12" cy="5" r="1.8" /><path d="M5 9h14M12 9v5l-3 6M12 14l3 6" /></>,
   frame: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 9h18M8 5v4M13 5v4" /></>,
@@ -22,6 +23,7 @@ const P: Record<string, ReactNode> = {
   users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c2 .8 3.5 2.8 3.5 5.5" /></>,
   award: <><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" /></>,
   mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
+  play: <><circle cx="12" cy="12" r="9" /><path d="M10.2 8.6v6.8l5.6-3.4z" /></>,
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
   eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></>,
   file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>,
@@ -33,6 +35,7 @@ export const INTEREST_ICON: Record<string, string> = {
 }
 export const ROLE_ICON: Record<string, string> = { presented: 'mic', attended: 'eye', resource: 'users' }
 export const PROFILE_ICON: Record<string, string> = {
+  Scopus: 'scopus',
   'Google Scholar': 'scholar', ORCID: 'orcid', 'Web of Science': 'wos', LinkedIn: 'linkedin', Blog: 'blog',
 }
 

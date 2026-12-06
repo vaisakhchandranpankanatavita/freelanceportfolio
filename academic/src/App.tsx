@@ -4,8 +4,7 @@ import { Icon, INTEREST_ICON, PROFILE_ICON, ROLE_ICON } from './icons'
 import portrait from './assets/portrait.png'
 import {
   NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
-  CHAPTERS, CONFERENCE_PAPERS, ABOUT, LANGUAGES, SCOPUS_ID, SKILLS, ALSO_INTERESTED, ARTICLES, PATENTS, BOOKS, STUDENT_WORK, MAGAZINES, TALKS, TEACHING, type Pub,
-} from './data'
+  CHAPTERS, CONFERENCE_PAPERS, ABOUT, LANGUAGES, SCOPUS_ID, SKILLS, ALSO_INTERESTED, ARTICLES, PATENTS, BOOKS, STUDENT_WORK, MAGAZINES, TALKS, TEACHING, type Pub, SCOPUS_URL, VIDEO } from './data'
 
 type Id = (typeof ROUTES)[number]['id']
 
@@ -26,6 +25,19 @@ function useRoute(): Id {
 const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer">{children}</a>
 )
+
+function chipFor(href: string, label?: string) {
+  if (/youtu/.test(href)) return { label: label ?? 'Watch video', icon: 'play' }
+  if (/doi\.org/.test(href)) return { label: label ?? 'DOI', icon: 'file' }
+  if (/amazon\./.test(href)) return { label: label ?? 'View book', icon: 'book' }
+  if (/\.pdf($|\?)/.test(href)) return { label: label ?? 'PDF', icon: 'file' }
+  return { label: label ?? 'Read online', icon: 'out' }
+}
+const Chips = ({ href, label }: { href?: string; label?: string }) => {
+  if (!href) return null
+  const c = chipFor(href, label)
+  return <span className="lk"><a className="chip" href={href} target="_blank" rel="noreferrer"><Icon name={c.icon} size={13} />{c.label}<Icon name="out" size={10} /></a></span>
+}
 
 const PLink = ({ label, href }: { label: string; href: string }) => (
   <a className="pl" href={href} target="_blank" rel="noreferrer"><Icon name={PROFILE_ICON[label] ?? 'out'} size={16} />{label}<Icon name="out" size={12} /></a>
@@ -72,6 +84,7 @@ function PubList({ items }: { items: Pub[] }) {
           <div>
             <p className="pt">{p.href ? <Ext href={p.href}>{p.title}</Ext> : p.title}</p>
             <p className="pm"><i>{p.venue}</i>. {p.detail}. {p.date}.</p>
+            <Chips href={p.href} label={p.label} />
           </div>
         </li>
       ))}
@@ -126,10 +139,19 @@ function Bio() {
           </ul>
         </Row>
         <Row label="Recognition">
-          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.href ? <Ext href={r.href}>{r.text}</Ext> : r.text}</span></li>)}</ul>
+          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.href ? <Ext href={r.href}>{r.text}</Ext> : r.text}<Chips href={r.href} /></span></li>)}</ul>
+        </Row>
+        <Row label="Featured video">
+          <a className="vid" href={VIDEO.href} target="_blank" rel="noreferrer">
+            <span className="vid-thumb">
+              <img src={`https://i.ytimg.com/vi/${VIDEO.id}/hqdefault.jpg`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = 'none' }} />
+              <span className="vid-play"><Icon name="play" size={30} /></span>
+            </span>
+            <span className="vid-cap"><span className="vid-t">{VIDEO.title}</span><span className="soft">{VIDEO.note}</span><span className="vid-go">Watch on YouTube<Icon name="out" size={12} /></span></span>
+          </a>
         </Row>
         <Row label="Books and anthologies">
-          <ul className="edu">{BOOKS.map(b => <li key={b.title}><span className="yr">{b.year}</span><span>{b.href ? <Ext href={b.href}><i>{b.title}</i></Ext> : <i>{b.title}</i>}. <span className="soft">{b.detail}.</span></span></li>)}</ul>
+          <ul className="edu">{BOOKS.map(b => <li key={b.title}><span className="yr">{b.year}</span><span>{b.href ? <Ext href={b.href}><i>{b.title}</i></Ext> : <i>{b.title}</i>}. <span className="soft">{b.detail}.</span><Chips href={b.href} /></span></li>)}</ul>
         </Row>
         <Row label="Skills">
           <ul className="skills">{SKILLS.map(s => <li key={s.group}><b>{s.group}</b><span>{s.items}</span></li>)}</ul>
@@ -160,7 +182,7 @@ function Publications() {
         <Row label="Student collaborations">
           <p className="soft lead-in">Papers written with students at Al Bayan College, and creative writing magazines produced under supervision.</p>
           <ol className="pubs">
-            {STUDENT_WORK.map(s => <li key={s.title} className="flat"><p className="pt"><Ext href={s.href}>{s.title}</Ext></p><p className="pm">{s.detail}.</p></li>)}
+            {STUDENT_WORK.map(s => <li key={s.title} className="flat"><p className="pt"><Ext href={s.href}>{s.title}</Ext></p><p className="pm">{s.detail}.</p><Chips href={s.href} label="Read article" /></li>)}
           </ol>
           <ul className="edu mags">{MAGAZINES.map(m => <li key={m.title}><span className="yr">{m.year}</span><span><i>{m.title}</i>, creative writing magazine</span></li>)}</ul>
         </Row>
@@ -185,6 +207,7 @@ function Talks() {
                 <li key={t.title + t.date}>
                   <p className="pt">{t.title}</p>
                   <p className="pm">{t.event}, {t.where}. {t.date}. <RoleTag role={t.role} /></p>
+                  <Chips href={t.href} label="Published paper" />
                 </li>
               ))}
             </ul>
@@ -227,10 +250,10 @@ function Contact() {
       <PageHead icon="mail" title="Contact" lead={`Based in ${BASE}. Happy to hear from researchers, editors and students.`} />
       <div className="rows">
         <Row label="Email"><p><a className="pl big" href={`mailto:${EMAIL}`}><Icon name="mail" size={20} />{EMAIL}</a></p></Row>
-        <Row label="Phone"><p className="pl big"><Icon name="phone" size={20} />{PHONE}</p></Row>
+        <Row label="Phone"><p><a className="pl big" href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}><Icon name="phone" size={20} />{PHONE}</a></p></Row>
         <Row label="Profiles">
           <p className="links tight">{PROFILES.map(p => <PLink key={p.label} {...p} />)}</p>
-          <p className="soft pl"><Icon name="scopus" size={16} />Scopus author ID {SCOPUS_ID}</p>
+          <p className="soft pl"><Icon name="scopus" size={16} /><a href={SCOPUS_URL} target="_blank" rel="noreferrer">Scopus author ID {SCOPUS_ID}</a></p>
         </Row>
         <Row label="Languages"><p className="pl"><Icon name="langs" size={18} />{LANGUAGES.join(', ')}</p></Row>
         <Row label="CV"><p><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf" className="pl"><Icon name="download" size={16} />Download CV (PDF)</a></p></Row>

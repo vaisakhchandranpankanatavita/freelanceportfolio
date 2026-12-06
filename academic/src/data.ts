@@ -19,6 +19,7 @@ export const INTERESTS = [
 export const PROFILES = [
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=wswjTaEAAAAJ&hl=en' },
   { label: 'ORCID', href: 'https://orcid.org/0009-0007-8889-430X' },
+  { label: 'Scopus', href: 'https://www.scopus.com/authid/detail.uri?authorId=59172134400' },
   { label: 'Web of Science', href: 'https://www.webofscience.com/wos/author/record/KDP-1587-2024' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/divya-hariharan-b76bab134' },
   { label: 'Blog', href: 'https://divyaspen.wordpress.com' },
@@ -49,7 +50,7 @@ export const MEMBERSHIPS = [
   'Honorary Ambassador, Pachyderm Tales Literary Consultancy (since June 2021)',
 ]
 
-export type Pub = { title: string; venue: string; detail: string; date: string; href?: string; tag?: string }
+export type Pub = { title: string; venue: string; detail: string; date: string; href?: string; label?: string; tag?: string }
 
 export const CHAPTERS: Pub[] = [
   { title: 'Exploring Mental Health Disparities: School-Attending Children Versus Non-School Attending Children', venue: 'Strategic Decision-Making in Dynamic Business Environments', detail: 'Springer Nature, Scopus indexed, pp. 703–716, ISBN 978-3-032-07219-1', date: 'January 2026', href: 'https://doi.org/10.1007/978-3-032-07220-7_62' },
@@ -63,14 +64,14 @@ export const CONFERENCE_PAPERS: Pub[] = [
 
 export const ARTICLES: Pub[] = [
   { title: 'Representation of Children with Autism in Literature and Media: An In-Depth Analysis of Rain Reign by Ann M. Martin and the Series Atypical', venue: 'International Journal of Social Science Humanity & Management Research', detail: 'Vol. 4, Issue 10, ISSN 2822-2172 (print), 2833-2180 (online)', date: 'October 2025', href: 'https://ijsshmr.com/v4i10/4.php' },
-  { title: 'Investigating Problems Associated with English Literature Teaching and Learning', venue: 'Journal of Higher Education Theory and Practice', detail: 'Vol. 24, Issue 1, ISSN 2158-3595', date: 'March 2024' },
+  { title: 'Investigating Problems Associated with English Literature Teaching and Learning', href: 'https://johetap.com', label: 'Journal site', venue: 'Journal of Higher Education Theory and Practice', detail: 'Vol. 24, Issue 1, ISSN 2158-3595', date: 'March 2024' },
   { title: 'Eugenics & Dysfunctional Family: A Study of Societal Perfection and Its Implication on Family', venue: 'The Seybold Report', detail: 'Scopus indexed, Vol. 18, Issue 12, ISSN 1533-9211', date: 'December 2023', href: 'https://doi.org/10.5281/zenodo.10457787' },
-  { title: 'Accentuating Emotions in Readers through Visual Storytelling Techniques in the Novel The Curious Incident of the Dog in the Night-Time', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 3, Issue 2, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'June 2023' },
+  { title: 'Accentuating Emotions in Readers through Visual Storytelling Techniques in the Novel The Curious Incident of the Dog in the Night-Time', href: 'https://bayancollegeijmr.com', label: 'Journal site', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 3, Issue 2, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'June 2023' },
   { title: 'Exploring the Impact of National Borders and Identity Trauma in Amitav Ghosh’s The Shadow Lines', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 3, Issue 2, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'June 2023', href: 'https://bayancollegeijmr.com/index.php/ijmr/article/view/135/67' },
   { title: 'Representation of Feminism in African American and Dalit Literature', venue: 'Smart Moves Journal IJELLH', detail: 'Vol. 10, Issue 2, e-ISSN 2582-3574', date: 'February 2022', href: 'https://doi.org/10.24113/ijellh.v10i2.11258' },
-  { title: 'Analysis of Human and Wild Idealizations through the Novels Call of the Wild and Catch-22', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 2, Issue 1, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'January 2022' },
+  { title: 'Analysis of Human and Wild Idealizations through the Novels Call of the Wild and Catch-22', href: 'http://bayancollegeijmr.com/index.php/ijmr/issue/view/4', label: 'Issue page', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 2, Issue 1, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'January 2022' },
   { title: 'Re-Reading The Night of the Scorpion to Identify the Male Interpretation of a Female Character in a Male-Dominated Society', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 1, Issue 1, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'November 2020', href: 'https://bayancollegeijmr.com/index.php/ijmr/article/view/17/1' },
-  { title: 'Representation of Racist Elements in Children’s Literature, with a Brief Overview of Dragon Wings by Lawrence Yep', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 1, Issue 1, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'November 2020' },
+  { title: 'Representation of Racist Elements in Children’s Literature, with a Brief Overview of Dragon Wings by Lawrence Yep', href: 'https://bayancollegeijmr.com', label: 'Journal site', venue: 'Bayan College International Journal of Multi-Disciplinary Research', detail: 'Vol. 1, Issue 1, ISSN 2710-2424 (print), 2710-2432 (online)', date: 'November 2020' },
   { title: 'A Transformation in the Feministic Poetry of the Past and the Present: A Comparative Study of the Poems of Anna Laetitia Barbauld and Warsan Shire', venue: 'Research Journal of English (RJOE)', detail: 'Vol. 5, Issue 3, ISSN 2456-2696, SJIF 4.845', date: 'October 2020', href: 'https://www.rjoe.org.in/Files/v5i3/46.RJOE-OMAN_327-333.pdf' },
   { title: 'Differences in Addressing Gender Discrimination in the Writings of Maya Angelou and Sylvia Plath: A Comparative Study of Still I Rise and Lady Lazarus', venue: 'Research Journal of English Language and Literature (RJELAL)', detail: 'Vol. 8, Issue 3, ISSN 2321-3108', date: 'September 2020', href: 'https://doi.org/10.33329/rjelal.8.3.244' },
 ]
@@ -103,13 +104,13 @@ export const MAGAZINES = [
   { year: '2022–23', title: 'Class Memoirs' },
 ]
 
-export type Talk = { date: string; year: string; title: string; event: string; where: string; role: 'Presented' | 'Resource person' | 'Attended' }
+export type Talk = { href?: string; date: string; year: string; title: string; event: string; where: string; role: 'Presented' | 'Resource person' | 'Attended' }
 export const TALKS: Talk[] = [
   { year: '2025', date: 'Dec 2025', role: 'Presented', title: 'Inclusive Education and Digital Equity for Sustainable Education Growth', event: '3rd International Conference on Advancing Sustainable Futures (ICASF 2025)', where: 'Abu Dhabi University' },
-  { year: '2025', date: 'May 2025', role: 'Presented', title: 'Exploring Mental Health Disparities: School Attending Children Versus Non-School Attending Children', event: '3rd RUW International Conference on Women and Society (WSRC 2025)', where: 'Royal University for Women' },
-  { year: '2024', date: 'Oct 2024', role: 'Presented', title: 'Under Pressure: The Rising Stress Levels Among College Students', event: '5th International Conference on Business, Digital Transformation, Innovation and Sustainability (ICBDTIS 2024)', where: 'Manama, Bahrain' },
-  { year: '2024', date: 'Apr 2024', role: 'Presented', title: 'Awareness with Accuracy: A Study Representing the Acceptance of Autistic People in the Society', event: '10th International Conference on Communication and Signal Processing (ICCSP 2024)', where: 'Adhiparasakthi Engineering College, Melmaruvathur' },
-  { year: '2024', date: 'Apr 2024', role: 'Presented', title: 'A Comparative Study Revealing the Behavioural Difference Between Autistic and Healthy Adults', event: '10th International Conference on Communication and Signal Processing (ICCSP 2024)', where: 'Adhiparasakthi Engineering College, Melmaruvathur' },
+  { year: '2025', date: 'May 2025', role: 'Presented', title: 'Exploring Mental Health Disparities: School Attending Children Versus Non-School Attending Children', href: 'https://doi.org/10.1007/978-3-032-07220-7_62', event: '3rd RUW International Conference on Women and Society (WSRC 2025)', where: 'Royal University for Women' },
+  { year: '2024', date: 'Oct 2024', role: 'Presented', title: 'Under Pressure: The Rising Stress Levels Among College Students', href: 'https://doi.org/10.1007/978-3-031-84636-6_86', event: '5th International Conference on Business, Digital Transformation, Innovation and Sustainability (ICBDTIS 2024)', where: 'Manama, Bahrain' },
+  { year: '2024', date: 'Apr 2024', role: 'Presented', title: 'Awareness with Accuracy: A Study Representing the Acceptance of Autistic People in the Society', href: 'https://doi.org/10.1109/ICCSP60870.2024.10543574', event: '10th International Conference on Communication and Signal Processing (ICCSP 2024)', where: 'Adhiparasakthi Engineering College, Melmaruvathur' },
+  { year: '2024', date: 'Apr 2024', role: 'Presented', title: 'A Comparative Study Revealing the Behavioural Difference Between Autistic and Healthy Adults', href: 'https://doi.org/10.1109/ICCSP60870.2024.10544183', event: '10th International Conference on Communication and Signal Processing (ICCSP 2024)', where: 'Adhiparasakthi Engineering College, Melmaruvathur' },
   { year: '2024', date: 'Feb 2024', role: 'Presented', title: 'Creating Sustainable Packaging Solutions in Oman through the Utilization of Date Palm Leaves in Circular Economy Initiatives', event: 'Oman Conference for Environmental Sustainability (OCES 2024)', where: 'Environment Authority, Oman' },
   { year: '2024', date: 'Feb 2024', role: 'Presented', title: 'Abuse Masquerading as Love: Exploring the Depths of Portrayals of Abuse in Indian Cinema', event: 'Media Metamorphosis 2024: Navigating Changing Voices, Audiences and Practices', where: 'Shri Shankarlal Sundarbai Shasun Jain College for Women' },
   { year: '2024', date: 'Feb 2024', role: 'Presented', title: 'Constructing Poetic Expression through Digital Alchemy: From Conventional Poetry towards the Age of Technological Evolution', event: 'Media Metamorphosis 2024: Navigating Changing Voices, Audiences and Practices', where: 'Shri Shankarlal Sundarbai Shasun Jain College for Women' },
@@ -132,6 +133,7 @@ export const TEACHING = {
     'Teaches English language and literature and mentors students through the Social Science Department.',
     'Provides academic guidance and writing support at the Writing Support Centre.',
     'Edits Bayan Post, the college newsletter.',
+    'Uses multimedia tools and educational technology to run lectures, workshops and interactive learning sessions.',
     'Works on curriculum development and academic coordination to the standards of the Oman Academic Accreditation Authority and Quality Assurance of Education (OAAAQA).',
     'Runs training sessions on communication, academic writing and soft skills.',
     'Prepares institutional documents: operational and action plans, risk registers, semester reports and annual review reports for the General Requirement Units.',
@@ -156,9 +158,11 @@ export const TEACHING = {
   tools: 'Moodle and other learning management systems, Turnitin, smart boards and virtual platforms.',
 }
 
-export const ABOUT = 'More than seven years of teaching English language and literature, with a focus on designing, delivering and assessing instruction that meets each student’s needs. My work spans curriculum development, student mentoring and classroom management, alongside research, writing and editing.'
+export const ABOUT = 'More than seven years of teaching English language and literature, with a focus on designing, delivering and assessing instruction that meets each student’s needs. I have led educational projects and initiatives across curriculum development, student mentoring and classroom management, backed by a wide range of teaching methods and research skills, alongside writing and editing.'
 export const LANGUAGES = ['English', 'Malayalam', 'Hindi', 'Tamil']
 export const SCOPUS_ID = '59172134400'
+export const SCOPUS_URL = 'https://www.scopus.com/authid/detail.uri?authorId=59172134400'
+export const VIDEO = { id: 'iLzc150l-MY', href: 'https://youtu.be/iLzc150l-MY', title: 'A Loving Farewell: A Tribute to the Indian Army', note: 'Lyrics and speech scripted by Divya Hariharan, supported by the Embassy of India, Muscat, in association with Music Harmony Institute, Ruwi. January 2022.' }
 export const SKILLS = [
   { group: 'Teaching', items: 'Curriculum development, differentiated instruction, classroom management' },
   { group: 'Subject expertise', items: 'English literature, English language teaching, IELTS training, creative writing, professional writing' },
