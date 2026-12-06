@@ -3,7 +3,7 @@ import Lenis from 'lenis'
 import portrait from './assets/portrait.png'
 import {
   NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
-  CHAPTERS, CONFERENCE_PAPERS, ARTICLES, PATENTS, BOOKS, STUDENT_WORK, MAGAZINES, TALKS, TEACHING, type Pub,
+  CHAPTERS, CONFERENCE_PAPERS, ABOUT, LANGUAGES, SCOPUS_ID, SKILLS, ALSO_INTERESTED, ARTICLES, PATENTS, BOOKS, STUDENT_WORK, MAGAZINES, TALKS, TEACHING, type Pub,
 } from './data'
 
 type Id = (typeof ROUTES)[number]['id']
@@ -51,13 +51,12 @@ function Bio() {
     <>
       <section className="intro">
         <div className="intro-text">
-          <p className="kicker">English literature / disability studies / inclusive education</p>
+          <p className="kicker">Academic Portfolio</p>
           <h1 data-speed="0.04">{NAME}</h1>
           <p className="lede" data-speed="0.025">
-            I teach English literature at Al Bayan College in Muscat, Oman. My research looks at how autism and
-            disability are represented in literature and media, at eugenics and trauma, and at how English is taught
-            and how classrooms can include every learner.
+            My research asks how autism and disability are represented in literature and media, how eugenics and trauma shape those stories, and how English can be taught in classrooms that include every learner. I teach English literature at Al Bayan College in Muscat, Oman.
           </p>
+          <ul className="interests" aria-label="Research interests">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
           <p className="facts">{ARTICLES.length + CHAPTERS.length + CONFERENCE_PAPERS.length} papers and chapters · {PATENTS.length} patents · {TALKS.length} talks since 2019</p>
           <p className="links">
             <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV</a>
@@ -68,12 +67,13 @@ function Bio() {
       </section>
 
       <div className="rows">
-        <Row label="Position">
-          <p>Lecturer in English literature, Al Bayan College, Halban, Muscat, since 2019. Coordinator of the General Requirement Unit, 2023–24. Editor of the college newsletter, <i>Bayan Post</i>.</p>
-        </Row>
-        <Row label="Research areas">
+        <Row label="Research interests">
           <ul className="plain">{INTERESTS.map(i => <li key={i}>{i}</li>)}</ul>
           <p className="soft">Fifteen papers, chapters and conference papers, two patents, and talks in Oman, India, Bahrain and the UAE. <a href="#/publications">See publications</a>.</p>
+        </Row>
+        <Row label="About"><p>{ABOUT}</p></Row>
+        <Row label="Position">
+          <p>Lecturer in English literature, Al Bayan College, Halban, Muscat, since 2019. Coordinator of the General Requirement Unit, 2023–24. Editor of the college newsletter, <i>Bayan Post</i>.</p>
         </Row>
         <Row label="Recent publications">
           <PubList items={[...ARTICLES.slice(0, 3)]} />
@@ -90,10 +90,19 @@ function Bio() {
           </ul>
         </Row>
         <Row label="Recognition">
-          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.text}</span></li>)}</ul>
+          <ul className="edu">{RECOGNITION.map(r => <li key={r.text}><span className="yr">{r.year}</span><span>{r.href ? <Ext href={r.href}>{r.text}</Ext> : r.text}</span></li>)}</ul>
         </Row>
         <Row label="Books and anthologies">
-          <ul className="edu">{BOOKS.map(b => <li key={b.title}><span className="yr">{b.year}</span><span><i>{b.title}</i>. <span className="soft">{b.detail}.</span></span></li>)}</ul>
+          <ul className="edu">{BOOKS.map(b => <li key={b.title}><span className="yr">{b.year}</span><span>{b.href ? <Ext href={b.href}><i>{b.title}</i></Ext> : <i>{b.title}</i>}. <span className="soft">{b.detail}.</span></span></li>)}</ul>
+        </Row>
+        <Row label="Skills">
+          <ul className="skills">{SKILLS.map(s => <li key={s.group}><b>{s.group}</b><span>{s.items}</span></li>)}</ul>
+        </Row>
+        <Row label="Also interested in">
+          <ul className="plain">{ALSO_INTERESTED.map(i => <li key={i}>{i}</li>)}</ul>
+        </Row>
+        <Row label="Languages">
+          <ul className="plain">{LANGUAGES.map(i => <li key={i}>{i}</li>)}</ul>
         </Row>
         <Row label="Memberships">
           <ul className="plain stack">{MEMBERSHIPS.map(m => <li key={m}>{m}</li>)}</ul>
@@ -162,10 +171,13 @@ function Teaching() {
           <ul className="bul">{T.duties.map(d => <li key={d}>{d}</li>)}</ul>
         </Row>
         <Row label="Earlier roles">
-          <ul className="edu">{T.earlier.map(e => <li key={e.role}><span className="yr">{e.when}</span><span><b>{e.role}</b>, {e.where}.</span></li>)}</ul>
+          <ul className="edu">{T.earlier.map(e => <li key={e.role}><span className="yr">{e.when}</span><span><b>{e.role}</b>, {e.where}.{e.note ? <> <span className="soft">{e.note}</span></> : null}</span></li>)}</ul>
         </Row>
         <Row label="Training and certification">
           <ul className="edu">{T.training.map(t => <li key={t.what}><span className="yr">{t.when || ' '}</span><span>{t.what}</span></li>)}</ul>
+        </Row>
+        <Row label="Skills">
+          <ul className="skills">{SKILLS.map(s => <li key={s.group}><b>{s.group}</b><span>{s.items}</span></li>)}</ul>
         </Row>
         <Row label="Platforms"><p>{T.tools}</p></Row>
       </div>
@@ -180,7 +192,11 @@ function Contact() {
       <div className="rows">
         <Row label="Email"><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></Row>
         <Row label="Phone"><p>{PHONE}</p></Row>
-        <Row label="Profiles"><p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p></Row>
+        <Row label="Profiles">
+          <p className="links tight">{PROFILES.map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}</p>
+          <p className="soft">Scopus author ID {SCOPUS_ID}</p>
+        </Row>
+        <Row label="Languages"><p>{LANGUAGES.join(', ')}</p></Row>
         <Row label="CV"><p><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Divya-Hariharan-CV.pdf">Download CV (PDF)</a></p></Row>
       </div>
     </>
