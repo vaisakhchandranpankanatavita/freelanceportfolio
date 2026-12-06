@@ -563,3 +563,8 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 
 /* title bar name: no underline */
 .top .mark,.top .mark:hover{background:none!important;padding-bottom:0}
+
+/* home name: deep dark gradient with a slow, minimal shimmer */
+.intro-text h1{background:linear-gradient(100deg,#0E0E10 0%,#1d2440 32%,#0E0E10 52%,#2a2d38 74%,#0E0E10 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nameShift 14s ease-in-out infinite alternate}
+@keyframes nameShift{from{background-position:0 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.intro-text h1{animation:none}}
