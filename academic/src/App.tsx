@@ -347,7 +347,7 @@ function LinkModal() {
       const el = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null
       if (!el || el.hasAttribute('download') || el.closest('.lm')) return
       const h = el.getAttribute('href') || ''
-      if (!/^https?:\/\//i.test(h) || el.hostname === location.hostname) return
+      if (!/^https?:\/\//i.test(h) || el.hostname === location.hostname || /(^|\.)(youtu\.be|youtube\.com)$/i.test(el.hostname)) return
       e.preventDefault(); setUrl(h)
     }
     document.addEventListener('click', onClick)
