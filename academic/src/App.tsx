@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { Icon, INTEREST_ICON, PROFILE_ICON, ROLE_ICON } from './icons'
 import portrait from './assets/portrait.png'
@@ -322,7 +322,7 @@ function useSmooth() {
 }
 
 function useReveal(dep: string) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
     const els = Array.from(document.querySelectorAll<HTMLElement>('.row, .intro-text > *, .portrait, .phead > *, .pubs > li, .talks > li, .edu li, .plain li, .bul li, .links, .more'))
     const seen = new Map<Element, number>()
