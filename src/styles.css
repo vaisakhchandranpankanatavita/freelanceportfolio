@@ -1026,3 +1026,9 @@ h1,h2,h3,.hero .name{letter-spacing:-.035em}
 @media (max-width:900px){.hero .name{font-size:min(calc((100vw - 44px)/5.6),124px)!important}}
 @media (min-width:901px){.hero .name{font-size:clamp(60px,min(12.2vw,20svh),230px)}}
 .hero .name{letter-spacing:-.025em}
+/* v9 · home stats on the light theme */
+.hero .side .role,.hero .hl.cur span{color:var(--ink)!important}
+.hero .side .vp,.hero .grp .hl small,.hero .hl.cur small,.hero .hl.cur em{color:var(--mute)!important}
+.hero .grp .hl span{color:var(--ink)!important}
+.hero .hl b,.hero .hl b span{background:none!important;-webkit-text-fill-color:var(--lamp)!important;color:var(--lamp)!important}
+.hero .grp .hl,.hero .side.l,.hero .hl.cur{border-top-color:rgba(21,23,26,.2)!important}
