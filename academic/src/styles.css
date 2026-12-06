@@ -395,3 +395,11 @@ a:active{opacity:.72}
 }
 @media (prefers-reduced-motion:reduce){.totop,.interests li .ic{transition:none}}
 .role{margin-left:0}
+
+/* ---- cleaner section headings: short rule + tracked label, no brackets ---- */
+.row h2,.ilabel{display:flex;align-items:flex-start;gap:10px;font:600 11.5px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#0E0E10}
+.row h2::before,.ilabel::before{content:"";flex:none;width:16px;height:1px;margin-top:.78em;padding:0;border-radius:0;background:#0E0E10;opacity:.9;white-space:normal}
+.row h2::after,.ilabel::after{content:none}
+.row h2{padding-top:2px}
+.ilabel{margin-top:36px}
+@media (min-width:821px){.row-body>.edu:first-child{margin-top:-7px}}
