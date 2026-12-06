@@ -58,12 +58,16 @@ function ScrollUi() {
         const max = document.documentElement.scrollHeight - window.innerHeight
         document.documentElement.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
         setShow(window.scrollY > 700)
+        const h = document.querySelector('h1[data-speed]')
+        document.documentElement.dataset.nameIn = !h || h.getBoundingClientRect().bottom < 72 ? '1' : '0'
       })
     }
+    const onHash = () => { setTimeout(on, 60); setTimeout(on, 400) }
+    window.addEventListener('hashchange', onHash)
     on()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); window.removeEventListener('hashchange', onHash) }
   }, [])
   return (
     <button type="button" className={`totop${show ? ' on' : ''}`} aria-label="Back to top" tabIndex={show ? 0 : -1}
