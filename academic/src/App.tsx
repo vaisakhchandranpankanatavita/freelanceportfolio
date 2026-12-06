@@ -52,8 +52,8 @@ function Bio() {
       <section className="intro">
         <div className="intro-text">
           <p className="kicker">English literature / disability studies / inclusive education</p>
-          <h1>{NAME}</h1>
-          <p className="lede">
+          <h1 data-speed="0.04">{NAME}</h1>
+          <p className="lede" data-speed="0.025">
             I teach English literature at Al Bayan College in Muscat, Oman. My research looks at how autism and
             disability are represented in literature and media, at eugenics and trauma, and at how English is taught
             and how classrooms can include every learner.
@@ -64,7 +64,7 @@ function Bio() {
             {PROFILES.slice(0, 3).map(p => <Ext key={p.label} href={p.href}>{p.label}</Ext>)}
           </p>
         </div>
-        <figure className="portrait"><img src={portrait} alt={`Portrait of ${NAME}`} /></figure>
+        <figure className="portrait"><img data-speed="0.07" src={portrait} alt={`Portrait of ${NAME}`} /></figure>
       </section>
 
       <div className="rows">
@@ -139,7 +139,7 @@ function Talks() {
               {TALKS.filter(t => t.year === y).map(t => (
                 <li key={t.title + t.date}>
                   <p className="pt">{t.title}</p>
-                  <p className="pm">{t.event}, {t.where}. {t.date}. <span className={`role ${t.role === 'Attended' ? 'dim' : ''}`}>{t.role}</span></p>
+                  <p className="pm">{t.event}, {t.where}. {t.date}. <span className={`role r-${t.role.split(' ')[0].toLowerCase()}`}>{t.role}</span></p>
                 </li>
               ))}
             </ul>
@@ -196,7 +196,17 @@ function useSmooth() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 })
     let id = 0
-    const raf = (t: number) => { l.raf(t); id = requestAnimationFrame(raf) }
+    const raf = (t: number) => {
+      l.raf(t)
+      const y = window.scrollY
+      document.documentElement.style.setProperty('--bgy', String(-y * 0.04))
+      document.querySelectorAll<HTMLElement>('[data-speed]').forEach(e => {
+        const r = e.getBoundingClientRect()
+        const off = (r.top + r.height / 2 - window.innerHeight / 2) * Number(e.dataset.speed)
+        e.style.translate = `0 ${-off}px`
+      })
+      id = requestAnimationFrame(raf)
+    }
     id = requestAnimationFrame(raf)
     const to = () => l.scrollTo(0, { immediate: true })
     window.addEventListener('hashchange', to)
@@ -206,10 +216,17 @@ function useSmooth() {
 
 function useReveal(dep: string) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.row, .intro-text, .portrait, .phead'))
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    els.forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--d', `${Math.min(i, 4) * 70}ms`) })
-    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.row, .intro-text > *, .portrait, .phead > *, .pubs > li, .talks > li, .edu li, .plain li, .bul li, .links, .more'))
+    const seen = new Map<Element, number>()
+    els.forEach(e => {
+      const p = e.parentElement!
+      const n = seen.get(p) ?? 0
+      seen.set(p, n + 1)
+      e.classList.add('rv')
+      e.style.setProperty('--d', `${Math.min(n, 7) * 70}ms`)
+    })
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.04 })
     els.forEach(e => io.observe(e))
     return () => io.disconnect()
   }, [dep])
