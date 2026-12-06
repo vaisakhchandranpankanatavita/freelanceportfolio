@@ -484,3 +484,11 @@ a.vid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;
 a.xl,.row-body a.xl{background-image:none!important;text-decoration:none!important}
 a.xl .ic{display:inline-block;vertical-align:-1px;margin-left:6px;opacity:.5;transition:opacity .2s,transform .2s}
 @media (hover:hover){a.xl:hover .xi{opacity:1;transform:translate(1px,-1px)}}
+
+/* ---- minimal accent on link icons ---- */
+:root{--lk:#3f5fae}
+a.xl .ic{color:var(--lk);opacity:.85}
+a.chip .ic{color:var(--lk);opacity:.9}
+a.chip .ic:last-child{opacity:.55}
+@media (hover:hover){a.xl:hover .ic{opacity:1}a.chip:hover{border-color:var(--lk)}a.chip:hover .ic{opacity:1}}
+a.vid .vid-go .ic{color:var(--lk)}
