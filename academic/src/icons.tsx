@@ -22,6 +22,8 @@ const P: Record<string, ReactNode> = {
   users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c2 .8 3.5 2.8 3.5 5.5" /></>,
   award: <><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" /></>,
   mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
+  up: <path d="M12 19V5M6 11l6-6 6 6" />,
+  eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></>,
   file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>,
 }
 
@@ -29,6 +31,7 @@ export const INTEREST_ICON: Record<string, string> = {
   'Disability studies': 'access', 'Autism representation': 'frame', 'Eugenics': 'dna', 'Trauma studies': 'shield',
   'Literary studies': 'book', 'English language teaching': 'langs', 'Inclusive education': 'users',
 }
+export const ROLE_ICON: Record<string, string> = { presented: 'mic', attended: 'eye', resource: 'users' }
 export const PROFILE_ICON: Record<string, string> = {
   'Google Scholar': 'scholar', ORCID: 'orcid', 'Web of Science': 'wos', LinkedIn: 'linkedin', Blog: 'blog',
 }

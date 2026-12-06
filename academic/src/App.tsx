@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
-import { Icon, INTEREST_ICON, PROFILE_ICON } from './icons'
+import { Icon, INTEREST_ICON, PROFILE_ICON, ROLE_ICON } from './icons'
 import portrait from './assets/portrait.png'
 import {
   NAME, EMAIL, PHONE, BASE, ROUTES, INTERESTS, PROFILES, EDUCATION, RECOGNITION, MEMBERSHIPS,
@@ -30,6 +30,34 @@ const Ext = ({ href, children }: { href: string; children: React.ReactNode }) =>
 const PLink = ({ label, href }: { label: string; href: string }) => (
   <a className="pl" href={href} target="_blank" rel="noreferrer"><Icon name={PROFILE_ICON[label] ?? 'out'} size={16} />{label}<Icon name="out" size={12} /></a>
 )
+
+function RoleTag({ role }: { role: string }) {
+  const k = role.split(' ')[0].toLowerCase()
+  return <span className={`role r-${k}`}><Icon name={ROLE_ICON[k] ?? 'file'} size={12} />{role}</span>
+}
+
+function ScrollUi() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        document.documentElement.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
+        setShow(window.scrollY > 700)
+      })
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
+  }, [])
+  return (
+    <button type="button" className={`totop${show ? ' on' : ''}`} aria-label="Back to top" tabIndex={show ? 0 : -1}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Icon name="up" size={18} /></button>
+  )
+}
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return <section className="row"><h2>{label}</h2><div className="row-body">{children}</div></section>
@@ -156,7 +184,7 @@ function Talks() {
               {TALKS.filter(t => t.year === y).map(t => (
                 <li key={t.title + t.date}>
                   <p className="pt">{t.title}</p>
-                  <p className="pm">{t.event}, {t.where}. {t.date}. <span className={`role r-${t.role.split(' ')[0].toLowerCase()}`}>{t.role}</span></p>
+                  <p className="pm">{t.event}, {t.where}. {t.date}. <RoleTag role={t.role} /></p>
                 </li>
               ))}
             </ul>
@@ -308,6 +336,7 @@ export default function App() {
         {route === 'teaching' && <Teaching />}
         {route === 'contact' && <Contact />}
       </main>
+      <ScrollUi />
       <footer><span>{NAME}, {BASE}</span><span className="fl"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href="#/contact">Contact</a></span></footer>
     </div>
     </>
