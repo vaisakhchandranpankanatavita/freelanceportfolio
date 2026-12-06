@@ -560,3 +560,6 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 
 /* active nav tab: no pill, bold black */
 .top nav a.on,.top nav a[aria-current=page],.top nav a.on:hover{background:none!important;box-shadow:none!important;color:#000!important;font-weight:700!important}
+
+/* title bar name: no underline */
+.top .mark,.top .mark:hover{background:none!important;padding-bottom:0}
