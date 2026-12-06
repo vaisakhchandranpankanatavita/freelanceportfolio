@@ -191,6 +191,32 @@ function PageHead({ title, lead }: { title: string; lead: string }) {
   return <header className="phead"><h1>{title}</h1><p className="lede sm">{lead}</p></header>
 }
 
+function Splash({ onDone }: { onDone: () => void }) {
+  useEffect(() => {
+    document.documentElement.classList.add('splashing')
+    const t = setTimeout(() => { document.documentElement.classList.remove('splashing'); onDone() }, 3000)
+    return () => { clearTimeout(t); document.documentElement.classList.remove('splashing') }
+  }, [onDone])
+  const word = 'portfolio.'
+  return (
+    <div className="splash" aria-hidden="true">
+      <h2 className="sp-title">
+        {word.split('').map((c, i) => <span key={i} className="sp-mask"><span style={{ animationDelay: `${0.25 + i * 0.055}s` }}>{c}</span></span>)}
+      </h2>
+      <i className="sp-v" /><i className="sp-h" />
+      <div className="sp-meta">
+        <p className="sp-name">
+          {['DIVYA', 'HARIHARAN'].map((w, r) => (
+            <span key={w} className="sp-row">{w.split('').map((c, i) => <span key={i} style={{ animationDelay: `${1 + r * 0.25 + i * 0.045}s` }}>{c}</span>)}</span>
+          ))}
+        </p>
+        <p className="sp-sub">Academic portfolio</p>
+      </div>
+      <p className="sp-foot">ENGLISH LITERATURE</p>
+    </div>
+  )
+}
+
 function useSmooth() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -234,10 +260,16 @@ function useReveal(dep: string) {
 
 export default function App() {
   const route = useRoute()
+  const [splash, setSplash] = useState(() => {
+    try { if (sessionStorage.getItem('dh-splash') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; sessionStorage.setItem('dh-splash', '1') } catch { /* ignore */ }
+    return true
+  })
   useSmooth()
-  useReveal(route)
+  useReveal(splash ? 'splash' : route)
   useEffect(() => { document.title = `${route === 'bio' ? NAME : ROUTES.find(r => r.id === route)!.label} · ${NAME}` }, [route])
   return (
+    <>
+    {splash && <Splash onDone={() => setSplash(false)} />}
     <div className="shell">
       <header className="top">
         <a className="mark" href="#/">{NAME}</a>
@@ -254,5 +286,6 @@ export default function App() {
       </main>
       <footer><span>{NAME}, {BASE}</span><span className="fl"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href="#/contact">Contact</a></span></footer>
     </div>
+    </>
   )
 }
