@@ -1017,3 +1017,12 @@ em{color:var(--mute)}
 #about .edu time,#about .edu p{color:var(--mute)}
 #about .t{color:#55554f}
 @media (max-width:900px){.hero .name{font-size:min(calc((100vw - 44px)/8.3),92px)!important}}
+
+/* v8 · crisp display type: Inter Tight replaces the wide Syne */
+:root{--head:'Inter Tight','Inter',system-ui,sans-serif}
+h1,h2,h3,.hero .name{letter-spacing:-.035em}
+.hero .name{font-weight:800;letter-spacing:-.045em;line-height:.9}
+.hero .ri,.bnav a:not(.btn),.logo{letter-spacing:-.01em}
+@media (max-width:900px){.hero .name{font-size:min(calc((100vw - 44px)/5.6),124px)!important}}
+@media (min-width:901px){.hero .name{font-size:clamp(60px,min(12.2vw,20svh),230px)}}
+.hero .name{letter-spacing:-.025em}
