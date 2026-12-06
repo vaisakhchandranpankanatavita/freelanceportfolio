@@ -610,7 +610,7 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 @media (max-width:820px){
   .shell{padding-top:60px}
   main{padding-top:10px}
-  .intro{min-height:calc(100svh - 60px - 10px - 18px)}
+  .intro{min-height:calc(var(--vh0,100svh) - 60px - 10px - 18px)}
   .intro-text h1{margin-top:12px}
 }
 
@@ -635,3 +635,13 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
   .intro .portrait{width:120px;max-width:120px;height:120px}
   .intro-text .ilabel{align-self:start;margin-top:32px}
 }
+
+/* phone nav: tabs spread evenly across the full width */
+@media (max-width:820px){
+  .top nav{display:flex;width:100%;justify-content:space-between;gap:0;overflow:visible}
+  .top nav a{flex:1 1 auto;text-align:center;padding-inline:2px}
+}
+@media (max-width:820px){.top nav a{flex:none;padding-inline:0}.top nav{padding-inline:2px}}
+@media (max-width:820px){.top nav{padding-inline:0;margin-inline:6px -6px;width:auto}}
+@media (max-width:820px){.top nav{width:100%;margin-inline:6px 0}}
+@media (max-width:820px){.top nav{margin-inline:0}}

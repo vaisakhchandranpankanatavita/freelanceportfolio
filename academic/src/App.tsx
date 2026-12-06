@@ -60,6 +60,18 @@ function RoleTag({ role }: { role: string }) {
 function ScrollUi() {
   const [show, setShow] = useState(false)
   useEffect(() => {
+    // lock the hero height once (re-measured only when the width changes) so mobile toolbars collapsing while scrolling never move the layout
+    let w = 0
+    const lock = () => {
+      if (w === window.innerWidth) return
+      w = window.innerWidth
+      document.documentElement.style.setProperty('--vh0', `${window.innerHeight}px`)
+    }
+    lock()
+    window.addEventListener('resize', lock)
+    return () => window.removeEventListener('resize', lock)
+  }, [])
+  useEffect(() => {
     let raf = 0
     const on = () => {
       cancelAnimationFrame(raf)
