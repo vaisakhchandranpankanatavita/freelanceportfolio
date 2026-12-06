@@ -580,3 +580,9 @@ a.vthumb .vid-play .ic{color:#16171a;margin-left:1px}
 @media (max-width:380px){.top nav a{letter-spacing:.03em;font-size:10.5px;padding-inline:8px}}
 @media (max-width:440px){.top nav a{letter-spacing:.03em;font-size:11px;padding-inline:7px}.top nav{gap:0}}
 @media (max-width:350px){.top nav a{font-size:10px;padding-inline:5px;letter-spacing:.02em}}
+
+/* home name: static deep gradient + a soft light sheen that glides across every few seconds */
+.intro-text h1,.intro-text h1.rv.in{background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%),linear-gradient(100deg,#0E0E10 0%,#1d2440 45%,#0E0E10 75%,#23283a 100%);background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:160% 0,0 0;-webkit-background-clip:text;background-clip:text}
+.intro-text h1.rv.in{animation:rise 1.1s cubic-bezier(.16,.8,.24,1) var(--d,0ms) both,nameSheen 7s cubic-bezier(.45,.05,.3,1) 1.6s infinite}
+@keyframes nameSheen{0%{background-position:160% 0,0 0}45%,100%{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.intro-text h1,.intro-text h1.rv.in{animation:none;background-position:160% 0,0 0}}
