@@ -61,3 +61,13 @@ export const SOCIALS = [
   { label: 'Web of Science', href: 'https://www.webofscience.com/wos/author/record/KDP-1587-2024' },
   { label: 'Blog', href: 'https://divyaspen.wordpress.com' },
 ]
+
+export const INTERESTS = [
+  'Disability Studies',
+  'Autism Representation',
+  'Eugenics',
+  'Trauma Studies',
+  'Literary Studies',
+  'English Language Teaching',
+  'Inclusive Education',
+]

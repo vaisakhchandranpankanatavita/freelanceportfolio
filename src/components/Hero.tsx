@@ -1,13 +1,10 @@
 import photo from '../assets/photo.png'
-import { HIGHLIGHTS } from '../data'
+import { INTERESTS } from '../data'
 import Split from './Split'
 import Reveal from './Reveal'
 
-const H = HIGHLIGHTS
-const Stat = ({ i, delay }: { i: number; delay: number }) => (
-  <Reveal className={`hl hl${i + 1}`} delay={delay}>
-    <b>{H[i].value}</b><span>{H[i].label}</span><small>{H[i].sub}</small>
-  </Reveal>
+const Item = ({ t, delay }: { t: string; delay: number }) => (
+  <Reveal as="li" className="ri" delay={delay}>{t}</Reveal>
 )
 
 export default function Hero() {
@@ -19,15 +16,15 @@ export default function Hero() {
       </Split>
 
       <Reveal className="title-below" delay={200}>
-        <p>English Literature Lecturer, Researcher &amp; Author</p>
+        <p>Academic Portfolio</p>
       </Reveal>
 
       <div className="cols">
         <div className="col lc">
-          <Reveal className="side l">
-            <p className="role">PhD in English, Lincoln University College</p>
-          </Reveal>
-          <div className="grp"><Stat i={0} delay={300} /><Stat i={1} delay={410} /></div>
+          <ul className="ri-col" aria-label="Research interests">
+            <Reveal as="li" className="ri ri-h" delay={260}>Research interests</Reveal>
+            {INTERESTS.slice(0, 3).map((t, i) => <Item key={t} t={t} delay={340 + i * 90} />)}
+          </ul>
         </div>
 
         <div className="fig">
@@ -35,12 +32,15 @@ export default function Hero() {
         </div>
 
         <div className="col rc">
-          <Reveal className="hl cur" delay={250}>
-            <span>Al Bayan College</span>
-          </Reveal>
-          <div className="grp"><Stat i={2} delay={520} /><Stat i={3} delay={630} /></div>
+          <ul className="ri-col" aria-hidden="true">
+            {INTERESTS.slice(3).map((t, i) => <Item key={t} t={t} delay={380 + i * 90} />)}
+          </ul>
         </div>
       </div>
+
+      <ul className="ri-m" aria-label="Research interests">
+        {INTERESTS.map(t => <li key={t}>{t}</li>)}
+      </ul>
 
     </section>
   )
