@@ -72,7 +72,7 @@ export default function Contact() {
           <div className="grid gap-3 sm:grid-cols-2">{send.map(([label, app, href], i) => <a key={app} href={href} target={i < 2 ? '_blank' : undefined} rel="noopener" onClick={e => check(e, app)} className={`btn ${i ? '' : 'solid sm:col-span-2'}`}>{label}</a>)}</div>
           <p role="status" className="small">{status}</p>
         </form>
-        <div className="col-span-12 shore flex flex-wrap items-center justify-between gap-x-8"><p className="label">Muscat, Sultanate of Oman</p><a className="link py-2.5" href="#top">Back to top</a></div>
+        <div className="col-span-12 shore flex flex-wrap items-center justify-between gap-x-3 max-sm:[&_.label]:text-[13px] max-sm:[&_.label]:tracking-[.02em]"><p className="label">Muscat, Sultanate of Oman</p><a className="link py-2.5" href="#top">Back to top</a></div>
       </div>
     </footer>
   )

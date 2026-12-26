@@ -109,7 +109,7 @@ function About() {
         <div className="portrait col-span-12 aspect-square sm:col-span-6 lg:col-span-4 lg:aspect-[4/5] lg:self-start"><img src="./divya.jpg" width="638" height="958" alt="Dr. Divya Hariharan standing in a bright corridor, in a black blazer and navy shirt" className="size-full object-cover object-[50%_45%] lg:object-[50%_62%]" /></div>
         <div className="col-span-12 lg:col-span-7 lg:col-start-6">
           <h2>A scholar of English literature, researcher and author whose work unites <i>literary criticism</i>, disability studies and <i>inclusive education</i>.</h2>
-          <div className="mt-8 max-w-[64ch] space-y-5">
+          <div className="mt-8 max-w-[58ch] space-y-6">
             <p>Holding a doctorate in English, she examines how literature and media represent disability, gender and identity, and how those representations shape social attitudes. Her interdisciplinary research also addresses student wellbeing and the teaching of English, and has been published in academic volumes, conference proceedings and peer-reviewed international journals.</p>
             <p>As an educator, she is committed to rigorous and inclusive teaching that cultivates critical thinking, clarity of expression and intellectual independence. Her academic experience encompasses curriculum development, programme coordination, student mentorship and institutional service, and her contribution to teaching and research has been formally recognised.</p>
             <p>Her work as an author of fiction and poetry, and as an anthology editor, informs a scholarly practice attentive to both the craft of writing and its social purpose.</p>
@@ -128,7 +128,7 @@ function Research() {
   return (
     <Section id="research" oat field title={<>Fields of <i>research</i></>} intro="An interdisciplinary programme spanning literary criticism, disability studies, gender studies and education.">
       <ul className="lines border-t border-[#d5cdbd]">
-        {FIELDS.map(([t, d]) => <li key={t} className="grid gap-x-8 gap-y-2 border-b border-[#d5cdbd] py-6 sm:grid-cols-[2fr_3fr]"><h3 className="title">{t}</h3><Html as="p" text={d} /></li>)}
+        {FIELDS.map(([t, d]) => <li key={t} className="grid gap-x-8 gap-y-2 border-b border-[#d5cdbd] py-7 sm:grid-cols-[2fr_3fr]"><h3 className="title">{t}</h3><Html as="p" text={d} /></li>)}
       </ul>
       <div className="thesis mt-16">
         <img className="b1" src="./art-bird1.svg" alt="" /><img className="b2" src="./art-bird2.svg" alt="" /><img className="b3" src="./art-bird5.svg" alt="" />
@@ -156,10 +156,10 @@ function useMore(section: string) {
   return { open, setOpen, list, toggle }
 }
 const Row = ({ when, title, href, note, kind, name }: { when: ReactNode; title: string; href?: string; note: string; kind: string; name?: string }) => (
-  <li className="grid gap-x-8 gap-y-2 border-b border-current/15 py-6 sm:grid-cols-[84px_1fr]" style={{ viewTransitionName: name }}>
+  <li className="grid gap-x-8 gap-y-2 border-b border-current/15 py-7 sm:grid-cols-[88px_1fr]" style={{ viewTransitionName: name }}>
     <span className="label sm:pt-1">{when}</span>
     <div>
-      <h3 className="title">{href ? <a className="transition-colors hover:text-clay" href={href}>{title}</a> : title}</h3>
+      <h3 className="title">{href ? <a className="out transition-colors hover:text-clay" href={href}>{title}</a> : title}</h3>
       <Html as="p" className="small mt-2" text={note} />
       <p className="label mt-3">{kind}</p>
     </div>
@@ -203,7 +203,7 @@ function Publications() {
       {hits.length > LIMIT && <button className="btn noprint mt-8 max-sm:w-full" onClick={toggle}>{open ? 'Show fewer' : `Show all ${hits.length} publications`}</button>}
       <div className="mt-20 grid gap-12 sm:grid-cols-2 sm:gap-8">
         <div><h3>Patent and registered design</h3><ul className="lines mt-4 border-t border-rule">{PATENTS.map(([t, d]) => <li key={t} className="border-b border-rule py-5"><p className="title">{t}</p><p className="small mt-2">{d}</p></li>)}</ul></div>
-        <div><h3>Published with students</h3><ul className="lines mt-4 border-t border-rule">{STUDENTS.map(([t, d, u]) => <li key={u} className="border-b border-rule py-5"><a className="title link" href={u} dangerouslySetInnerHTML={{ __html: t }} /><p className="small mt-2">{d}</p></li>)}</ul></div>
+        <div><h3>Published with students</h3><ul className="lines mt-4 border-t border-rule">{STUDENTS.map(([t, d, u]) => <li key={u} className="border-b border-rule py-5"><a className="title out block transition-colors hover:text-clay" href={u} dangerouslySetInnerHTML={{ __html: t }} /><p className="small mt-2">{d}</p></li>)}</ul></div>
       </div>
     </Section>
   )
@@ -255,7 +255,7 @@ function Teaching() {
         {TEACHING.map(([t, when, items]) => (
           <div key={t} className="grid gap-x-8 gap-y-4 border-b border-rule py-8 sm:grid-cols-[2fr_3fr]">
             <div><h3 className="title">{t}</h3><p className="small mt-2">{when}</p></div>
-            <ul className="space-y-3">{items.map(x => <Html key={x} as="li" text={x} />)}</ul>
+            <ul className="points space-y-3">{items.map(x => <Html key={x} as="li" text={x} />)}</ul>
           </div>
         ))}
       </div>
@@ -269,7 +269,7 @@ function Talks() {
     <Section id="talks" oat title={<>Talks and <i>workshops</i></>} intro="Conference papers, workshops and webinars presented in Oman, Bahrain, India and the United Arab Emirates, in person and online.">
       <ol ref={list} className="lines border-t border-current/15">{TALKS.slice(0, open ? undefined : LIMIT).map(([when, title, note, kind]) => <Row key={when + title} when={when} title={title} note={note} kind={kind || 'Paper'} />)}</ol>
       <button className="btn noprint mt-8 max-sm:w-full" onClick={toggle}>{open ? 'Show fewer' : `Show all ${TALKS.length} talks`}</button>
-      <details className="mt-8"><summary className="cursor-pointer ui py-2.5 transition-colors hover:text-clay">Conferences and lectures attended</summary><ul className="mt-2 space-y-3">{ATTENDED.map(a => <li key={a}>{a}</li>)}</ul></details>
+      <details className="mt-8"><summary className="cursor-pointer ui py-2.5 transition-colors hover:text-clay">Conferences and lectures attended</summary><ul className="points mt-2 space-y-3">{ATTENDED.map(a => <li key={a}>{a}</li>)}</ul></details>
     </Section>
   )
 }
@@ -282,7 +282,7 @@ function Education() {
           <div key={t}>
             <h3>{t}</h3>
             <ul className="lines mt-4 border-t border-rule">{rows.map(([when, what, note]) => (
-              <li key={when + what} className="grid grid-cols-[88px_1fr] gap-x-4 border-b border-rule py-4 sm:gap-x-8"><span className="label pt-0.5">{when}</span><div><Html as="p" className="title" text={what} />{note && <Html as="p" className="small mt-1" text={note} />}</div></li>
+              <li key={when + what} className="grid gap-x-8 gap-y-1 border-b border-rule py-5 sm:grid-cols-[88px_1fr]"><span className="label pt-0.5">{when}</span><div><Html as="p" className="title" text={what} />{note && <Html as="p" className="small mt-1" text={note} />}</div></li>
             ))}</ul>
           </div>
         ))}

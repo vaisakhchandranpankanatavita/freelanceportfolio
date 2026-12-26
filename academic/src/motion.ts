@@ -138,14 +138,14 @@ export const startMotion = () => {
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h)
       }
       const big = Math.max(w, h) * .55
-      wash(w * (.2 + .16 * Math.sin(t * .16)), h * (.35 + .22 * Math.cos(t * .13)), big, '143,208,192', .3)
-      wash(w * (.82 + .14 * Math.cos(t * .14)), h * (.6 + .24 * Math.sin(t * .17)), big, '246,190,140', .28)
+      wash(w * (.2 + .16 * Math.sin(t * .16)), h * (.35 + .22 * Math.cos(t * .13)), big, '143,208,192', .2)
+      wash(w * (.82 + .14 * Math.cos(t * .14)), h * (.6 + .24 * Math.sin(t * .17)), big, '246,190,140', .18)
 
       s.px = s.x < -900 ? s.px ?? w * .3 : (s.px ?? s.x) + (s.x - (s.px ?? s.x)) * .08 * dt
       s.py = s.x < -900 ? s.py ?? h * .5 : (s.py ?? s.y) + (s.y - (s.py ?? s.y)) * .08 * dt
       s.f = (s.f ?? 0) + ((s.x < -900 ? 0 : 1) - (s.f ?? 0)) * .05 * dt
       const gap = w < 760 ? 34 : 40
-      ctx.lineWidth = 1.2; ctx.strokeStyle = '#ddd2be'
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#e2d8c7'
       ctx.beginPath()
       for (let y0 = -30; y0 < h + 40; y0 += gap) for (let x = -14; x <= w + 14; x += 14) {
         const dx = (x - s.px) / 200, dy = (y0 - s.py) / 130, near = Math.exp(-dx * dx - dy * dy) * s.f
@@ -161,7 +161,9 @@ export const startMotion = () => {
         l.x += l.v * dt
         if (l.x > w + 20) { l.x = -20; l.y = Math.random() * h }
         const y = l.y + rise(l.x, l.y, t), lean = Math.atan2(rise(l.x + 8, l.y, t) - rise(l.x - 8, l.y, t), 16)
-        ctx.save(); ctx.globalAlpha = .5; ctx.translate(l.x, y); ctx.rotate(lean + Math.sin(t * 1.1 + l.f) * .7); ctx.scale(1, .4 + .6 * Math.abs(Math.cos(t * .8 + l.f)))
+        // Leaves keep to the open side of the page and thin out before they reach the words.
+        const clear = w < 1024 ? .16 : .1 + .55 * Math.min(1, Math.max(0, (w * .36 - l.x) / 90, (l.x - w * .95) / 40))
+        ctx.save(); ctx.globalAlpha = clear; ctx.translate(l.x, y); ctx.rotate(lean + Math.sin(t * 1.1 + l.f) * .7); ctx.scale(1, .4 + .6 * Math.abs(Math.cos(t * .8 + l.f)))
         ctx.beginPath(); ctx.ellipse(0, 0, l.s, l.s * .44, 0, 0, 6.3); ctx.fillStyle = l.c; ctx.fill(); ctx.restore()
       }
     })
