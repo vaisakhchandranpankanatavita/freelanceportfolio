@@ -13,5 +13,5 @@ export function hideLoader() {
     setTimeout(() => loader.remove(), 1000)
   }
   loader.addEventListener('click', leave) // a tap skips it
-  Promise.all([Promise.race([ready, wait(4000)]), wait(reduce ? 300 : 2200)]).then(leave)
+  Promise.all([Promise.race([ready, wait(4000)]), wait(reduce ? 300 : 3300)]).then(leave)
 }
