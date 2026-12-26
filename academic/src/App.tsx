@@ -93,7 +93,7 @@ function Hero() {
         </div>
         <div className="col-span-12 max-[900px]:text-white md:col-span-5">
           <p className="title">Advancing research on <i>representation</i>, identity and <i>inclusion</i> in literature and media, with a sustained commitment to excellence in English language and literary education.</p>
-          <p className="mt-6 flex flex-wrap gap-3 max-sm:*:flex-1 max-sm:*:whitespace-nowrap max-sm:*:px-3"><a className="btn solid" href="#publications">Read publications</a><a className="btn" href="./resume.pdf" download="Divya-Hariharan-CV.pdf">Download CV</a></p>
+          <p className="mt-6"><a className="btn solid" href="#publications">Read publications</a></p>
         </div>
       </div>
     </section>
