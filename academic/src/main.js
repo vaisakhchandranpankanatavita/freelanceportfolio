@@ -73,12 +73,15 @@ addEventListener('afterprint', () => { draw(); drawTalks() })
 
 // ---- header
 const menu = $('menu'), nav = $('nav')
-const setMenu = o => { menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; nav.classList.toggle('open', o) }
+const setMenu = o => { menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; nav.classList.toggle('open', o); solid() }
 menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true')
 nav.onclick = e => { if (e.target.closest('a')) setMenu(false) }
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus() } })
 document.addEventListener('click', e => { if (!e.target.closest('#bar')) setMenu(false) })
 new IntersectionObserver(([e]) => $('bar').classList.toggle('past', !e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(document.querySelector('h1'))
+const solid = () => $('bar').classList.toggle('solid', scrollY > 8 || nav.classList.contains('open'))
+addEventListener('scroll', solid, { passive: true })
+solid()
 const links = [...nav.querySelectorAll('a')]
 const ind = nav.querySelector('.ind')
 const slide = () => {

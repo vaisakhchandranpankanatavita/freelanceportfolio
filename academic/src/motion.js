@@ -50,10 +50,9 @@ const scene = (canvas, host, draw) => {
 
 // ---- leaves leave the tree, ride the wind and scatter from the pointer
 const COLOURS = ['#2f9a92', '#8fd0c0', '#f4b63f', '#ffd97a', '#e2543f', '#f3806b']
-const hero = document.getElementById('top'), art = document.getElementById('art'), leaves = []
+const hero = document.getElementById('top'), stage = document.querySelector('.stage'), leaves = []
 const spawn = (s, l = {}, scatter) => {
-  const H = art.clientHeight, W = Math.max(s.w, H * 2.9167), left = (s.w - W) / 2, u = W / 1400
-  const top = s.h - 480 * u + (480 * u - H) * .4
+  const W = stage.offsetWidth, left = (s.w - W) / 2, u = W / 1400, top = s.h - 480 * u
   l.x = left + (500 + Math.random() * 390) * u
   l.y = top + (70 + Math.random() * 130) * u
   l.vx = .3; l.vy = 0; l.age = 0
@@ -71,7 +70,7 @@ scene(document.getElementById('wind'), hero, (s, dt, t) => {
   while (leaves.length < want) leaves.push(spawn(s, {}, true))
   leaves.length = want
   ctx.clearRect(0, 0, w, h)
-  const edge = h - art.clientHeight
+  const edge = h - stage.offsetHeight
   s.vx *= .92; s.vy *= .92
   for (const l of leaves) {
     // A slow swirling field; the pointer adds its own current.
