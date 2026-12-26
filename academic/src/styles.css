@@ -116,7 +116,7 @@
 .stage .bird { --z: 46px; } .stage .b2 { --z: 64px; } .stage .b4 { --z: 30px; } .stage .gust { --z: 38px; }
 
 /* the words on the right surface as the loading scene clears */
-.play .hero-copy > :last-child { animation: surface 1.6s .9s var(--ease-soft) backwards; }
+.play .hero-copy > :last-child { animation: surface 1.2s .15s var(--ease-soft) backwards; }
 .loading .hero-copy > :last-child { animation-play-state: paused; }
 @keyframes surface { from { opacity: 0; transform: translateY(26px); } }
 

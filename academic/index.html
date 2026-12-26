@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="loading" lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -19,12 +19,15 @@
     </style>
     <noscript><style>#loader { display: none; } html.loading { overflow: auto; }</style></noscript>
   </head>
-<body><div id="loader" role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas></div>
+<body><!-- Loading screen is off: remove "hidden" to show it again. -->
+    <div id="loader" hidden role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas></div>
     <script>
     // Loading scene, inline so it starts before anything else has arrived. A seed, one line, a tree:
     // ink on paper, with the seed's colour returning in a single leaf.
     (function () {
       var box = document.getElementById('loader'), cv = box.firstChild, c = cv.getContext('2d'), root = document.documentElement
+      if (box.hidden) return box.remove()
+      root.classList.add('loading')
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
       try { var m = localStorage.getItem('motion'); if (m) calm = m === 'off' } catch (e) {}
       if (calm) box.classList.add('calm')
