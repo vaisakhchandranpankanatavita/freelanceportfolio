@@ -6,7 +6,7 @@ import { isStill, onStill } from './motion'
 export function flyingName(onDock: (docked: boolean) => void) {
   const from = [...document.querySelectorAll<HTMLElement>('[data-from]')]
   const to = [...document.querySelectorAll<HTMLElement>('[data-to]')]
-  const fade = [...document.querySelectorAll<HTMLElement>('[data-fade]')] // "Dr." and the line under the name, out of the way
+  const fade = [...document.querySelectorAll<HTMLElement>('[data-fade]')] // the line under the name, out of the way
   // Where the two words sit in the heading (h) and in the bar (b), in viewport pixels at the top of the page.
   let h: DOMRect[] = [], b: DOMRect[] = []
   let distance = 1, scale = 1, p = 0, raf = 0
@@ -19,10 +19,13 @@ export function flyingName(onDock: (docked: boolean) => void) {
     const q = isStill() ? +(p > .6) : p
     if (q === 1) to.forEach(word => { word.style.transform = '' })
     else {
-      const across = ease(q), size = mix(scale, 1, across)
+      const across = ease(q), a = ease(q / .4)
       const x = mix(h[0].left, b[0].left, across), y = b[0].top + (h[0].top - b[0].top) * (1 - q) ** 3
       // The surname first slides clear to the side, then rises into line, so the words never collide.
-      const x2 = x + mix((h[1].left - h[0].left) / scale, b[1].left - b[0].left, ease(q / .4)) * size
+      const gap = mix((h[1].left - h[0].left) / scale, b[1].left - b[0].left, a)
+      // Never wider than the screen on the way.
+      const size = Math.min(mix(scale, 1, across), (document.documentElement.clientWidth - x - 10) / (gap + b[1].width))
+      const x2 = x + gap * size
       const y2 = y + mix((h[1].top - h[0].top) / scale, b[1].top - b[0].top, ease((q - .35) / .65)) * size
       to[0].style.transform = `translate(${x - b[0].left}px, ${y - b[0].top}px) scale(${size})`
       to[1].style.transform = `translate(${x2 - b[1].left}px, ${y2 - b[1].top}px) scale(${size})`

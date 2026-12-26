@@ -47,7 +47,7 @@ function Header() {
     <header ref={bar} className={`bar fixed inset-x-0 top-0 z-10 border-b transition-colors duration-300 ${filled ? 'glass border-ink/10' : 'glass clear border-white/20'}`}>
       <div className="wrap flex h-[71px] items-center justify-between">
         <a href="#top" className={`flex min-h-11 items-center font-serif text-[21px] font-light leading-[1.02] tracking-[-.02em] transition-colors duration-200 ${filled ? '' : 'pointer-events-none text-white'}`} tabIndex={filled ? 0 : -1} aria-hidden={!filled}>
-          <span><span data-to className="inline-block origin-top-left">Divya</span> <i data-to className="inline-block origin-top-left">Hariharan</i></span>
+          <span><span data-to className="inline-block origin-top-left">Dr. Divya</span> <i data-to className="inline-block origin-top-left">Hariharan</i></span>
         </a>
         <button ref={button} className={`min-h-11 pl-5 font-medium lg:hidden ${filled ? '' : 'text-white'}`} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="nav" aria-label="Sections" onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}
@@ -79,7 +79,7 @@ function Hero() {
       <canvas id="wind" className="wind" aria-hidden="true" />
       <div className="hero-copy wrap grid12 items-end gap-y-6">
         <div className="col-span-12 text-white md:col-span-7">
-          <h1 className="text-[clamp(48px,5.4vw,72px)] leading-[1.02]"><span data-fade>Dr.</span> <span data-from className="inline-block">Divya</span><br /><i data-from className="inline-block">Hariharan</i></h1>
+          <h1 className="text-[clamp(48px,5.4vw,72px)] leading-[1.02]"><span data-from className="inline-block">Dr. Divya</span><br /><i data-from className="inline-block">Hariharan</i></h1>
           <p data-fade className="mt-5 max-lg:text-[#e6f1f2]">Scholar of English literature, researcher and author</p>
         </div>
         <div className="col-span-12 max-[900px]:text-white md:col-span-5">
