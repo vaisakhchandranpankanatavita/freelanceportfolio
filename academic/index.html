@@ -10,9 +10,9 @@
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
-      html.loading { overflow: hidden; background: #0e3b47; }
+      html.loading { overflow: hidden; background: #f9f7f2; }
       html.loading .stage { animation-play-state: paused; }
-      #loader { position: fixed; inset: 0; z-index: 50; background: #0e3b47; transition: opacity 1.1s ease-in-out; }
+      #loader { position: fixed; inset: 0; z-index: 50; background: #f9f7f2; transition: opacity 1s ease-in-out; }
       #loader canvas { width: 100%; height: 100%; }
       #loader.done { opacity: 0; pointer-events: none; } #loader.calm { transition-duration: .15s; }
       @media print { #loader { display: none; } }
@@ -21,95 +21,51 @@
   </head>
 <body><div id="loader" role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas></div>
     <script>
-    // Loading scene, inline so it starts before anything else has arrived: a seed falls, and a tree grows from it.
+    // Loading scene, inline so it starts before anything else has arrived. A seed, one line, a tree:
+    // ink on paper, with the seed's colour returning in a single leaf.
     (function () {
       var box = document.getElementById('loader'), cv = box.firstChild, c = cv.getContext('2d'), root = document.documentElement
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
       try { var m = localStorage.getItem('motion'); if (m) calm = m === 'off' } catch (e) {}
       if (calm) box.classList.add('calm')
-      var W, H, S, X, Y, seed = 2066
-      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
-      var sat = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n }
-      var ease = function (n) { n = sat(n); return n * n * n * (n * (n * 6 - 15) + 10) }
-      var sin = Math.sin, cos = Math.cos
-      var LEAF = ['#2f9a92', '#8fd0c0', '#f4b63f', '#ffd97a', '#e2543f', '#f3806b', '#fdf0c4']
+      var INK = '#1c1b19', CLAY = '#b85d3b', W, H, S, X, Y
+      var ease = function (n) { n = n < 0 ? 0 : n > 1 ? 1 : n; return n * n * n * (n * (n * 6 - 15) + 10) }
 
-      // ---- the tree, as curved limbs; every point knows how far it is from the seed
-      var limbs = [], leaves = [], REACH = 0
-      ;(function grow(x, y, a, len, depth, d) {
-        var n = 9, pts = [[x, y, d]], curl = (depth ? (cos(a) > 0 ? -1 : 1) * (.01 + rnd() * .04) : .012), wob = rnd() * 6
-        for (var i = 1; i <= n; i++) {
-          a += curl + sin(i * .9 + wob) * .045
-          x += cos(a) * len / n; y += sin(a) * len / n; d += len / n
-          pts.push([x, y, d])
-          if (depth > 1 && i > 2 && rnd() < .5) leaves.push({ x: x, y: y, d: d, a: a + (rnd() < .5 ? -1 : 1) * (.5 + rnd() * .8), s: 7.5 + rnd() * 4.5, c: LEAF[rnd() * 7 | 0], f: rnd() * 6.3 })
-        }
-        limbs.push(pts); REACH = Math.max(REACH, d)
-        if (depth === 4) return
-        var kids = depth ? 2 + (rnd() < .4) : 4
-        for (var k = 0; k < kids; k++) {
-          var from = pts[depth ? n - (k === 2 ? 4 : 0) : n - [0, 0, 2, 3][k]]
-          var turn = depth ? (k === 2 ? (rnd() - .5) * 1.6 : (k ? 1 : -1) * (.3 + rnd() * .3)) : [-.4, .36, -1.02, 1][k]
-          grow(from[0], from[1], a * .92 - Math.PI / 2 * .08 + turn, len * (.7 + rnd() * .14), depth + 1, from[2])
-        }
-      })(0, 0, -Math.PI / 2, 38, 0, 0)
-      limbs.reverse()
-      // Same proportions as the tree on the page, so that one can become the other.
-      var lo = 0, hi = 0, top = 0
-      leaves.forEach(function (l) { lo = Math.min(lo, l.x); hi = Math.max(hi, l.x); top = Math.min(top, l.y) })
-      var fit = function (x, y) { var up = sat(-y / 38); return [x * (1 + ((x < 0 ? -56 / lo : 56 / hi) - 1) * up), y * (1 + (-106 / top - 1) * up)] }
-      limbs.forEach(function (p) { p.forEach(function (q) { var f = fit(q[0], q[1]); q[0] = f[0]; q[1] = f[1] }) })
-      leaves.forEach(function (l) { var f = fit(l.x, l.y); l.x = f[0]; l.y = f[1] })
+      // Each limb: a curve [x0, y0, cx, cy, x1, y1], when it starts, how long it takes. Units: 120 tall.
+      var limbs = [[0, 0, 0, -52, 0, -104, .5, 2.4]], leaves = [[0, -104, -Math.PI / 2, 2.45, 1]]
+      // Branches leave the stem by turns, left and right, each as the stem reaches it.
+      ;[[-1, 30, 37, 36], [1, 41, 37, 36], [-1, 54, 30, 31], [1, 65, 26, 28], [-1, 77, 17, 20], [1, 86, 12, 14]].forEach(function (b, n) {
+        var d = b[0], y = -b[1], w = b[2] * d, h = b[3], t0 = .5; while (104 * ease((t0 - .5) / 2.4) < b[1]) t0 += .01
+        var cx = w * .58, cy = y - h * .34
+        limbs.push([0, y, cx, cy, w, y - h, t0, 1.3])
+        leaves.push([w, y - h, -Math.PI / 2 + d * .55, t0 + 1.02, n === 3 ? 2 : 1])
+        if (n < 4) [[.5, 1.25], [.74, -.2]].forEach(function (q, k) {
+          var u = q[0], x = 2 * (1 - u) * u * cx + u * u * w, yy = (1 - u) * (1 - u) * y + 2 * (1 - u) * u * cy + u * u * (y - h)
+          leaves.push([x, yy, -Math.PI / 2 + d * q[1], t0 + .72 + k * .16, 1])
+        })
+      })
+
       function size() {
-        var r = Math.min(2, devicePixelRatio || 1)
+        var r = Math.min(3, devicePixelRatio || 1)
         W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0)
-        S = Math.min(W * .6 / 124, H * .42 / 114); X = W / 2; Y = H * .5 + 57 * S
+        S = Math.min(H * .3, W * .56) / 120; X = W / 2; Y = H / 2 + 60 * S
       }
-      function leaf(x, y, a, s, col) {
-        c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, 0)
-        c.quadraticCurveTo(s * .45, -s * .42, s, 0); c.quadraticCurveTo(s * .45, s * .42, 0, 0); c.fillStyle = col; c.fill(); c.restore()
-      }
-      var LAND = 1.6
       function draw(t) {
-        var front = REACH * 1.3 * ease((t - LAND + .1) / 4.2), q = t - LAND, i, x, y
-        c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round'
-        c.save(); c.translate(X, Y); c.scale(S, S)
-        // the ground: one fine line, opening from where the seed lands
-        var gw = 46 * ease((t - LAND + .5) / 2.2)
-        if (gw > 0) { c.beginPath(); c.moveTo(-gw, 0); c.lineTo(gw, 0); c.strokeStyle = 'rgba(249,247,242,.4)'; c.lineWidth = .8; c.stroke() }
-        c.beginPath(); c.rect(-200, -400, 400, 400); c.clip() // nothing shows below it
-
-        // wind bends the tree more the higher it goes
-        var bend = function (px, py) { var k = -py / 130; return px + (sin(t * 1.15 + py * .016) * 3.6 + sin(t * 2.1 + px * .05) * .9) * k * k * (k < 0 ? 0 : 1) }
-        for (i = 0; i < limbs.length; i++) {
-          var p = limbs[i]
-          for (var n = 1; n < p.length; n++) {
-            var b = p[n], a = p[n - 1], age = front - a[2]; if (age <= 0) break
-            var f = sat(age / (b[2] - a[2])), old = sat(age / 95), wood = ease((age - 14) / 60)
-            c.beginPath(); c.moveTo(bend(a[0], a[1]), a[1]); c.lineTo(bend(a[0] + (b[0] - a[0]) * f, b[1]), a[1] + (b[1] - a[1]) * f)
-            c.lineWidth = .7 + (8.6 * Math.pow(1 - a[2] / REACH, 1.35) + .5) * Math.pow(old, .75)
-            c.strokeStyle = 'rgb(' + (70 + 122 * wood | 0) + ',' + (170 - 42 * wood | 0) + ',' + (140 - 52 * wood | 0) + ')'; c.stroke()
-          }
-        }
-        // the first two leaves ride the tip of the shoot, then give way to the crown
-        var tip = limbs[limbs.length - 1], first = sat((front - 3) / 12) * (1 - ease((front - 34) / 26))
-        if (first > .01) {
-          var e = Math.min(tip.length - 1.001, front / 38 * (tip.length - 1)), i0 = e | 0, fr = e - i0
-          x = tip[i0][0] + (tip[i0 + 1][0] - tip[i0][0]) * fr; y = tip[i0][1] + (tip[i0 + 1][1] - tip[i0][1]) * fr
-          leaf(bend(x, y), y, -2.55 + sin(t * 2) * .08, 17 * first, '#8fd0c0'); leaf(bend(x, y), y, -.6 - sin(t * 2) * .08, 17 * first, '#2f9a92')
-        }
-        for (i = 0; i < leaves.length; i++) {
-          var l = leaves[i], k = sat((front - l.d - 3) / 34); if (!k) continue
-          k = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)
-          leaf(bend(l.x, l.y), l.y, l.a + (1 - k) * 1.3 + sin(t * 1.9 + l.f) * .16, l.s * k, l.c)
-        }
-        // the seed swings down like a feather and gives itself to the shoot
-        var sk = sat((t - .1) * 3) * (1 - ease((q - .15) / .8))
-        if (sk > 0) {
-          var n0 = sat((t - .1) / (LAND - .1)), sw = Math.pow(1 - n0, .8)
-          c.save(); c.translate(sin(n0 * 8.2) * 22 * sw, -120 + 114 * Math.pow(n0, 1.45)); c.rotate(cos(n0 * 8.2) * .9 * (1 - n0)); c.scale(sk, sk)
-          c.beginPath(); c.moveTo(0, -7); c.bezierCurveTo(5.5, -2, 5, 6, 0, 6.5); c.bezierCurveTo(-5, 6, -5.5, -2, 0, -7); c.fillStyle = '#f4b63f'; c.fill(); c.restore()
-        }
+        c.clearRect(0, 0, W, H); c.save(); c.translate(X, Y); c.scale(S, S)
+        c.lineCap = 'round'; c.lineWidth = 1.3 / Math.max(1, S * .8); c.strokeStyle = INK
+        limbs.forEach(function (l) {
+          var g = ease((t - l[6]) / l[7]); if (g < .004) return
+          // the first part of the curve, up to g
+          var ax = l[0] + (l[2] - l[0]) * g, ay = l[1] + (l[3] - l[1]) * g, bx = l[2] + (l[4] - l[2]) * g, by = l[3] + (l[5] - l[3]) * g
+          c.beginPath(); c.moveTo(l[0], l[1]); c.quadraticCurveTo(ax, ay, ax + (bx - ax) * g, ay + (by - ay) * g); c.stroke()
+        })
+        leaves.forEach(function (l) {
+          var g = ease((t - l[3]) / .9); if (g < .02) return
+          c.save(); c.translate(l[0], l[1]); c.rotate(l[2] + (1 - g) * .5); c.scale(g, g); c.beginPath(); c.moveTo(0, 0)
+          c.quadraticCurveTo(5.5, -4.6, 12, 0); c.quadraticCurveTo(5.5, 4.6, 0, 0); c.fillStyle = l[4] === 2 ? CLAY : INK; c.fill(); c.restore()
+        })
+        // the seed
+        var d = ease(t / .7); c.beginPath(); c.arc(0, 0, 2.6 * d, 0, 6.3); c.fillStyle = CLAY; c.fill()
         c.restore()
       }
 
@@ -118,9 +74,9 @@
       function frame(now) {
         // A busy moment slows the scene for an instant instead of making it jump.
         var dt = Math.min(.034, last ? (now - last) / 1000 : .016); last = now; t += dt
-        if (t > 6) grownUp()
-        if (told) gone += dt / 1.2
-        if (gone >= 1) return box.remove()
+        if (t > 4.8) grownUp()
+        if (told) gone += dt
+        if (gone >= 1.1) return box.remove()
         draw(t)
         requestAnimationFrame(frame)
       }
@@ -129,8 +85,8 @@
         told = true; box.classList.add('done'); root.classList.remove('loading')
         if (calm) setTimeout(function () { box.remove() }, 200)
       }
-      size(); addEventListener('resize', function () { size(); if (calm) draw(8) })
-      if (calm) { draw(8); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
+      size(); addEventListener('resize', function () { size(); if (calm) draw(9) })
+      if (calm) { draw(9); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
       box.addEventListener('click', leave)
       setTimeout(leave, 13000) // whatever happens, the page is never held back
       window.loadingScene = { ready: ready, leave: leave, draw: draw }
