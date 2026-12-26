@@ -19,8 +19,9 @@
 .mist{--bg:var(--mist);--line:#c3d4d3}
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
+/* No bounce at the page ends: it drags the header on phones. */
+html{--bar:73px;scroll-behavior:smooth;scroll-padding-top:var(--bar);overscroll-behavior-y:none;background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--bar);overscroll-behavior-y:none;background:#fff;color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 b{font-weight:600}
@@ -44,7 +45,7 @@ a:hover{text-decoration-thickness:2px}
 .btn.main{background:var(--deep);border-color:var(--deep);color:#fff}.btn.main:hover{background:#0f5a6c}
 
 /* header */
-.bar{position:sticky;top:0;z-index:10;background:#fff;padding:0 var(--gut);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar{position:fixed;inset:0 0 auto;z-index:10;transform:translateZ(0);background:#fff;padding:0 var(--gut);border-bottom:1px solid transparent;transition:border-color .2s}
 .bar.past{border-color:var(--line)}
 .bar .in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:600 24px/1 var(--serif)}
@@ -147,7 +148,7 @@ form [aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e
 @media(max-width:900px){
   .brand span{font-size:22px}
   .menu{display:block;min-height:44px;padding:0 0 0 20px;border:0;background:none;color:var(--link);font:600 17px var(--sans);cursor:pointer}
-  .bar .in{height:64px}html{scroll-padding-top:64px}
+  .bar .in{height:64px}html{--bar:65px}
   nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;padding:4px var(--gut) 20px;border-bottom:1px solid var(--line);box-shadow:0 16px 24px #0e3b4726;max-height:calc(100dvh - 64px);overflow:auto}
   nav.open{display:grid}
   nav a,nav a:hover{padding:12px 0;border-bottom:1px solid var(--line);font:500 26px/1.2 var(--serif)}nav a:last-child{border:0}
@@ -166,4 +167,4 @@ form [aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e
 }
 @media(max-width:480px){.f2,.te ul.c{grid-template-columns:1fr}.bg li{grid-template-columns:76px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.bar,.f,.count,.more,form,#cm,.end a,.acts,.art{display:none}.band{padding-block:24px}.deep{--bg:#fff;--ink:#12272e;--soft:#4a5e65;--link:#0f5a6c}.li li,.te,.bk article,.fl>div{break-inside:avoid}}
+@media print{body{padding-top:0}.bar,.f,.count,.more,form,#cm,.end a,.acts,.art{display:none}.band{padding-block:24px}.deep{--bg:#fff;--ink:#12272e;--soft:#4a5e65;--link:#0f5a6c}.li li,.te,.bk article,.fl>div{break-inside:avoid}}
