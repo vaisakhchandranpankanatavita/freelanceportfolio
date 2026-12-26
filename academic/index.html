@@ -16,10 +16,10 @@
       #loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
       #loader p { position: absolute; left: 0; right: 0; top: calc(56% + var(--s) * .24); margin: 0; text-align: center; color: #f9f7f2; font: 300 clamp(26px, 7vw, 36px)/1.3 'Fraunces', Georgia, serif; letter-spacing: -.02em;
         -webkit-mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%;
-        animation: ink 3s 1s cubic-bezier(.4, 0, .2, 1) both; transition: opacity .6s, transform .9s cubic-bezier(.5, 0, .2, 1); }
+        animation: ink 3s 1s cubic-bezier(.4, 0, .2, 1) both; transition: opacity .9s ease-in-out; }
       @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: translateY(10px); } to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; } }
       #loader.done { pointer-events: none; }
-      #loader.done p { opacity: 0; transform: translateY(24px); animation: none; -webkit-mask: none; mask: none; }
+      #loader.done p { opacity: 0; transform: none; animation: none; -webkit-mask: none; mask: none; }
       #loader.calm { transition: opacity .15s; } #loader.calm p { animation: none; -webkit-mask: none; mask: none; } #loader.calm.done { opacity: 0; }
       @media print { #loader { display: none; } }
     </style>
@@ -34,7 +34,7 @@
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
       try { var m = localStorage.getItem('motion'); if (m) calm = m === 'off' } catch (e) {}
       if (calm) box.classList.add('calm')
-      var W, H, S, X, Y, HX, HY, HS, seed = 2066
+      var W, H, S, X, Y, seed = 2066
       var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
       var sat = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n }
       var ease = function (n) { n = sat(n); return n * n * n * (n * (n * 6 - 15) + 10) }
@@ -79,12 +79,6 @@
         cvs.forEach(function (v, i) { var q = i ? r : Math.min(r, 1.5); v.width = W * q; v.height = H * q; ctx[i].setTransform(q, 0, 0, q, 0, 0) })
         S = Math.min(W * .8, H * .5, 430) / 240; X = W / 2; Y = H * .56
       }
-      // Where the page keeps its own book and tree.
-      function home() {
-        var st = document.querySelector('.stage'), b = st && st.parentNode.getBoundingClientRect()
-        if (!b || b.bottom < H * .5) { HX = X; HY = Y; HS = S * 1.15; return }
-        HX = W / 2 - st.offsetWidth * .003; HY = b.top + st.offsetTop + st.offsetHeight * .885; HS = st.offsetWidth * .41 / 158
-      }
       // One water line; every surface in the scene is cut from it.
       function wave(x, t, k) { return (sin(x * .011 / k + t * .9) * 7 + sin(x * .019 / k - t * 1.25 + 2) * 4 + sin(x * .005 / k + t * .5) * 6) * k }
       function water(y, t, k, fill, line) {
@@ -105,10 +99,10 @@
       var LAND = 1.6
       function draw(t, leave) {
         var front = REACH * 1.3 * ease((t - LAND + .1) / 4), grown = sat(front / REACH), i, x, y
-        // Leaving, the scene glides to the page's own tree while the night thins out around it.
-        var go = ease(leave / .62), cx = X + (HX - X) * go, cy = Y + (HY - Y) * go, sc = S * Math.pow(HS / S, go)
-        cvs[0].style.opacity = cvs[2].style.opacity = 1 - ease((leave - .26) / .6)
-        cvs[1].style.opacity = 1 - ease((leave - .66) / .34)
+        // Leaving, nothing moves away: the tree and its light fade where they stand, then the night melts into the page.
+        var stay = 1 - ease(leave / .55)
+        cvs[1].style.opacity = stay
+        cvs[0].style.opacity = cvs[2].style.opacity = 1 - ease((leave - .28) / .72)
 
         c = ctx[0]; c.globalAlpha = 1; c.lineCap = 'round'; c.lineJoin = 'round'
         var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#081f2b'); g.addColorStop(.55, '#0f4252'); g.addColorStop(1, '#17596a')
@@ -131,21 +125,21 @@
           var s = stars[i], tw = out(t / 1.4) * (.4 + .4 * sin(t * 1.6 + s[3])); if (tw <= 0) continue
           c.globalAlpha = tw; c.beginPath(); c.arc(((s[0] + t * .006) % 1) * W, s[1] * H + sin(t * .4 + s[3]) * 4, s[2], 0, 6.3); c.fillStyle = '#f9f7f2'; c.fill()
         }
-        var mk = out((t - .1) / 2) * (1 - ease(leave / .42)), mx = X - 88 * S, my = Y - (118 + mk * 16) * S
+        var mk = out((t - .1) / 2) * stay, mx = X - 88 * S, my = Y - (118 + mk * 16) * S
         c.globalAlpha = 1; glow(mx, my, 64 * S, '253,240,196', .2 * mk * (1 + .15 * sin(t * 1.4)))
-        glow(cx, cy - 62 * sc, 150 * sc, '244,182,63', .24 * grown * (1 + .12 * sin(t * 1.1)))
+        glow(X, Y - 62 * S, 150 * S, '244,182,63', .24 * grown * stay * (1 + .12 * sin(t * 1.1)))
         c.save(); c.globalAlpha = mk; c.translate(mx, my); c.rotate(-.25 + .2 * mk + sin(t * .6) * .03); c.scale(S * .82, S * .82); c.fillStyle = '#fdf0c4'; c.fill(MOON); c.restore()
         c.globalAlpha = 1
 
         // water comes in under the book, and drains away again at the end
-        var sea = cy + 5 * sc + (1 - out(t / 1.5)) * H * .5 + go * H * .1
+        var sea = Y + 5 * S + (1 - out(t / 1.5)) * H * .5
         water(sea - 7 * S, t * 1.1 + 4, .9, '#1b6676', 'rgba(143,208,192,.35)')
 
         c = ctx[1]; c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round'
         // ---- the book, afloat, and everything it carries
         var q = t - LAND, dip = q > 0 ? 5 * Math.exp(-2.4 * q) * sin(7 * q) : 0
         c.save()
-        c.translate(cx, cy + (1 - out(t / 1.3)) * 40 * S + (sin(t * 1.25) * 1.7 * (1 - go) + dip) * S); c.rotate(sin(t * .95) * .016 * (1 - go) + (q > 0 ? .02 * Math.exp(-2 * q) * sin(6 * q) : 0)); c.scale(sc, sc)
+        c.translate(X, Y + (1 - out(t / 1.3)) * 40 * S + (sin(t * 1.25) * 1.7 + dip) * S); c.rotate(sin(t * .95) * .016 + (q > 0 ? .02 * Math.exp(-2 * q) * sin(6 * q) : 0)); c.scale(S, S)
         c.globalAlpha = out(t / .9)
 
         // wind bends the tree more the higher it goes
@@ -157,7 +151,7 @@
             var f = sat(age / (b[2] - a[2])), old = sat(age / 95), wood = ease((age - 14) / 60)
             c.beginPath(); c.moveTo(bend(a[0], a[1]), a[1]); c.lineTo(bend(a[0] + (b[0] - a[0]) * f, b[1]), a[1] + (b[1] - a[1]) * f)
             c.lineWidth = .7 + (8.6 * Math.pow(1 - a[2] / REACH, 1.35) + .5) * Math.pow(old, .75)
-            c.strokeStyle = 'rgb(' + (70 + (122 - 98 * go) * wood | 0) + ',' + (170 - (42 + 75 * go) * wood | 0) + ',' + (140 - (52 + 50 * go) * wood | 0) + ')'; c.stroke()
+            c.strokeStyle = 'rgb(' + (70 + 122 * wood | 0) + ',' + (170 - 42 * wood | 0) + ',' + (140 - 52 * wood | 0) + ')'; c.stroke()
           }
         }
         // the first two leaves ride the tip of the shoot, then give way to the crown
@@ -202,7 +196,7 @@
         c = ctx[2]; c.clearRect(0, 0, W, H); c.lineCap = 'round'
         water(sea + 10 * S, t * 1.3, 1, '#155062', 'rgba(143,208,192,.6)')
         // the tree's light, broken on the water
-        for (i = 0; i < 8; i++) { var len = (62 - i * 5) * S * grown * (.55 + .45 * sin(t * 1.6 + i * 1.9)); y = sea + (22 + i * 5.5) * S; c.globalAlpha = .2 * grown * (1 - i / 9); c.beginPath(); c.moveTo(X - len + sin(t * 1.2 + i) * 8, y); c.lineTo(X + len + sin(t * 1.2 + i) * 8, y); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.6; c.stroke() }
+        for (i = 0; i < 8; i++) { var len = (62 - i * 5) * S * grown * (.55 + .45 * sin(t * 1.6 + i * 1.9)); y = sea + (22 + i * 5.5) * S; c.globalAlpha = .2 * grown * stay * (1 - i / 9); c.beginPath(); c.moveTo(X - len + sin(t * 1.2 + i) * 8, y); c.lineTo(X + len + sin(t * 1.2 + i) * 8, y); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.6; c.stroke() }
         c.globalAlpha = 1
         water(sea + H * .2, t * 1.15 + 9, 1.25, 'rgba(14,59,71,.55)', 'rgba(143,208,192,.28)')
         water(sea + H * .31, t + 15, 1.5, 'rgba(10,39,52,.5)', 'rgba(143,208,192,.18)')
@@ -222,14 +216,14 @@
       }
       function leave() {
         if (told) return
-        told = true; home(); box.classList.add('done'); root.classList.remove('loading')
+        told = true; box.classList.add('done'); root.classList.remove('loading')
         if (calm) setTimeout(function () { box.remove() }, 200)
       }
-      size(); home(); addEventListener('resize', function () { size(); home(); if (calm) draw(8, 0) })
+      size(); addEventListener('resize', function () { size(); if (calm) draw(8, 0) })
       if (calm) { draw(8, 0); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
       box.addEventListener('click', leave)
       setTimeout(leave, 13000) // whatever happens, the page is never held back
-      window.loadingScene = { ready: ready, leave: leave, draw: draw, home: home }
+      window.loadingScene = { ready: ready, leave: leave, draw: draw }
     })()
     </script>
     <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
