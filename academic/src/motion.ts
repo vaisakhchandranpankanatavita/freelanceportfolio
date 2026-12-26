@@ -76,6 +76,7 @@ export const startMotion = () => {
     while (leaves.length < want) leaves.push(spawn(s, {}, true))
     leaves.length = want
     ctx.clearRect(0, 0, w, h)
+    dt *= .6 // an unhurried wind
     const edge = h - stage.offsetHeight
     s.vx *= .92; s.vy *= .92
     for (const l of leaves) {
@@ -117,6 +118,54 @@ export const startMotion = () => {
       ctx.stroke()
     }
   }))
+
+  // ---- a field in the wind: contour lines, gusts crossing them, and a few leaves riding along
+  document.querySelectorAll('.field-bg canvas').forEach(c => {
+    const drift = []
+    // The shape of the ground at a point; lines and leaves both follow it.
+    const rise = (x, y, t) => {
+      const gust = Math.exp(-((((x * .8 + y * .5 - t * 95) % 1900 + 1900) % 1900 - 500) ** 2) / 60000)
+      return Math.sin(x * .0042 + y * .0021 + t * .32) * 24 + Math.sin(x * .0105 - y * .004 - t * .5) * 8 + gust * Math.sin(x * .021 - t * 2) * 11
+    }
+    scene(c, c.closest('section'), (s, dt, t) => {
+      const { ctx, w, h } = s
+      if (!w) return
+      ctx.clearRect(0, 0, w, h)
+      // slow colour, as if clouds were passing
+      const wash = (x, y, r, rgb, a) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+        g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`)
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h)
+      }
+      const big = Math.max(w, h) * .55
+      wash(w * (.2 + .16 * Math.sin(t * .16)), h * (.35 + .22 * Math.cos(t * .13)), big, '143,208,192', .3)
+      wash(w * (.82 + .14 * Math.cos(t * .14)), h * (.6 + .24 * Math.sin(t * .17)), big, '246,190,140', .28)
+
+      s.px = s.x < -900 ? s.px ?? w * .3 : (s.px ?? s.x) + (s.x - (s.px ?? s.x)) * .08 * dt
+      s.py = s.x < -900 ? s.py ?? h * .5 : (s.py ?? s.y) + (s.y - (s.py ?? s.y)) * .08 * dt
+      s.f = (s.f ?? 0) + ((s.x < -900 ? 0 : 1) - (s.f ?? 0)) * .05 * dt
+      const gap = w < 760 ? 34 : 40
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#ddd2be'
+      ctx.beginPath()
+      for (let y0 = -30; y0 < h + 40; y0 += gap) for (let x = -14; x <= w + 14; x += 14) {
+        const dx = (x - s.px) / 200, dy = (y0 - s.py) / 130, near = Math.exp(-dx * dx - dy * dy) * s.f
+        const y = y0 + rise(x, y0, t) + near * Math.sin(dx * 3 - t * 2) * 18
+        x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)
+      }
+      ctx.stroke()
+
+      const want = w < 760 ? 8 : 18
+      while (drift.length < want) drift.push({ x: Math.random() * w, y: (drift.length + Math.random()) / want * h, v: .35 + Math.random() * .5, s: 5 + Math.random() * 4, f: Math.random() * 6.3, c: COLOURS[Math.random() * 6 | 0] })
+      drift.length = want
+      for (const l of drift) {
+        l.x += l.v * dt
+        if (l.x > w + 20) { l.x = -20; l.y = Math.random() * h }
+        const y = l.y + rise(l.x, l.y, t), lean = Math.atan2(rise(l.x + 8, l.y, t) - rise(l.x - 8, l.y, t), 16)
+        ctx.save(); ctx.globalAlpha = .5; ctx.translate(l.x, y); ctx.rotate(lean + Math.sin(t * 1.1 + l.f) * .7); ctx.scale(1, .4 + .6 * Math.abs(Math.cos(t * .8 + l.f)))
+        ctx.beginPath(); ctx.ellipse(0, 0, l.s, l.s * .44, 0, 0, 6.3); ctx.fillStyle = l.c; ctx.fill(); ctx.restore()
+      }
+    })
+  })
 
   // CSS loops rest while their scene is off screen.
   const rest = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('away', !e.isIntersecting) }, { rootMargin: '80px' })

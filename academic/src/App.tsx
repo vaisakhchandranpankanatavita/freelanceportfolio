@@ -14,10 +14,10 @@ const Html = ({ as: Tag = 'span', text, className }: { as?: 'span' | 'p' | 'li';
   <Tag className={`copy ${className ?? ''}`} dangerouslySetInnerHTML={{ __html: text }} />
 
 /** Heading in the left columns, content in the right: the page's one repeating layout. */
-function Section({ id, title, intro, oat, children }: { id: string; title: ReactNode; intro?: ReactNode; oat?: boolean; children: ReactNode }) {
+function Section({ id, title, intro, oat, field, children }: { id: string; title: ReactNode; intro?: ReactNode; oat?: boolean; field?: boolean; children: ReactNode }) {
   return (
     <section id={id} data-spy className={oat ? 'shoal relative bg-oat' : 'relative border-t border-rule'}>
-      {oat && <><Tide className="above text-oat" /><canvas className="ripple" aria-hidden="true" /><Tide className="below text-oat" /></>}
+      {oat && <><Tide className="above text-oat" />{field ? <div className="field-bg" aria-hidden="true"><canvas /></div> : <canvas className="ripple" aria-hidden="true" />}<Tide className="below text-oat" /></>}
       <div className="wrap grid12 relative gap-y-10 py-20 lg:py-32">
         <header className="col-span-12 self-start lg:sticky lg:top-28 lg:col-span-4">
           <h2>{title}</h2>
@@ -82,7 +82,9 @@ function Hero() {
             ? <img key={i} className={cls} src={src} alt="" style={box && { left: `${box[0]}%`, top: `${box[1]}%`, width: `${box[2]}%`, height: `${box[3]}%` }} />
             : <span key={i} className={cls} />)}
         </div>
-        <button type="button" onClick={toggleStill} className="absolute bottom-[calc(var(--tide)+8px)] right-[max(4.5vw,20px)] z-[3] min-h-11 bg-ink/90 small px-4 text-paper! transition-colors hover:bg-clay">{still ? 'Play motion' : 'Pause motion'}</button>
+        <button type="button" onClick={toggleStill} aria-label={still ? 'Play background motion' : 'Pause background motion'} title={still ? 'Play motion' : 'Pause motion'} className="absolute bottom-[calc(var(--tide)+4px)] right-[calc(max(4.5vw,20px)-14px)] z-[3] grid size-11 place-items-center text-white/90 opacity-75 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100">
+          <span className="grid size-8 place-items-center rounded-full bg-ink/45"><svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden="true">{still ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2.5h2v11H4zM10 2.5h2v11h-2z" />}</svg></span>
+        </button>
       </div>
       <canvas id="wind" className="wind" aria-hidden="true" />
       <Tide className="inside text-paper" />
@@ -124,7 +126,7 @@ function About() {
 
 function Research() {
   return (
-    <Section id="research" oat title={<>Fields of <i>research</i></>} intro="An interdisciplinary programme spanning literary criticism, disability studies, gender studies and education.">
+    <Section id="research" oat field title={<>Fields of <i>research</i></>} intro="An interdisciplinary programme spanning literary criticism, disability studies, gender studies and education.">
       <ul className="lines border-t border-[#d5cdbd]">
         {FIELDS.map(([t, d]) => <li key={t} className="grid gap-x-8 gap-y-2 border-b border-[#d5cdbd] py-6 sm:grid-cols-[2fr_3fr]"><h3 className="title">{t}</h3><Html as="p" text={d} /></li>)}
       </ul>

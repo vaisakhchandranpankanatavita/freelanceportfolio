@@ -67,16 +67,16 @@
 .stage .up{left:0;width:38.571%;height:41.667%;transform:scaleY(-1)}.u1{top:-41%}.u2{top:-82%;left:-9%!important}.stage :is(.u3,.u4){display:none}
 .stage img{position:absolute;max-width:none;display:block}
 .stage :is(.wave,.tail,.wheat,.woman,.leaves,.gust,.bird,.clouds){will-change:transform}
-.wave{animation:roll 9s linear infinite}.w2{animation-duration:12s;animation-direction:reverse}.w3{animation-duration:7s}
-.tail{transform-origin:55% 100%;animation:dive 11s ease-in-out infinite}
-.stars{animation:twinkle 4s ease-in-out infinite alternate}
-.glow{animation:glow 7s ease-in-out infinite alternate}
-.clouds{animation:cloud 26s ease-in-out infinite alternate}
-.wheat{transform-origin:50% 100%;animation:sway 4.2s ease-in-out infinite alternate}.h2{animation-duration:5.1s;animation-delay:-2s}.h3{animation-duration:3.7s;animation-delay:-1s}
-.woman{transform-origin:50% 100%;animation:lean 5s ease-in-out infinite alternate}
-.leaves{transform-origin:50% 100%;animation:rustle 4.6s ease-in-out infinite alternate}.l2{animation-duration:3.8s;animation-delay:-1.4s}.l3{animation-duration:5.4s;animation-delay:-3s}
-.gust{animation:gust 8s ease-in-out infinite alternate}
-.bird{animation:glide 7s ease-in-out infinite alternate}.b2{animation-duration:9s;animation-delay:-3s}.b3{animation-duration:6s;animation-delay:-2s}.b4{animation-duration:8s;animation-delay:-5s}.b5{animation-duration:10s;animation-delay:-1s}
+.wave{animation:roll 15.3s linear infinite}.w2{animation-duration:20.4s;animation-direction:reverse}.w3{animation-duration:11.9s}
+.tail{transform-origin:55% 100%;animation:dive 18.7s ease-in-out infinite}
+.stars{animation:twinkle 6.8s ease-in-out infinite alternate}
+.glow{animation:glow 11.9s ease-in-out infinite alternate}
+.clouds{animation:cloud 44.2s ease-in-out infinite alternate}
+.wheat{transform-origin:50% 100%;animation:sway 7.1s ease-in-out infinite alternate}.h2{animation-duration:8.7s;animation-delay:-3.4s}.h3{animation-duration:6.3s;animation-delay:-1.7s}
+.woman{transform-origin:50% 100%;animation:lean 8.5s ease-in-out infinite alternate}
+.leaves{transform-origin:50% 100%;animation:rustle 7.8s ease-in-out infinite alternate}.l2{animation-duration:6.5s;animation-delay:-2.4s}.l3{animation-duration:9.2s;animation-delay:-5.1s}
+.gust{animation:gust 13.6s ease-in-out infinite alternate}
+.bird{animation:glide 11.9s ease-in-out infinite alternate}.b2{animation-duration:15.3s;animation-delay:-5.1s}.b3{animation-duration:10.2s;animation-delay:-3.4s}.b4{animation-duration:13.6s;animation-delay:-8.5s}.b5{animation-duration:17s;animation-delay:-1.7s}
 @keyframes roll{to{transform:translateX(9.7778%)}}
 @keyframes dive{0%,100%{transform:translateY(4%) rotate(-3deg)}35%{transform:translateY(-10%) rotate(4deg)}60%{transform:translateY(10%) rotate(0)}76%,84%{transform:translateY(92%) rotate(-5deg)}}
 @keyframes twinkle{from{opacity:1}to{opacity:.25}}
@@ -122,10 +122,14 @@
 
 /* ---- where surfaces meet, water */
 .tide { position: absolute; left: 0; width: 100%; height: var(--tide); pointer-events: none; overflow: hidden; }
-.tide path { animation: tide 16s linear infinite; } .tide path:first-child { animation-duration: 11s; animation-direction: reverse; }
+.tide path { animation: tide 26s linear infinite; } .tide path:first-child { animation-duration: 18s; animation-direction: reverse; }
 .tide.above { bottom: calc(100% - 1px); } .tide.below { top: calc(100% - 1px); transform: scaleY(-1); } .tide.inside { bottom: -1px; z-index: 2; }
 @keyframes tide { to { transform: translateX(-1200px); } }
 .shoal + section { border-top-color: transparent; }
+
+/* ---- behind the fields of research: one screen of moving field, held in place while the text passes over it */
+.field-bg { position: absolute; inset: 0; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 110px calc(100% - 110px), #0000); mask: linear-gradient(#0000, #000 110px calc(100% - 110px), #0000); }
+.field-bg canvas { position: sticky; top: 0; display: block; width: 100%; height: 100lvh; max-height: 100%; }
 
 /* ---- the doctorate: a piece of the night sky, with pages in flight */
 .thesis { position: relative; overflow: clip; padding: clamp(28px, 4.4vw, 60px); color: var(--color-paper); background: radial-gradient(90% 120% at 100% 0, #2a7378, #14505f 45%, #0c2f3d); }
@@ -208,7 +212,7 @@ summary::before { content: '+'; display: inline-block; width: 1.3em; font-weight
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass:not(.clear) { background: var(--color-paper); } }
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } .glass.clear { background: transparent; } }
 @media print {
-  .bar, .art, .wind, .ripple, .sea, .tide, .thesis > img, form, .noprint { display: none !important; }
+  .bar, .art, .wind, .ripple, .field-bg, .sea, .tide, .thesis > img, form, .noprint { display: none !important; }
   .night, .thesis { background: none; color: inherit; } .shore { margin-top: 20px; }
   .hero [data-from], .hero [data-fade] { opacity: 1 !important; }
   .hero { min-height: 0; background: none; } .hero-copy { padding-block: 0 20px; } .hero * { color: #1c1b19 !important; }

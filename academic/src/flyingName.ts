@@ -9,7 +9,7 @@ export function flyingName(onDock: (docked: boolean) => void) {
   const fade = [...document.querySelectorAll<HTMLElement>('[data-fade]')] // the line under the name, out of the way
   // Where the two words sit in the heading (h) and in the bar (b), in viewport pixels at the top of the page.
   let h: DOMRect[] = [], b: DOMRect[] = []
-  let distance = 1, scale = 1, p = 0, raf = 0
+  let distance = 1, scale = 1, p = 0, raf = 0, last = 0
 
   const target = () => Math.min(1, Math.max(0, scrollY / distance))
   const ease = (n: number) => { const c = Math.min(1, Math.max(0, n)); return c * c * (3 - 2 * c) }
@@ -31,16 +31,19 @@ export function flyingName(onDock: (docked: boolean) => void) {
       to[1].style.transform = `translate(${x2 - b[1].left}px, ${y2 - b[1].top}px) scale(${size})`
     }
     fade.forEach(el => { el.style.opacity = String(Math.max(0, 1 - q * 5)) })
-    onDock(q > .5)
+    onDock(q > .78)
   }
-  const step = () => {
-    const goal = target()
-    p += (goal - p) * .12 // eases after the scroll, so a flick of the wheel still glides
+  const step = (now: number) => {
+    const goal = target(), dt = Math.min(50, now - last)
+    last = now
+    // Eases after the scroll, and never crosses faster than in about a second, however quick the flick.
+    const move = (goal - p) * (1 - Math.exp(-dt / 240)), most = dt / 950
+    p += Math.max(-most, Math.min(most, move))
     if (Math.abs(goal - p) < .002 || isStill()) p = goal
     draw()
     raf = p === goal ? 0 : requestAnimationFrame(step)
   }
-  const wake = () => { raf ||= requestAnimationFrame(step) }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step) } }
   const measure = () => {
     to.forEach(word => { word.style.transform = '' })
     h = from.map(word => { const r = word.getBoundingClientRect(); return new DOMRect(r.x, r.y + scrollY, r.width, r.height) })
