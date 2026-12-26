@@ -1,6 +1,7 @@
 const I='https://bayancollegeijmr.com',J='Bayan College International Journal of Multi-Disciplinary Research'
 // Publication: year, theme index, title, venue, link, type
-export const P=[
+export type Pub = [number, number, string, string, string, string]
+export const P: Pub[] = [
 [2026,1,'Exploring Mental Health Disparities: School-Attending Children Versus Non-School Attending Children','With Ali Ateeq, Mohammed Abdulrazzaq Alaghbari, Shaik Balkhis Banu, Baligh Beshr, Raed Alnimer and Adnan Jawabri. <i>Strategic Decision-Making in Dynamic Business Environments</i>, Springer Nature, pp. 703–716.','https://doi.org/10.1007/978-3-032-07220-7_62','Book chapter'],
 [2025,0,'Representation of Children with Autism in Literature and Media: An In-Depth Analysis of Rain Reign by Ann M. Martin and the Series Atypical','With Sri Krishna Banerjee and Abdul Mohammed Ali Jinnah. International Journal of Social Science Humanity & Management Research 4(10).','https://doi.org/10.58806/ijsshmr.2025.v4i10n04','Journal article'],
 [2025,0,'Little Detectives: An Introspection into Young Adult Detective & Autistic Spectrum','With Sri Krishna Banerjee and Abdul Mohammed Ali Jinnah. International Journal of Research and Scientific Innovation 12(10), pp. 3935–3944.','https://doi.org/10.51244/IJRSI.2025.1210000339','Journal article'],
@@ -17,29 +18,28 @@ export const P=[
 [2020,2,'Representation of Racist Elements in Children’s Literature, with a Brief Overview of Dragonwings by Laurence Yep','With G. A. Mathew. '+J+' 1(1).',I,'Journal article'],
 [2020,2,'A Transformation in the Feministic Poetry of the Past and the Present: Anna Laetitia Barbauld and Warsan Shire','Research Journal of English 5(3), pp. 327–333. SJIF 4.845.','https://www.rjoe.org.in/Files/v5i3/46.RJOE-OMAN_327-333.pdf','Journal article'],
 [2020,2,'Differences in Addressing Gender Discrimination in the Writings of Maya Angelou and Sylvia Plath: Still I Rise and Lady Lazarus','With Geethu Anne Mathew. Research Journal of English Language and Literature 8(3), pp. 244–247.','https://doi.org/10.33329/rjelal.8.3.244','Journal article']];
-// Drawn cover, used until the published one is supplied
-const V=(g,k,art,l,by)=>`<svg viewBox="0 0 300 477" role="img" aria-label="Illustration for ${l.join(' ')}"><rect width="300" height="477" fill="${g}"/>${art}<g fill="${k}" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" letter-spacing="-1">${l.map((t,i)=>`<text x="22" y="${54+i*38}" font-size="43">${t}</text>`).join('')}<text x="22" y="450" font-size="19" letter-spacing="0">${by}</text></g></svg>`;
 // Book: title, details, description, cover, links
-export const B=[
+export type Book = [string, string, string, string | null, [string, string][]]
+export const B: Book[] = [
 ['Behind Closed Doors','Author, 2021. Ukiyoto Publishing, 172 pages. ISBN 978-93-5597-986-5','A collection of eight short stories portraying the resilience of women in difficult circumstances, based on real experiences.',
- '<img src="./cover-doors.jpg" width="744" height="1184" loading="lazy" alt="Cover of Behind Closed Doors">',
+ './cover-doors.jpg',
  [['Amazon','https://www.amazon.in/Behind-Closed-Doors-Divya-Hariharan/dp/935597986X'],['Goodreads','https://www.goodreads.com/book/show/134661345-behind-closed-doors'],['Google Books','https://books.google.com/books?id=9glHEAAAQBAJ']]],
 ['Livin’ the Dream','Author, published as Divya Kasi, 2018. Paperback, 50 pages. ISBN 978-93-87193-06-2','A collection of twenty-seven poems reflecting on a woman’s experience from girlhood to maturity. Recipient of the CLR Award for Best Romance Writer.',
- '<img src="./cover-dream.jpg" width="744" height="1184" loading="lazy" alt="Cover of Livin’ the Dream">',
+ './cover-dream.jpg',
  [['Amazon','https://www.amazon.in/Livin-Dream-Divya-Kasi/dp/9387193063'],['Goodreads','https://www.goodreads.com/book/show/68389290-livin-the-dream']]],
 ['Elemental Magic','Editor, 2021. Ukiyoto Publishing, 112 pages. ISBN 978-93-5697-001-4','An edited anthology of thirteen works on nature by nine writers, opening with her own piece, “The Glories”. Illustrated by Bibin Antony.',
- '<img src="./cover-elemental.jpg" width="744" height="1184" loading="lazy" alt="Cover of Elemental Magic">',
+ './cover-elemental.jpg',
  [['Amazon','https://www.amazon.in/Elemental-Magic-Divya-Hariharan/dp/9356970017'],['Goodreads','https://www.goodreads.com/book/show/143129335-elemental-magic'],['Google Books','https://books.google.com/books?id=cu9EEAAAQBAJ']]],
 ['Petrichor','Contributor, 2021. Edited by Manali Desai. Ukiyoto Publishing, 112 pages. ISBN 978-93-5697-056-4','An anthology on the theme of rain and the monsoon, including her contribution, “Rain Connecting Souls Miles Apart”.',
- '<img src="./cover-petrichor.jpg" width="744" height="1184" loading="lazy" alt="Cover of Petrichor">',
+ './cover-petrichor.jpg',
  [['Amazon','https://www.amazon.in/Petrichor-Manali-Desai/dp/9356970564'],['Goodreads','https://www.goodreads.com/book/show/58836250-petrichor']]],
 ['My Feelings on the Paper','Contributor, 2022. Ukiyoto Publishing, 75 pages. ISBN 978-93-5597-211-8','An anthology by twelve writers, the first book of the series My Heart Goes On, including her contribution, “Una Lettera Al Mio Amore”.',
- '<img src="./cover-feelings.jpg" width="744" height="1184" loading="lazy" alt="Cover of My Feelings on the Paper">',
+ './cover-feelings.jpg',
  [['Amazon','https://www.amazon.com/dp/9355972113'],['Goodreads','https://www.goodreads.com/book/show/92050924-my-feelings-on-the-paper']]],
 ['Eternal Melodies','Co-author, 2021. ESN Publications. ISBN 978-93-90781-84-3','An anthology of 1,111 poems by 1,111 poets, recognised with a World Book of Records London certificate of publication.',
- V('#f2a51f','#13242a','<g fill="none" stroke="#13242a" stroke-width="2.5">'+[0,1,2,3,4].map(i=>`<path d="M0 ${230+i*22}q75-50 150 0t150 0"/>`).join('')+'</g><g fill="#0e3b47">'+[[60,216],[118,248],[176,290],[232,300]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="10" transform="rotate(-20 ${x} ${y})"/><rect x="${x+9}" y="${y-62}" width="4.5" height="60"/>`).join('')+'</g>',['Eternal','Melodies'],'1,111 poets'),[]]];
+ null,[]]];
 // Talk: date, title, event, role
-export const TALKS=[
+export const TALKS: string[][] = [
 ['Dec 2025','Inclusive Education and Digital Equity for Sustainable Education Growth','3rd International Conference on Advancing Sustainable Futures, Abu Dhabi University'],
 ['May 2025','Exploring Mental Health Disparities: School Attending Children Versus Non-School Attending Children','3rd RUW International Conference on Women and Society, Royal University for Women'],
 ['Oct 2024','Under Pressure: The Rising Stress Levels Among College Students','5th International Conference on Business, Digital Transformation, Innovation and Sustainability, Manama, Bahrain'],

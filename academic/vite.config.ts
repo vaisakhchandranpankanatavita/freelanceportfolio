@@ -1,2 +1,5 @@
 import { defineConfig } from 'vite'
-export default defineConfig({ base: './' })
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({ base: './', plugins: [react(), tailwindcss()] })
