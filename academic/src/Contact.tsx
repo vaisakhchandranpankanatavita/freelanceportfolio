@@ -43,7 +43,7 @@ export default function Contact() {
     else setStatus(`Opening ${app}. Press send there to deliver the message.`)
   }
   const copy = async () => {
-    try { await navigator.clipboard.writeText(EMAIL); setCopied('Email address copied') } catch { setCopied('Select the address to copy it') }
+    try { await navigator.clipboard.writeText(EMAIL); setCopied('Email copied') } catch { setCopied('Select the address to copy it') }
     setTimeout(() => setCopied(''), 2000)
   }
 
@@ -59,7 +59,10 @@ export default function Contact() {
           <h2 className="display">Write to <i>Divya</i></h2>
           <p className="mt-6 max-w-[42ch] text-stone">Enquiries about lectures, workshops, publications and research collaboration are welcome.</p>
           <p className="mt-10 break-words group-title leading-[1.6]!"><a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a className="link" href="tel:+96876451530">+968 7645 1530</a></p>
-          <button className="btn mt-7" onClick={copy}>{copied || 'Copy email address'}</button>
+          <div className="noprint mt-7 flex flex-wrap gap-3 max-sm:*:flex-1 max-sm:*:whitespace-nowrap max-sm:*:px-3">
+            <button className="btn" onClick={copy}>{copied || 'Copy email'}</button>
+            <a className="btn" href="./resume.pdf" download="Divya-Hariharan-CV.pdf">Download CV</a>
+          </div>
         </div>
         <form ref={form} noValidate onSubmit={(e: FormEvent) => e.preventDefault()} className="col-span-12 grid gap-7 lg:col-span-5 lg:col-start-8" aria-label="Send a message">
           <label className="ui">Full name<input {...props('name')} type="text" autoComplete="name" />{error('name')}</label>
