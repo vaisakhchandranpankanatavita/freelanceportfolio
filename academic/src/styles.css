@@ -114,7 +114,14 @@
 ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
 .bar { view-transition-name: bar; }
+.flying [data-from] { opacity: 0; }
+/* frosted glass: barely there over the hero, milkier once the page is moving under it */
+.glass { background: linear-gradient(180deg, #f9f7f2c2, #f9f7f299); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 #ffffff80; }
+.glass.clear { background: linear-gradient(180deg, #ffffff24, #ffffff0d); box-shadow: inset 0 1px 0 #ffffff2e; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass:not(.clear) { background: var(--color-paper); } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } .glass.clear { background: transparent; } }
 @media print {
   .bar, .art, .wind, .ripple, form, .noprint { display: none !important; }
+  .hero [data-from], .hero [data-fade] { opacity: 1 !important; }
   .hero { min-height: 0; background: none; } .hero-copy { padding-block: 0 20px; } .hero * { color: #1c1b19 !important; }
 }

@@ -4,6 +4,7 @@ import { B, P, TALKS, type Pub } from './data'
 import { ATTENDED, FIELDS, FIGURES, NAV, PATENTS, PROFILES, RECORD, STUDENTS, TEACHING, THEMES } from './content'
 import { SCENE } from './scene'
 import { isStill, onStill, startMotion, toggleStill } from './motion'
+import { flyingName } from './flyingName'
 import Contact from './Contact'
 
 const SCOPUS = PROFILES[1][1]
@@ -29,25 +30,24 @@ function Section({ id, title, intro, oat, children }: { id: string; title: React
 
 function Header() {
   const [open, setOpen] = useState(false)
-  const [solid, setSolid] = useState(false)
+  const [docked, setDocked] = useState(false)
   const [active, setActive] = useState('')
   const bar = useRef<HTMLElement>(null), button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    const scroll = () => setSolid(scrollY > 8)
+    const stop = flyingName(setDocked)
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(o => { if (o) button.current?.focus(); return false }) }
     const away = (e: MouseEvent) => { if (!bar.current?.contains(e.target as Node)) setOpen(false) }
     const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) setActive(e.target.id) }, { rootMargin: '-30% 0px -65% 0px' })
     document.querySelectorAll('[data-spy]').forEach(s => spy.observe(s))
-    scroll()
-    addEventListener('scroll', scroll, { passive: true }); addEventListener('keydown', key); document.addEventListener('click', away)
-    return () => { spy.disconnect(); removeEventListener('scroll', scroll); removeEventListener('keydown', key); document.removeEventListener('click', away) }
+    addEventListener('keydown', key); document.addEventListener('click', away)
+    return () => { stop(); spy.disconnect(); removeEventListener('keydown', key); document.removeEventListener('click', away) }
   }, [])
-  const filled = solid || open
+  const filled = docked || open
   return (
-    <header ref={bar} className={`bar fixed inset-x-0 top-0 z-10 border-b transition-colors duration-200 ${filled ? 'border-rule bg-paper' : 'border-transparent'}`}>
+    <header ref={bar} className={`bar fixed inset-x-0 top-0 z-10 border-b transition-colors duration-300 ${filled ? 'glass border-ink/10' : 'glass clear border-white/20'}`}>
       <div className="wrap flex h-[71px] items-center justify-between">
-        <a href="#top" className={`flex min-h-11 items-center font-serif text-[21px] tracking-[-.02em] transition-opacity duration-200 ${filled ? '' : 'pointer-events-none opacity-0'}`} tabIndex={filled ? 0 : -1}>
-          <span>Divya <i className="font-light">Hariharan</i></span>
+        <a href="#top" className={`flex min-h-11 items-center font-serif text-[21px] font-light leading-[1.02] tracking-[-.02em] transition-colors duration-200 ${filled ? '' : 'pointer-events-none text-white'}`} tabIndex={filled ? 0 : -1} aria-hidden={!filled}>
+          <span><span data-to className="inline-block origin-top-left">Divya</span> <i data-to className="inline-block origin-top-left">Hariharan</i></span>
         </a>
         <button ref={button} className={`min-h-11 pl-5 font-medium lg:hidden ${filled ? '' : 'text-white'}`} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="nav" aria-label="Sections" onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}
@@ -79,8 +79,8 @@ function Hero() {
       <canvas id="wind" className="wind" aria-hidden="true" />
       <div className="hero-copy wrap grid12 items-end gap-y-6">
         <div className="col-span-12 text-white md:col-span-7">
-          <h1 className="text-[clamp(48px,5.4vw,72px)] leading-[1.02]">Dr. Divya<br /><i>Hariharan</i></h1>
-          <p className="mt-5 max-lg:text-[#e6f1f2]">Scholar of English literature, researcher and author</p>
+          <h1 className="text-[clamp(48px,5.4vw,72px)] leading-[1.02]"><span data-fade>Dr.</span> <span data-from className="inline-block">Divya</span><br /><i data-from className="inline-block">Hariharan</i></h1>
+          <p data-fade className="mt-5 max-lg:text-[#e6f1f2]">Scholar of English literature, researcher and author</p>
         </div>
         <div className="col-span-12 max-[900px]:text-white md:col-span-5">
           <p className="font-serif text-[clamp(20px,1.75vw,25px)] font-light leading-[1.4] tracking-[-.01em]">Advancing research on <i>representation</i>, identity and <i>inclusion</i> in literature and media, with a sustained commitment to excellence in English language and literary education.</p>
