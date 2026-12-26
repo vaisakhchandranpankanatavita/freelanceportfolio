@@ -1,3 +1,4 @@
+import './motion.js'
 import { P, B, TALKS } from './data.js'
 const $ = i => document.getElementById(i)
 
@@ -27,12 +28,22 @@ const draw = () => {
   $('pubmore').hidden = total <= LIMIT
   $('pubmore').textContent = open ? 'Show fewer' : `Show all ${total} publications`
 }
+// Rows that stay glide to their new place instead of jumping.
+const flow = change => {
+  if (!document.startViewTransition || document.documentElement.classList.contains('still')) return change()
+  const rows = [...$('pubs').children], name = on => rows.forEach((l, i) => { l.style.viewTransitionName = on && !l.hidden ? 'pub' + i : '' })
+  name(true)
+  const t = document.startViewTransition(() => { change(); name(true) })
+  t.finished.finally(() => name(false))
+}
 $('filters').onclick = e => {
   const b = e.target.closest('button'); if (!b) return
-  key = b.dataset.k; open = false
-  for (const x of $('filters').children) x.setAttribute('aria-pressed', x === b)
+  flow(() => {
+    key = b.dataset.k; open = false
+    for (const x of $('filters').children) x.setAttribute('aria-pressed', x === b)
+    draw()
+  })
   b.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  draw()
 }
 // Opening moves focus to the first revealed row; closing returns to the section.
 const reveal = (list, isOpen, section) => {
@@ -68,9 +79,17 @@ nav.onclick = e => { if (e.target.closest('a')) setMenu(false) }
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus() } })
 document.addEventListener('click', e => { if (!e.target.closest('#bar')) setMenu(false) })
 new IntersectionObserver(([e]) => $('bar').classList.toggle('past', !e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(document.querySelector('h1'))
-const links = [...nav.children]
+const links = [...nav.querySelectorAll('a')]
+const ind = nav.querySelector('.ind')
+const slide = () => {
+  const a = nav.querySelector('[aria-current]')
+  ind.style.opacity = a ? 1 : 0
+  if (a) ind.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`
+}
+addEventListener('resize', slide)
 const spy = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) for (const a of links) a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+  slide()
 }, { rootMargin: '-30% 0px -65% 0px' })
 document.querySelectorAll('.band,.hero').forEach(b => spy.observe(b))
 

@@ -16,7 +16,7 @@
 <header class="bar" id="bar"><div class="in">
 <a class="brand" href="#top" aria-label="Dr. Divya Hariharan, back to top"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 30V15" stroke="#5a3226" stroke-width="2.4" stroke-linecap="round"/><path d="M16 17C6 17 3 10 4 4c7 0 12 5 12 13Z" fill="#2f9c95"/><path d="M16 21c0-8 5-12 12-12 0 8-4 12-12 12Z" fill="#e4573d"/></svg><span>Dr. Divya Hariharan</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#books">Books</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#books">Books</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#contact">Contact</a><span class="ind" aria-hidden="true"></span></nav>
 </div></header>
 
 <main id="main">
@@ -24,7 +24,32 @@
 <div class="in"><div><h1>Dr. Divya <span>Hariharan</span></h1><p class="role">Scholar of English literature, researcher and author</p></div>
 <div class="say"><p>Advancing research on representation, identity and inclusion in literature and media, with a sustained commitment to excellence in English language and literary education.</p>
 <p class="acts"><a class="btn main" href="#publications">Read publications</a><a class="btn" href="./resume.pdf" download="Divya-Hariharan-CV.pdf">Download CV</a></p></div></div>
-<img class="art" src="./banner.svg" width="1400" height="480" alt="Illustration: a tree grows from an open book, between a moonlit sea with a whale and a sunlit wheat field with an open door and a woman under an umbrella">
+<div class="art" id="art"><div class="stage" role="img" aria-label="Illustration: a tree grows from an open book, between a moonlit sea with a whale and a sunlit wheat field with an open door and a woman under an umbrella">
+<img class="back" src="./art-back.svg" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%">
+<img class="stars" src="./art-stars.svg" alt="" style="left:0.000%;top:0.000%;width:38.571%;height:41.667%">
+<img class="glow" src="./art-glow.svg" alt="" style="left:72.143%;top:5.208%;width:20.000%;height:58.333%">
+<img class="clouds" src="./art-clouds.svg" alt="" style="left:64.286%;top:10.417%;width:35.714%;height:12.500%">
+<img class="wave w1" src="./art-wave1.svg" alt="" style="left:-14.286%;top:54.167%;width:64.286%;height:45.833%">
+<img class="tail" src="./art-tail.svg" alt="" style="left:8.929%;top:45.833%;width:18.571%;height:23.958%">
+<img class="wave w2" src="./art-wave2.svg" alt="" style="left:-15.714%;top:60.417%;width:64.286%;height:39.583%">
+<img class="wave w3" src="./art-wave3.svg" alt="" style="left:-17.143%;top:67.083%;width:64.286%;height:32.917%">
+<img class="land" src="./art-land.svg" alt="" style="left:30.000%;top:33.333%;width:70.000%;height:66.667%">
+<img class="wheat h1" src="./art-wheat1.svg" alt="" style="left:63.214%;top:64.583%;width:36.786%;height:35.417%">
+<img class="wheat h2" src="./art-wheat2.svg" alt="" style="left:63.214%;top:64.583%;width:36.786%;height:35.417%">
+<img class="wheat h3" src="./art-wheat3.svg" alt="" style="left:63.214%;top:64.583%;width:36.786%;height:35.417%">
+<img class="woman" src="./art-woman.svg" alt="" style="left:72.143%;top:29.167%;width:10.857%;height:52.083%">
+<img class="front" src="./art-front.svg" alt="" style="left:0.000%;top:12.500%;width:100.000%;height:87.500%">
+<img class="leaves l1" src="./art-leaves1.svg" alt="" style="left:33.571%;top:8.333%;width:32.857%;height:45.833%">
+<img class="leaves l2" src="./art-leaves2.svg" alt="" style="left:33.571%;top:8.333%;width:32.857%;height:45.833%">
+<img class="leaves l3" src="./art-leaves3.svg" alt="" style="left:33.571%;top:8.333%;width:32.857%;height:45.833%">
+<img class="gust" src="./art-gust.svg" alt="" style="left:62.857%;top:10.417%;width:31.429%;height:27.083%">
+<img class="bird b1" src="./art-bird1.svg" alt="" style="left:37.571%;top:8.333%;width:5.714%;height:12.083%">
+<img class="bird b2" src="./art-bird2.svg" alt="" style="left:32.357%;top:20.000%;width:4.571%;height:9.583%">
+<img class="bird b3" src="./art-bird3.svg" alt="" style="left:62.071%;top:4.167%;width:6.000%;height:12.708%">
+<img class="bird b4" src="./art-bird4.svg" alt="" style="left:68.571%;top:1.667%;width:4.286%;height:9.167%">
+<img class="bird b5" src="./art-bird5.svg" alt="" style="left:28.429%;top:8.333%;width:3.714%;height:7.917%">
+</div><button class="still-btn" id="still" type="button">Pause motion</button></div>
+<canvas class="wind" id="wind" aria-hidden="true"></canvas>
 </section>
 
 <section class="band" id="about"><div class="in about">
@@ -37,7 +62,7 @@
 <dl class="in nums"><div><dt>papers and chapters, 2020 to 2026</dt><dd>16</dd></div><div><dt>documents indexed in Scopus</dt><dd>5</dd></div><div><dt>citations on Google Scholar</dt><dd>14</dd></div><div><dt>books and anthologies</dt><dd>6</dd></div></dl>
 </section>
 
-<section class="band mist" id="research"><div class="in"><div class="head"><h2>Research</h2><p>An interdisciplinary programme spanning literary criticism, disability studies, gender studies and education.</p></div>
+<section class="band mist" id="research"><canvas class="ripple" aria-hidden="true"></canvas><div class="in"><div class="head"><h2>Research</h2><p>An interdisciplinary programme spanning literary criticism, disability studies, gender studies and education.</p></div>
 <div class="fl">
 <div><h3>Disability studies</h3><p>Representation in fiction and television, public acceptance, and the social history of eugenics.</p></div>
 <div><h3>Children’s and young adult literature</h3><p>Studies of <i>Rain Reign</i>, <i>The Curious Incident of the Dog in the Night-Time</i>, <i>Dragonwings</i> and young adult detective fiction.</p></div>
@@ -59,7 +84,7 @@
 <div><h3>Published with students</h3><ul><li><a href="https://bayancollegeijmr.com/index.php/ijmr/article/view/200">Psychoanalytic and Psychological Analysis of Marsha Norman’s <i>’night, Mother</i></a><br><small>Bayan College IJMR 5(2), January 2026</small></li><li><a href="https://www.bayancollegeijmr.com/index.php/ijmr/article/view/198">Tradition and Transformation of Marriage Practices in Oman</a><br><small>Bayan College IJMR 5(2), January 2026</small></li><li><a href="https://bayancollegeijmr.com/index.php/ijmr/article/view/149/77">Literary Reverberations in the Anthropocene: Human–Environment Dynamics in <i>Moby-Dick</i></a><br><small>Bayan College IJMR 4(1), January 2024</small></li></ul></div></div>
 </div></section>
 
-<section class="band deep" id="books"><div class="in"><div class="head"><h2>Books and anthologies</h2><p>A collection of short stories, a volume of poetry, an edited anthology and contributions to three more. <a href="https://www.goodreads.com/author/show/21758136.Divya_Hariharan">See them on Goodreads</a></p></div><div class="bk" id="shelf"></div></div></section>
+<section class="band deep" id="books"><div class="sea" aria-hidden="true"><i></i><i></i><i></i></div><div class="in"><div class="head"><h2>Books and anthologies</h2><p>A collection of short stories, a volume of poetry, an edited anthology and contributions to three more. <a href="https://www.goodreads.com/author/show/21758136.Divya_Hariharan">See them on Goodreads</a></p></div><div class="bk" id="shelf"></div></div><div class="shore" aria-hidden="true"><i></i></div></section>
 
 <section class="band" id="teaching"><div class="in"><div class="head"><h2>Teaching and service</h2><p>CELTA-certified, with a postgraduate diploma in special education and experience in curriculum development, academic coordination and student mentoring.</p></div>
 <div class="te"><div><h3>English literature</h3><p><small>Al Bayan College, Halban, Muscat<br>January 2019 to present</small></p></div><ul><li>Teaches English literature and contributes to the Social Science Department through teaching, student mentorship and interdisciplinary initiatives.</li><li>Provides academic guidance and language support through the Writing Support Centre.</li><li>Designs and delivers training in communication, academic writing and professional skills.</li><li>Edits the college newsletter, <i>Bayan Post</i>, overseeing its content, proofreading and quality.</li><li>Has served on the Examination Committee, the College Development Council and the College Research and Innovation Office.</li></ul></div>
@@ -69,7 +94,7 @@
 <div class="te"><div><h3>Expertise</h3></div><ul class="c"><li><b>Subjects</b><br>English literature, ELT, IELTS, creative and professional writing</li><li><b>Practice</b><br>Curriculum development, differentiated instruction, classroom management</li><li><b>Research</b><br>Academic research and paper review</li><li><b>Tools</b><br>Moodle, Turnitin, smart boards, virtual platforms, Word and Excel</li></ul></div>
 </div></section>
 
-<section class="band mist" id="talks"><div class="in"><div class="head"><h2>Talks and workshops</h2><p>Conference papers, workshops and webinars presented in Oman, Bahrain, India and the United Arab Emirates, in person and online.</p></div>
+<section class="band mist" id="talks"><canvas class="ripple" aria-hidden="true"></canvas><div class="in"><div class="head"><h2>Talks and workshops</h2><p>Conference papers, workshops and webinars presented in Oman, Bahrain, India and the United Arab Emirates, in person and online.</p></div>
 <ol class="li" id="talkl"></ol><button class="btn more" id="talkmore"></button>
 <details><summary>Conferences and lectures attended</summary><ul><li>Virtual Language Assessment Conference, British Council, Riyadh, May 2023</li><li>“The Corporate War on Science”, special lecture by Noam Chomsky, St Berchmans College, May 2023</li><li>22nd Oman International ELT Conference, Sultan Qaboos University, March 2023</li><li>International Creative Writing Symposium, Christ College Irinjalakuda, June 2021</li><li>International Virtual ELT Web Conference, Ibri College of Technology, July 2020</li></ul></details>
 </div></section>
@@ -84,7 +109,7 @@
 </div></section>
 </main>
 
-<footer class="band deep" id="contact"><div class="in"><div class="reach">
+<footer class="band deep" id="contact"><div class="sea" aria-hidden="true"><i></i><i></i><i></i></div><div class="in"><div class="reach">
 <div><h2>Contact</h2><p class="note">Enquiries about lectures, workshops, publications and research collaboration are welcome.</p>
 <p class="m"><a href="mailto:divkasaad@gmail.com">divkasaad@gmail.com</a></p><p class="m"><a href="tel:+96876451530">+968 7645 1530</a></p><button class="btn" id="cm">Copy email address</button></div>
 <form id="msg" novalidate><h3>Send a message</h3>
