@@ -24,7 +24,7 @@ export default function Contact() {
     name: k, value: v[k], onChange: change, className: 'field', 'aria-invalid': !!bad[k], 'aria-describedby': `${k}-error`,
     onBlur: () => { if (v[k]) setBad({ ...bad, [k]: problem(k, v[k]) }) },
   })
-  const error = (k: Key) => <span id={`${k}-error`} className="mt-1 block text-[15px] text-[#a3261c]">{bad[k]}</span>
+  const error = (k: Key) => <span id={`${k}-error`} className="small mt-1 block text-[#ffb9a8]!">{bad[k]}</span>
 
   const name = v.name.trim()
   const body = `Dear Dr. Divya Hariharan,\n\n${v.text.trim()}\n\nRegards,\n${name}\n${v.email.trim()}`
@@ -47,23 +47,27 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" data-spy className="border-t border-rule">
-      <div className="wrap grid12 gap-y-14 pb-8 pt-20 lg:pt-32">
+    <footer id="contact" data-spy className="night">
+      <div className="sea" aria-hidden="true">
+        <img className="stars s1" src="./art-stars.svg" alt="" /><img className="stars s2" src="./art-stars.svg" alt="" /><img className="stars s3" src="./art-stars.svg" alt="" />
+        <img className="wave w1" src="./art-wave1.svg" alt="" /><img className="tail" src="./art-tail.svg" alt="" /><img className="wave w2" src="./art-wave2.svg" alt="" /><img className="wave w3" src="./art-wave3.svg" alt="" />
+      </div>
+      <div className="wrap grid12 relative gap-y-14 pb-8 pt-20 lg:pt-32">
         <div className="col-span-12 lg:col-span-6">
-          <h2 className="text-[clamp(44px,5vw,72px)]! leading-[1.04]!">Write to <i>Divya</i></h2>
+          <h2 className="display">Write to <i>Divya</i></h2>
           <p className="mt-6 max-w-[42ch] text-stone">Enquiries about lectures, workshops, publications and research collaboration are welcome.</p>
-          <p className="mt-10 break-words font-serif text-[clamp(24px,2.4vw,34px)] font-light leading-[1.5] tracking-[-.02em]"><a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a className="link" href="tel:+96876451530">+968 7645 1530</a></p>
+          <p className="mt-10 break-words group-title leading-[1.6]!"><a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a className="link" href="tel:+96876451530">+968 7645 1530</a></p>
           <button className="btn mt-7" onClick={copy}>{copied || 'Copy email address'}</button>
         </div>
         <form ref={form} noValidate onSubmit={(e: FormEvent) => e.preventDefault()} className="col-span-12 grid gap-7 lg:col-span-5 lg:col-start-8" aria-label="Send a message">
-          <label className="font-medium">Full name<input {...props('name')} type="text" autoComplete="name" />{error('name')}</label>
-          <label className="font-medium">Email address<input {...props('email')} type="email" autoComplete="email" />{error('email')}</label>
-          <label className="font-medium">Subject<select name="subject" value={v.subject} onChange={change} className="field">{SUBJECTS.map(s => <option key={s}>{s}</option>)}</select></label>
-          <label className="font-medium">Message<textarea {...props('text')} rows={5} />{error('text')}</label>
+          <label className="ui">Full name<input {...props('name')} type="text" autoComplete="name" />{error('name')}</label>
+          <label className="ui">Email address<input {...props('email')} type="email" autoComplete="email" />{error('email')}</label>
+          <label className="ui">Subject<select name="subject" value={v.subject} onChange={change} className="field">{SUBJECTS.map(s => <option key={s}>{s}</option>)}</select></label>
+          <label className="ui">Message<textarea {...props('text')} rows={5} />{error('text')}</label>
           <div className="grid gap-3 sm:grid-cols-2">{send.map(([label, app, href], i) => <a key={app} href={href} target={i < 2 ? '_blank' : undefined} rel="noopener" onClick={e => check(e, app)} className={`btn ${i ? '' : 'solid sm:col-span-2'}`}>{label}</a>)}</div>
-          <p role="status" className="text-[15px] text-stone">{status}</p>
+          <p role="status" className="small">{status}</p>
         </form>
-        <div className="col-span-12 mt-6 flex flex-wrap items-center justify-between gap-x-8 border-t border-rule pt-5"><p className="label">Muscat, Sultanate of Oman</p><a className="link py-2.5" href="#top">Back to top</a></div>
+        <div className="col-span-12 shore flex flex-wrap items-center justify-between gap-x-8"><p className="label">Muscat, Sultanate of Oman</p><a className="link py-2.5" href="#top">Back to top</a></div>
       </div>
     </footer>
   )

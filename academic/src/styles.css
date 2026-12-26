@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource/fraunces/latin-300.css';
 @import '@fontsource/fraunces/latin-300-italic.css';
-@import '@fontsource/fraunces/latin-400.css';
-@import '@fontsource/fraunces/latin-400-italic.css';
 @import '@fontsource/work-sans/latin-400.css';
 @import '@fontsource/work-sans/latin-400-italic.css';
 @import '@fontsource/work-sans/latin-500.css';
@@ -24,23 +22,31 @@
 @layer base {
   html { --bar: 72px; scroll-behavior: smooth; scroll-padding-top: var(--bar); overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; }
   body { background: var(--color-paper); color: var(--color-ink); font: 400 17px/1.6 var(--font-sans); overflow-x: clip; overscroll-behavior-y: none; }
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 300; letter-spacing: -.02em; text-wrap: balance; }
-  h2 { font-size: clamp(32px, 3vw, 40px); line-height: 1.12; }
-  h3 { font-size: 22px; line-height: 1.28; font-weight: 400; letter-spacing: -.01em; text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 4px; }
 }
 @layer components {
   .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: max(4.5vw, 20px); }
   .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
-  .label { font: 400 12.5px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-stone); }
+  /* The type scale. Fraunces 300 speaks (titles), Work Sans explains (text), Plex Mono files (dates, kinds, counts). */
+  .display, h2, .heading, h3, .group-title, .title { font-family: var(--font-serif); font-weight: 300; }
+  .display { font-size: clamp(48px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.02em; }
+  h2:not(.display), .heading { font-size: clamp(32px, 3vw, 40px); line-height: 1.14; letter-spacing: -.02em; }
+  h3:not(.heading, .title), .group-title { font-size: 26px; line-height: 1.32; letter-spacing: -.015em; }
+  .title { font-size: 22px; line-height: 1.32; letter-spacing: -.01em; text-wrap: pretty; }
+  .small { font-size: 16px; line-height: 1.55; color: var(--color-stone); }
+  .ui { font-size: 16px; font-weight: 500; }
+  .label { font: 400 13px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-stone); }
   .link { text-decoration: underline; text-decoration-color: #b9b0a0; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color .2s, text-decoration-color .2s; }
   .link:hover { color: var(--color-clay); text-decoration-color: currentColor; }
   .copy a { text-decoration: underline; text-decoration-color: #b9b0a0; text-underline-offset: .25em; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 1px solid var(--color-ink); font-weight: 500; font-size: 16px; line-height: 1.25; transition: background-color .2s, color .2s, border-color .2s; }
-  .btn:hover { background: var(--color-ink); color: var(--color-paper); }
-  .btn.solid { background: var(--color-ink); color: var(--color-paper); }
-  .btn.solid:hover { background: var(--color-clay); border-color: var(--color-clay); color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 1px solid var(--color-ink); font: 500 16px/1.25 var(--font-sans); --fill: var(--color-ink);
+    background: linear-gradient(var(--fill), var(--fill)) 0 100% / 100% 0 no-repeat; transition: background-size .3s var(--ease-soft), color .2s, border-color .2s, transform .15s; }
+  .btn:hover { background-size: 100% 100%; color: var(--color-paper); }
+  .btn:active { transform: scale(.98); }
+  .btn.solid { --fill: var(--color-clay); background-color: var(--color-ink); color: var(--color-paper); }
+  .btn.solid:hover { border-color: var(--color-clay); color: #fff; }
   .field { display: block; width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-bottom: 1px solid #8b867d; border-radius: 0; background: transparent; color: var(--color-ink); font: 400 17px/1.5 var(--font-sans); transition: border-color .2s; }
   .field:focus-visible { outline: 0; border-color: var(--color-clay); box-shadow: 0 1px 0 var(--color-clay); }
   .field[aria-invalid='true'] { border-color: #a3261c; box-shadow: 0 1px 0 #a3261c; }
@@ -48,7 +54,7 @@
 
 /* ---- first screen. The client's banner is the background: its layers sit in a 1400 x 480 stage along the
    bottom, and the same night-to-day sky carries on above it. White type on the night side, ink on the day side. */
-.hero { --sh: 34.2857vw; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #15586a; }
+.hero { --sh: 34.2857vw; position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; view-timeline: --hero; background: #15586a; }
 .hero-copy { position: relative; z-index: 2; pointer-events: none; padding-top: calc(var(--bar) + clamp(12px, 2vw, 36px)); padding-bottom: calc(var(--sh) * .9); }
 .hero-copy > * { pointer-events: auto; }
 .wind { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -88,7 +94,8 @@
   .dusk { display: block; position: absolute; left: 0; right: 0; bottom: 44%; height: 200vh; background: linear-gradient(0deg, #0e3b4700, #0e3b47 190px); }
   .stage :is(.u3, .u4) { display: block; left: 34%; } .u3 { top: -30%; } .u4 { top: -80%; }
   .hero .btn { border-color: #fff; color: #fff; }
-  .hero .btn.solid, .hero .btn:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+  .hero .btn { --fill: var(--color-paper); }
+  .hero .btn.solid, .hero .btn:hover { background-color: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
   .tile { aspect-ratio: 4 / 3; }
   .ripple { height: 84px; -webkit-mask: linear-gradient(#000, #0000 80%); mask: linear-gradient(#000, #0000 80%); }
 }
@@ -97,18 +104,87 @@
 @keyframes twinkle-far { from { opacity: .4; } to { opacity: .08; } }
 
 /* ---- books: the cover rises out of its tile */
-.tile { position: relative; overflow: hidden; background: var(--color-oat); aspect-ratio: 6 / 5; }
+.tile { position: relative; overflow: clip; view-timeline: --tile; background: var(--color-oat); aspect-ratio: 6 / 5; }
 .tile > * { position: absolute; left: 50%; top: 9%; width: auto; max-width: none; height: 82%; aspect-ratio: 744 / 1184; object-fit: cover; border-radius: 0 6.5% 6.5% 0 / 0 4.2% 4.2% 0; translate: -50% 0; transition: transform .5s var(--ease-soft); }
 @media (hover: hover) {
   .tile > * { transform: translateY(30%) scale(1.25); }
   .book:is(:hover, :focus-within) .tile > * { transform: none; }
 }
 
+/* ---- depth: how far each part of the sky and sea follows the pointer */
+.stage :is(.stars, .glow, .clouds, .bird, .gust, .wave, .tail) { translate: calc(var(--mx, 0) * var(--z, 0px)) calc(var(--my, 0) * var(--z, 0px)); transition: translate 1.2s var(--ease-soft); }
+.stage .stars { --z: -10px; } .stage .glow { --z: -16px; } .stage .clouds { --z: -30px; } .stage :is(.w1, .tail) { --z: 10px; } .stage .w2 { --z: 18px; } .stage .w3 { --z: 28px; }
+.stage .bird { --z: 46px; } .stage .b2 { --z: 64px; } .stage .b4 { --z: 30px; } .stage .gust { --z: 38px; }
+
+/* ---- the doctorate: a piece of the night sky, with pages in flight */
+.thesis { position: relative; overflow: clip; padding: clamp(28px, 4.4vw, 60px); color: var(--color-paper); background: radial-gradient(90% 120% at 100% 0, #2a7378, #14505f 45%, #0c2f3d); }
+.thesis .label { color: #b9d6d4; max-width: 60%; }
+.thesis > img { position: absolute; width: clamp(40px, 6vw, 76px); animation: glide 9s ease-in-out infinite alternate; }
+.thesis > .b1 { right: 7%; top: 22px; } .thesis > .b2 { right: 24%; top: 14px; width: clamp(26px, 3.6vw, 44px); animation-duration: 7s; } .thesis > .b3 { right: 3%; top: 92px; width: clamp(20px, 2.6vw, 32px); animation-duration: 11s; }
+.thesis h3 { margin-top: clamp(36px, 4vw, 56px); }
+
+/* ---- the page ends where it began: the same sea, at night */
+.night { position: relative; isolation: isolate; overflow: clip; color: var(--color-paper); background: linear-gradient(#0a2734, #0e3b47 45%, #15586a); --sea: clamp(230px, 25vw, 380px); }
+.night :is(.text-stone, .small, .label) { color: #b9d6d4; }
+.night :focus-visible { outline-color: #f4b63f; }
+.night .link { text-decoration-color: #6fa7a4; } .night .link:hover { color: #ffd97a; }
+.night .field { color: inherit; border-color: #7fb0b0; } .night .field option { color: var(--color-ink); }
+.night .field:focus-visible { border-color: #ffd97a; box-shadow: 0 1px 0 #ffd97a; }
+.night .field[aria-invalid='true'] { border-color: #ffb9a8; box-shadow: 0 1px 0 #ffb9a8; }
+.night .btn { --fill: var(--color-paper); border-color: #b9d6d4; } .night .btn:hover { color: var(--color-ink); border-color: var(--color-paper); }
+.night .btn.solid { --fill: #ffd97a; background-color: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); } .night .btn.solid:hover { border-color: #ffd97a; color: var(--color-ink); }
+.shore { margin-top: calc(var(--sea) * .72); }
+.sea { position: absolute; inset: 0; pointer-events: none; }
+.sea img { position: absolute; max-width: none; }
+.sea .stars { width: 540px; top: 0; left: 0; } .sea .s2 { left: 48%; top: 60px; animation-delay: -2s; } .sea .s3 { left: 22%; top: 330px; } .sea .stars { animation-name: twinkle-far; }
+.sea .wave { width: 135%; min-width: 1080px; left: min(-16%, -140px); height: var(--sea); object-fit: cover; object-position: 0 0; bottom: 0; }
+.sea .w2 { height: calc(var(--sea) * .8); } .sea .w3 { height: calc(var(--sea) * .58); }
+.sea .tail { width: clamp(150px, 17vw, 260px); right: 12%; bottom: calc(var(--sea) * .62); }
+
+/* ---- phone menu: unrolls, its lines arriving one after another */
+@media (max-width: 1023.98px) {
+  .menu { animation: unroll .4s var(--ease-soft); }
+  .menu > a { animation: arrive .45s var(--ease-soft) backwards; }
+  .menu > a:nth-child(2) { animation-delay: 30ms; } .menu > a:nth-child(3) { animation-delay: 60ms; } .menu > a:nth-child(4) { animation-delay: 90ms; } .menu > a:nth-child(5) { animation-delay: 120ms; } .menu > a:nth-child(6) { animation-delay: 150ms; } .menu > a:nth-child(7) { animation-delay: 180ms; } .menu > a:nth-child(8) { animation-delay: 210ms; }
+}
+@media (min-width: 1024px) { #nav > a { font: 400 16px/1.5 var(--font-sans); letter-spacing: 0; } }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-14px); } }
+
+.lines > * > .label { transition: color .2s; }
+@media (hover: hover) { .lines > :hover > .label { color: var(--color-clay); } }
+::selection { background: #f4b63f; color: var(--color-ink); }
+summary { list-style: none; } summary::-webkit-details-marker { display: none; }
+summary::before { content: '+'; display: inline-block; width: 1.3em; font-weight: 400; transition: transform .2s; transform-origin: 28% 54%; }
+[open] > summary::before { transform: rotate(45deg); }
+
+/* ---- tied to the scroll: nothing runs on its own, and browsers without it get the finished page */
+.portrait { overflow: clip; }
+@supports (animation-timeline: view()) {
+  @media screen {
+    .play .bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #2f9a92, #f4b63f, #e2543f); transform-origin: 0 50%; animation: fill linear both; animation-timeline: scroll(root); }
+    .play .stage { animation: settle 1.4s var(--ease-soft) both, sink linear both; animation-timeline: auto, --hero; animation-range: normal, exit; }
+    .play :is(main, footer) h2 { animation: settle-in linear both; animation-timeline: view(); animation-range: cover 0px cover 200px; }
+    .play .portrait { animation: open linear both; animation-timeline: view(); animation-range: cover 0px cover 380px; }
+    .play .portrait img { animation: near linear both; animation-timeline: view(); }
+    .play .thesis { animation: open linear both; animation-timeline: view(); animation-range: cover 0px cover 320px; }
+    .play .lines > * { position: relative; border-bottom-color: transparent; }
+    .play .lines > *::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: #d5cdbd; transform-origin: 0 50%; animation: fill linear both; animation-timeline: view(); animation-range: cover 0px cover 230px; }
+    @media (hover: none) { .play .tile > * { animation: lift linear both; animation-timeline: --tile; animation-range: cover 10% cover 48%; } }
+  }
+}
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes sink { to { translate: -50% 14%; } }
+@keyframes settle-in { from { opacity: .1; transform: translateY(28px); } }
+@keyframes open { from { clip-path: inset(18% 12% 0 12%); } to { clip-path: inset(0); } }
+@keyframes near { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes lift { from { transform: translateY(62%) scale(1.25) rotate(3deg); } to { transform: none; } }
+
 /* ---- paused by the button, by the system setting, or when out of view */
 .still *, .away, .away * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html:not(.play) :is(.stage, .stage *) { animation: none !important; }
+  html:not(.play) :is(.stage, .stage *, .sea *, .thesis > img, .menu, .menu > a) { animation: none !important; }
   html:not(.play) :is(.tile > *) { transition: none; }
 }
 ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
@@ -121,7 +197,8 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass:not(.clear) { background: var(--color-paper); } }
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } .glass.clear { background: transparent; } }
 @media print {
-  .bar, .art, .wind, .ripple, form, .noprint { display: none !important; }
+  .bar, .art, .wind, .ripple, .sea, .thesis > img, form, .noprint { display: none !important; }
+  .night, .thesis { background: none; color: inherit; } .shore { margin-top: 20px; }
   .hero [data-from], .hero [data-fade] { opacity: 1 !important; }
   .hero { min-height: 0; background: none; } .hero-copy { padding-block: 0 20px; } .hero * { color: #1c1b19 !important; }
 }

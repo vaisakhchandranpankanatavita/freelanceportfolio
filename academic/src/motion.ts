@@ -120,6 +120,14 @@ export const startMotion = () => {
 
   // CSS loops rest while their scene is off screen.
   const rest = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('away', !e.isIntersecting) }, { rootMargin: '80px' })
-  document.querySelectorAll('.stage').forEach(e => rest.observe(e))
+  document.querySelectorAll('.stage, .sea, .thesis').forEach(e => rest.observe(e))
+
+  // The sky and sea shift a little with the pointer, by the depth set in the stylesheet.
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || still) return
+    stage.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3))
+    stage.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3))
+  }, { passive: true })
+  hero.addEventListener('pointerleave', () => { stage.style.removeProperty('--mx'); stage.style.removeProperty('--my') })
   apply()
 }
