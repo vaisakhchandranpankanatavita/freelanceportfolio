@@ -106,7 +106,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;color:var(--link)
 /* books */
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,4.6vw,64px) var(--gap)}
 .bk article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:start}
-.cv img,.cv svg{display:block;width:100%;height:auto;aspect-ratio:744/1184;object-fit:cover;border-radius:2px;box-shadow:0 10px 24px #03181f73}
+.cv img,.cv svg{display:block;width:100%;height:auto;aspect-ratio:744/1184;object-fit:cover;border-radius:0 6.5% 6.5% 0/0 4.2% 4.2% 0;box-shadow:0 10px 24px #03181f73}
 .cv svg{font-variant-numeric:lining-nums}
 .bk h3{font-size:clamp(26px,2.4vw,32px);line-height:1.08}.bk p{margin-top:10px;font-size:16px;line-height:1.55}.bk .by{margin-top:6px;color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:0 20px}.go a{padding:9px 0;font-weight:500}.bk small{display:block;margin-top:6px}.nb{white-space:nowrap}
