@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { EMAIL } from './content'
+import Tide from './Tide'
 
 const SUBJECTS = ['General enquiry', 'Research collaboration', 'Lecture or workshop invitation', 'Publications and editing', 'Teaching and academic opportunities', 'Books and creative writing']
 const HINT = 'The message opens in the chosen app, ready to send.'
@@ -48,6 +49,7 @@ export default function Contact() {
 
   return (
     <footer id="contact" data-spy className="night">
+      <Tide className="above text-[#0a2734]" />
       <div className="sea" aria-hidden="true">
         <img className="stars s1" src="./art-stars.svg" alt="" /><img className="stars s2" src="./art-stars.svg" alt="" /><img className="stars s3" src="./art-stars.svg" alt="" />
         <img className="wave w1" src="./art-wave1.svg" alt="" /><img className="tail" src="./art-tail.svg" alt="" /><img className="wave w2" src="./art-wave2.svg" alt="" /><img className="wave w3" src="./art-wave3.svg" alt="" />

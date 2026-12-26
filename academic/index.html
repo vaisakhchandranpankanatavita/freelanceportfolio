@@ -12,79 +12,225 @@
   <style>
       html.loading { overflow: hidden; background: #0a2734; }
       html.loading .stage { animation-play-state: paused; }
-      #loader { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #f9f7f2;
-        background: radial-gradient(120% 90% at 50% 100%, #2a7378, #0e3b47 45%, #0a2734);
-        transition: opacity .6s ease, clip-path .9s cubic-bezier(.76, 0, .24, 1), visibility 0s .9s; clip-path: inset(0 0 0 0);
-        animation: loader-failsafe 0s 8s forwards; }
-      #loader.done { clip-path: inset(0 0 100% 0); visibility: hidden; }
-      #loader svg { width: min(68vw, 270px); height: auto; overflow: visible; }
-      #loader p { margin: 0; font: 300 clamp(24px, 6vw, 30px)/1.2 'Fraunces', Georgia, serif; letter-spacing: -.02em; animation: l-rise .9s .5s cubic-bezier(.16, 1, .3, 1) both; }
-      #loader .bar-line { width: 132px; height: 2px; background: linear-gradient(90deg, #f4b63f, #f3806b); transform-origin: 0 50%; animation: l-line 3s cubic-bezier(.45, 0, .2, 1) both; }
-      #loader .book { transform-origin: 120px 172px; animation: l-book .7s cubic-bezier(.16, 1, .3, 1) both; }
-      /* seed falls (.35s), rests, sprouts (1s), and the shoot carries its first leaves up as it becomes the trunk */
-      #loader .seed { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: l-seed 1.15s .35s both; }
-      #loader .trunk path { stroke-dasharray: 1 1; animation: l-draw .6s 1.85s ease-out both; }
-      #loader .trunk path:first-child { animation: l-trunk 1.3s 1.05s both; }
-      #loader .sprout { opacity: 0; transform-box: fill-box; transform-origin: 52% 100%; animation: l-sprout 1.3s 1.05s both; }
-      #loader .leaves ellipse { transform-box: fill-box; animation: l-leaf .6s calc(var(--d) + 1.15s) cubic-bezier(.34, 1.56, .64, 1) both; }
-      #loader .stars circle { animation: l-twinkle 1.6s var(--d) ease-in-out infinite alternate both; }
-      #loader .moon { animation: l-rise 1.2s .2s cubic-bezier(.16, 1, .3, 1) both; }
-      @keyframes l-book { from { opacity: 0; transform: scaleX(.2); } }
-      @keyframes l-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
-      @keyframes l-seed {
-        0% { opacity: 0; transform: translateY(-150px) rotate(-200deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-        12% { opacity: 1; }
-        48% { transform: none; animation-timing-function: ease-out; }
-        57% { transform: translateY(-7px) rotate(14deg); animation-timing-function: ease-in; }
-        66% { transform: scale(1.12, .88); }
-        74% { opacity: 1; transform: none; }
-        100% { opacity: 0; transform: scale(.5, .3); }
-      }
-      @keyframes l-trunk {
-        0% { stroke-dashoffset: 1; stroke-width: 2; stroke: #2f9a92; opacity: 0; } 1% { opacity: 1; }
-        28% { stroke-dashoffset: .76; stroke-width: 2; stroke: #2f9a92; animation-timing-function: linear; }
-        40% { stroke-dashoffset: .74; stroke-width: 2.4; stroke: #2f9a92; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-        100% { stroke-dashoffset: 0; }
-      }
-      @keyframes l-sprout {
-        0% { opacity: 0; transform: scale(0); } 8% { opacity: 1; }
-        28% { transform: translateY(-15px) scale(.8); animation-timing-function: linear; }
-        40% { opacity: 1; transform: translateY(-17px) scale(1); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-        82% { opacity: 1; }
-        100% { opacity: 0; transform: translateY(-65px) scale(.8); }
-      }
-      @keyframes l-leaf { from { opacity: 0; scale: 0; } }
-      @keyframes l-rise { from { opacity: 0; translate: 0 12px; } }
-      @keyframes l-line { from { transform: scaleX(0); } }
-      @keyframes l-twinkle { from { opacity: .15; } to { opacity: .9; } }
-      @keyframes loader-failsafe { to { visibility: hidden; } }
-      @media (prefers-reduced-motion: reduce) { #loader, #loader * { animation-name: none !important; } #loader { transition: opacity .15s, visibility 0s .15s; animation: loader-failsafe 0s 8s forwards !important; } #loader.done { clip-path: none; opacity: 0; } }
+      #loader { position: fixed; inset: 0; z-index: 50; --s: min(80vw, 50vh, 430px); }
+      #loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #loader p { position: absolute; left: 0; right: 0; top: calc(56% + var(--s) * .24); margin: 0; text-align: center; color: #f9f7f2; font: 300 clamp(26px, 7vw, 36px)/1.3 'Fraunces', Georgia, serif; letter-spacing: -.02em;
+        -webkit-mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%;
+        animation: ink 3s 1s cubic-bezier(.4, 0, .2, 1) both; transition: opacity .6s, transform .9s cubic-bezier(.5, 0, .2, 1); }
+      @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: translateY(10px); } to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; } }
+      #loader.done { pointer-events: none; }
+      #loader.done p { opacity: 0; transform: translateY(24px); animation: none; -webkit-mask: none; mask: none; }
+      #loader.calm { transition: opacity .15s; } #loader.calm p { animation: none; -webkit-mask: none; mask: none; } #loader.calm.done { opacity: 0; }
       @media print { #loader { display: none; } }
     </style>
     <noscript><style>#loader { display: none; } html.loading { overflow: auto; }</style></noscript>
   </head>
-<body><div id="loader" role="status" aria-label="Loading">
-      <svg viewBox="0 0 240 190" aria-hidden="true">
-        <g class="stars" fill="#f9f7f2"><circle cx="30" cy="40" r="1.4" style="--d:0s"/><circle cx="52" cy="18" r="1" style="--d:0.6s"/><circle cx="202" cy="30" r="1.2" style="--d:0.3s"/><circle cx="218" cy="78" r="1" style="--d:0.9s"/><circle cx="20" cy="100" r="1" style="--d:1.2s"/><circle cx="176" cy="10" r="1.4" style="--d:0.5s"/></g>
-        <path class="moon" fill="#fdf0c4" d="M22 44a17 17 0 1 0 20 22 14 14 0 0 1-20-22z"/>
-        <g class="trunk" fill="none" stroke="#c98b62" stroke-linecap="round">
-          <path pathLength="1" stroke-width="6" d="M120 160C118 138 124 120 119 96"/>
-          <path pathLength="1" stroke-width="3.5" d="M120 126C104 116 92 100 76 88"/>
-          <path pathLength="1" stroke-width="3.5" d="M121 116C138 108 148 90 168 80"/>
-          <path pathLength="1" stroke-width="3" d="M119 100C112 80 100 66 96 48"/>
-          <path pathLength="1" stroke-width="3" d="M120 102C128 82 140 68 142 46"/>
-        </g>
-        <g class="leaves"><g transform="rotate(16 137 104)"><ellipse cx="137" cy="104" rx="7" ry="3.4" fill="#f4b63f" style="--d:0.88s"/></g><g transform="rotate(28 107 103)"><ellipse cx="107" cy="103" rx="7" ry="3.4" fill="#8fd0c0" style="--d:0.86s"/></g><g transform="rotate(-55 123 97)"><ellipse cx="123" cy="97" rx="7" ry="3.4" fill="#f4b63f" style="--d:0.85s"/></g><g transform="rotate(-37 163 96)"><ellipse cx="163" cy="96" rx="7" ry="3.4" fill="#ffd97a" style="--d:1.06s"/></g><g transform="rotate(-26 110 93)"><ellipse cx="110" cy="93" rx="7" ry="3.4" fill="#8fd0c0" style="--d:0.89s"/></g><g transform="rotate(-60 94 92)"><ellipse cx="94" cy="92" rx="7" ry="3.4" fill="#ffd97a" style="--d:0.97s"/></g><g transform="rotate(-14 141 91)"><ellipse cx="141" cy="91" rx="7" ry="3.4" fill="#f4b63f" style="--d:0.95s"/></g><g transform="rotate(10 174 89)"><ellipse cx="174" cy="89" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.14s"/></g><g transform="rotate(-29 75 88)"><ellipse cx="75" cy="88" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.09s"/></g><g transform="rotate(52 128 87)"><ellipse cx="128" cy="87" rx="7" ry="3.4" fill="#2f9a92" style="--d:0.92s"/></g><g transform="rotate(-33 160 82)"><ellipse cx="160" cy="82" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.08s"/></g><g transform="rotate(-37 87 82)"><ellipse cx="87" cy="82" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.05s"/></g><g transform="rotate(-18 182 81)"><ellipse cx="182" cy="81" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.21s"/></g><g transform="rotate(-50 170 80)"><ellipse cx="170" cy="80" rx="7" ry="3.4" fill="#ffd97a" style="--d:1.15s"/></g><g transform="rotate(-25 104 80)"><ellipse cx="104" cy="80" rx="7" ry="3.4" fill="#ffd97a" style="--d:0.99s"/></g><g transform="rotate(23 57 79)"><ellipse cx="57" cy="79" rx="7" ry="3.4" fill="#e2543f" style="--d:1.22s"/></g><g transform="rotate(-29 116 79)"><ellipse cx="116" cy="79" rx="7" ry="3.4" fill="#8fd0c0" style="--d:0.97s"/></g><g transform="rotate(39 95 72)"><ellipse cx="95" cy="72" rx="7" ry="3.4" fill="#e2543f" style="--d:1.06s"/></g><g transform="rotate(-49 77 72)"><ellipse cx="77" cy="72" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.14s"/></g><g transform="rotate(44 156 71)"><ellipse cx="156" cy="71" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.11s"/></g><g transform="rotate(-42 60 66)"><ellipse cx="60" cy="66" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.26s"/></g><g transform="rotate(15 135 65)"><ellipse cx="135" cy="65" rx="7" ry="3.4" fill="#ffd97a" style="--d:1.08s"/></g><g transform="rotate(-10 115 64)"><ellipse cx="115" cy="64" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.07s"/></g><g transform="rotate(-22 166 63)"><ellipse cx="166" cy="63" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.20s"/></g><g transform="rotate(20 182 60)"><ellipse cx="182" cy="60" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.29s"/></g><g transform="rotate(-50 74 59)"><ellipse cx="74" cy="59" rx="7" ry="3.4" fill="#8fd0c0" style="--d:1.22s"/></g><g transform="rotate(7 90 58)"><ellipse cx="90" cy="58" rx="7" ry="3.4" fill="#e2543f" style="--d:1.16s"/></g><g transform="rotate(24 105 56)"><ellipse cx="105" cy="56" rx="7" ry="3.4" fill="#8fd0c0" style="--d:1.13s"/></g><g transform="rotate(40 139 54)"><ellipse cx="139" cy="54" rx="7" ry="3.4" fill="#f3806b" style="--d:1.16s"/></g><g transform="rotate(-11 125 53)"><ellipse cx="125" cy="53" rx="7" ry="3.4" fill="#e2543f" style="--d:1.14s"/></g><g transform="rotate(32 66 53)"><ellipse cx="66" cy="53" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.28s"/></g><g transform="rotate(-41 114 48)"><ellipse cx="114" cy="48" rx="7" ry="3.4" fill="#ffd97a" style="--d:1.18s"/></g><g transform="rotate(32 86 47)"><ellipse cx="86" cy="47" rx="7" ry="3.4" fill="#f4b63f" style="--d:1.24s"/></g><g transform="rotate(22 169 47)"><ellipse cx="169" cy="47" rx="7" ry="3.4" fill="#e2543f" style="--d:1.29s"/></g><g transform="rotate(-55 151 47)"><ellipse cx="151" cy="47" rx="7" ry="3.4" fill="#8fd0c0" style="--d:1.23s"/></g><g transform="rotate(54 99 45)"><ellipse cx="99" cy="45" rx="7" ry="3.4" fill="#f3806b" style="--d:1.22s"/></g><g transform="rotate(20 132 45)"><ellipse cx="132" cy="45" rx="7" ry="3.4" fill="#e2543f" style="--d:1.21s"/></g><g transform="rotate(33 69 41)"><ellipse cx="69" cy="41" rx="7" ry="3.4" fill="#ffd97a" style="--d:1.33s"/></g><g transform="rotate(43 112 38)"><ellipse cx="112" cy="38" rx="7" ry="3.4" fill="#f3806b" style="--d:1.25s"/></g><g transform="rotate(-43 151 37)"><ellipse cx="151" cy="37" rx="7" ry="3.4" fill="#e2543f" style="--d:1.29s"/></g><g transform="rotate(36 80 36)"><ellipse cx="80" cy="36" rx="7" ry="3.4" fill="#e2543f" style="--d:1.32s"/></g><g transform="rotate(12 165 36)"><ellipse cx="165" cy="36" rx="7" ry="3.4" fill="#e2543f" style="--d:1.34s"/></g><g transform="rotate(45 96 35)"><ellipse cx="96" cy="35" rx="7" ry="3.4" fill="#2f9a92" style="--d:1.29s"/></g><g transform="rotate(14 141 28)"><ellipse cx="141" cy="28" rx="7" ry="3.4" fill="#f3806b" style="--d:1.32s"/></g><g transform="rotate(27 126 27)"><ellipse cx="126" cy="27" rx="7" ry="3.4" fill="#f3806b" style="--d:1.32s"/></g><g transform="rotate(22 100 24)"><ellipse cx="100" cy="24" rx="7" ry="3.4" fill="#f3806b" style="--d:1.35s"/></g></g>
-        <g class="sprout" fill="#8fd0c0"><path d="M119 161C108 162 101 156 99 148 110 147 117 152 119 161z"/><path fill="#2f9a92" d="M119 161C130 161 137 154 138 146 127 146 120 152 119 161z"/></g>
-        <g class="book">
-          <path fill="#b85d3b" d="M42 160q42-12 78 8 36-20 78-8v8q-42-10-78 10-36-20-78-10z"/>
-          <path fill="#f9f7f2" d="M48 154q40-12 72 9v10q-32-19-72-9z"/>
-          <path fill="#ece5d6" d="M192 154q-40-12-72 9v10q32-19 72-9z"/>
-        </g>
-        <g class="seed"><ellipse cx="120" cy="157" rx="4.2" ry="6" fill="#f4b63f"/><path d="M118.6 153.5q-1.6 3 0 6" fill="none" stroke="#fdf0c4" stroke-width="1.1" stroke-linecap="round"/></g>
-      </svg>
-      <p>Dr. Divya <i>Hariharan</i></p>
-      <span class="bar-line"></span>
-    </div>
+<body><div id="loader" role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><p>Dr. Divya <i>Hariharan</i></p></div>
+    <script>
+    // Loading scene, inline so it starts before anything else has arrived. One clock drives all of it:
+    // a seed drifts down to a book afloat on the water, and a tree grows from it. Units: 240 across the scene.
+    (function () {
+      var box = document.getElementById('loader'), cvs = [].slice.call(box.querySelectorAll('canvas')), ctx = cvs.map(function (v) { return v.getContext('2d') }), c = ctx[0], root = document.documentElement
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+      try { var m = localStorage.getItem('motion'); if (m) calm = m === 'off' } catch (e) {}
+      if (calm) box.classList.add('calm')
+      var W, H, S, X, Y, HX, HY, HS, seed = 2066
+      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
+      var sat = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n }
+      var ease = function (n) { n = sat(n); return n * n * n * (n * (n * 6 - 15) + 10) }
+      var out = function (n) { return 1 - Math.pow(1 - sat(n), 3) }
+      var sin = Math.sin, cos = Math.cos
+      var LEAF = ['#2f9a92', '#8fd0c0', '#f4b63f', '#ffd97a', '#e2543f', '#f3806b', '#fdf0c4']
+
+      // ---- the tree, as curved limbs; every point knows how far it is from the seed
+      var limbs = [], leaves = [], REACH = 0
+      ;(function grow(x, y, a, len, depth, d) {
+        var n = 9, pts = [[x, y, d]], curl = (depth ? (cos(a) > 0 ? -1 : 1) * (.01 + rnd() * .04) : .012), wob = rnd() * 6
+        for (var i = 1; i <= n; i++) {
+          a += curl + sin(i * .9 + wob) * .045
+          x += cos(a) * len / n; y += sin(a) * len / n; d += len / n
+          pts.push([x, y, d])
+          if (depth > 1 && i > 2 && rnd() < .5) leaves.push({ x: x, y: y, d: d, a: a + (rnd() < .5 ? -1 : 1) * (.5 + rnd() * .8), s: 7.5 + rnd() * 4.5, c: LEAF[rnd() * 7 | 0], f: rnd() * 6.3 })
+        }
+        limbs.push(pts); REACH = Math.max(REACH, d)
+        if (depth === 4) return
+        var kids = depth ? 2 + (rnd() < .4) : 4
+        for (var k = 0; k < kids; k++) {
+          var from = pts[depth ? n - (k === 2 ? 4 : 0) : n - [0, 0, 2, 3][k]]
+          var turn = depth ? (k === 2 ? (rnd() - .5) * 1.6 : (k ? 1 : -1) * (.3 + rnd() * .3)) : [-.4, .36, -1.02, 1][k]
+          grow(from[0], from[1], a * .92 - Math.PI / 2 * .08 + turn, len * (.7 + rnd() * .14), depth + 1, from[2])
+        }
+      })(0, 0, -Math.PI / 2, 38, 0, 0)
+      limbs.reverse()
+      // Same proportions as the tree on the page, so that one can become the other.
+      var lo = 0, hi = 0, top = 0
+      leaves.forEach(function (l) { lo = Math.min(lo, l.x); hi = Math.max(hi, l.x); top = Math.min(top, l.y) })
+      var fit = function (x, y) { var up = sat(-y / 38); return [x * (1 + ((x < 0 ? -56 / lo : 56 / hi) - 1) * up), y * (1 + (-106 / top - 1) * up)] }
+      limbs.forEach(function (p) { p.forEach(function (q) { var f = fit(q[0], q[1]); q[0] = f[0]; q[1] = f[1] }) })
+      leaves.forEach(function (l) { var f = fit(l.x, l.y); l.x = f[0]; l.y = f[1] })
+      var MOON = new Path2D('M-7-17a17 17 0 1 0 20 22 14 14 0 0 1-20-22z')
+      var stars = [], flyers = []
+      for (var i = 0; i < 46; i++) stars.push([rnd(), rnd() * .5, .5 + rnd() * 1.1, rnd() * 6.3])
+      for (i = 0; i < 22; i++) flyers.push({ l: leaves[rnd() * leaves.length | 0], t: 3.9 + i * .2, v: 26 + rnd() * 22, f: rnd() * 6.3 })
+
+      function size() {
+        var r = Math.min(2, devicePixelRatio || 1)
+        W = innerWidth; H = innerHeight
+        cvs.forEach(function (v, i) { var q = i ? r : Math.min(r, 1.5); v.width = W * q; v.height = H * q; ctx[i].setTransform(q, 0, 0, q, 0, 0) })
+        S = Math.min(W * .8, H * .5, 430) / 240; X = W / 2; Y = H * .56
+      }
+      // Where the page keeps its own book and tree.
+      function home() {
+        var st = document.querySelector('.stage'), b = st && st.parentNode.getBoundingClientRect()
+        if (!b || b.bottom < H * .5) { HX = X; HY = Y; HS = S * 1.15; return }
+        HX = W / 2 - st.offsetWidth * .003; HY = b.top + st.offsetTop + st.offsetHeight * .885; HS = st.offsetWidth * .41 / 158
+      }
+      // One water line; every surface in the scene is cut from it.
+      function wave(x, t, k) { return (sin(x * .011 / k + t * .9) * 7 + sin(x * .019 / k - t * 1.25 + 2) * 4 + sin(x * .005 / k + t * .5) * 6) * k }
+      function water(y, t, k, fill, line) {
+        c.beginPath(); c.moveTo(-10, H + 10)
+        for (var x = -10; x <= W + 16; x += 8) c.lineTo(x, y + wave(x, t, k))
+        c.lineTo(W + 16, H + 10); c.closePath(); c.fillStyle = fill; c.fill()
+        if (line) { c.beginPath(); for (x = -10; x <= W + 16; x += 8) c.lineTo(x, y + wave(x, t, k)); c.strokeStyle = line; c.lineWidth = 1.5; c.stroke() }
+      }
+      function leaf(x, y, a, s, col) {
+        c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, 0)
+        c.quadraticCurveTo(s * .45, -s * .42, s, 0); c.quadraticCurveTo(s * .45, s * .42, 0, 0); c.fillStyle = col; c.fill(); c.restore()
+      }
+      function glow(x, y, r, rgb, a) {
+        var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(.5, 'rgba(' + rgb + ',' + a * .35 + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)')
+        c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2)
+      }
+
+      var LAND = 1.6
+      function draw(t, leave) {
+        var front = REACH * 1.3 * ease((t - LAND + .1) / 4), grown = sat(front / REACH), i, x, y
+        // Leaving, the scene glides to the page's own tree while the night thins out around it.
+        var go = ease(leave / .62), cx = X + (HX - X) * go, cy = Y + (HY - Y) * go, sc = S * Math.pow(HS / S, go)
+        cvs[0].style.opacity = cvs[2].style.opacity = 1 - ease((leave - .26) / .6)
+        cvs[1].style.opacity = 1 - ease((leave - .66) / .34)
+
+        c = ctx[0]; c.globalAlpha = 1; c.lineCap = 'round'; c.lineJoin = 'round'
+        var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#081f2b'); g.addColorStop(.55, '#0f4252'); g.addColorStop(1, '#17596a')
+        c.fillStyle = g; c.fillRect(0, 0, W, H)
+        // slow light: clouds of colour circling through the sky, and dawn on the right as the tree wakes
+        var big = Math.max(W, H), dawn = ease((t - 2) / 4)
+        glow(W * (.22 + .2 * sin(t * .42)), H * (.26 + .1 * cos(t * .55)), big * .5, '47,154,146', .34)
+        glow(W * (.72 + .18 * sin(t * .36 + 2)), H * (.16 + .12 * sin(t * .5 + 1)), big * .46, '30,96,140', .42)
+        glow(W * (.5 + .3 * sin(t * .31 + 4)), H * (.5 + .08 * cos(t * .6)), big * .36, '111,167,164', .2)
+        glow(W * (1 - .1 * dawn + .04 * sin(t * .5)), Y - H * .02, big * .55 * (.6 + .4 * dawn), '246,176,130', .5 * dawn)
+        // ribbons of northern light
+        for (var b = 0; b < 3; b++) {
+          var ry = H * (.16 + b * .085) + sin(t * .5 + b * 2) * H * .03, th = H * (.2 - b * .03)
+          var rg = c.createLinearGradient(0, ry - th * .2, 0, ry + th); rg.addColorStop(0, 'rgba(143,208,192,0)'); rg.addColorStop(.25, ['rgba(143,208,192,.13)', 'rgba(47,154,146,.17)', 'rgba(255,217,122,.07)'][b]); rg.addColorStop(1, 'rgba(47,154,146,0)')
+          c.beginPath(); for (x = -20; x <= W + 20; x += 14) c.lineTo(x, ry + wave(x * .55 + b * 300, t * 1.1 + b, 1.1) * H * .0036)
+          for (x = W + 20; x >= -20; x -= 14) c.lineTo(x, ry + th + wave(x * .45 + b * 200, t * .9 + b * 2, 1.2) * H * .0036)
+          c.closePath(); c.fillStyle = rg; c.globalAlpha = out(t / 1.6); c.fill()
+        }
+        for (i = 0; i < stars.length; i++) {
+          var s = stars[i], tw = out(t / 1.4) * (.4 + .4 * sin(t * 1.6 + s[3])); if (tw <= 0) continue
+          c.globalAlpha = tw; c.beginPath(); c.arc(((s[0] + t * .006) % 1) * W, s[1] * H + sin(t * .4 + s[3]) * 4, s[2], 0, 6.3); c.fillStyle = '#f9f7f2'; c.fill()
+        }
+        var mk = out((t - .1) / 2) * (1 - ease(leave / .42)), mx = X - 88 * S, my = Y - (118 + mk * 16) * S
+        c.globalAlpha = 1; glow(mx, my, 64 * S, '253,240,196', .2 * mk * (1 + .15 * sin(t * 1.4)))
+        glow(cx, cy - 62 * sc, 150 * sc, '244,182,63', .24 * grown * (1 + .12 * sin(t * 1.1)))
+        c.save(); c.globalAlpha = mk; c.translate(mx, my); c.rotate(-.25 + .2 * mk + sin(t * .6) * .03); c.scale(S * .82, S * .82); c.fillStyle = '#fdf0c4'; c.fill(MOON); c.restore()
+        c.globalAlpha = 1
+
+        // water comes in under the book, and drains away again at the end
+        var sea = cy + 5 * sc + (1 - out(t / 1.5)) * H * .5 + go * H * .1
+        water(sea - 7 * S, t * 1.1 + 4, .9, '#1b6676', 'rgba(143,208,192,.35)')
+
+        c = ctx[1]; c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round'
+        // ---- the book, afloat, and everything it carries
+        var q = t - LAND, dip = q > 0 ? 5 * Math.exp(-2.4 * q) * sin(7 * q) : 0
+        c.save()
+        c.translate(cx, cy + (1 - out(t / 1.3)) * 40 * S + (sin(t * 1.25) * 1.7 * (1 - go) + dip) * S); c.rotate(sin(t * .95) * .016 * (1 - go) + (q > 0 ? .02 * Math.exp(-2 * q) * sin(6 * q) : 0)); c.scale(sc, sc)
+        c.globalAlpha = out(t / .9)
+
+        // wind bends the tree more the higher it goes
+        var bend = function (px, py) { var k = -py / 130; return px + (sin(t * 1.15 + py * .016) * 3.6 + sin(t * 2.1 + px * .05) * .9) * k * k * (k < 0 ? 0 : 1) }
+        for (i = 0; i < limbs.length; i++) {
+          var p = limbs[i]
+          for (var n = 1; n < p.length; n++) {
+            var b = p[n], a = p[n - 1], age = front - a[2]; if (age <= 0) break
+            var f = sat(age / (b[2] - a[2])), old = sat(age / 95), wood = ease((age - 14) / 60)
+            c.beginPath(); c.moveTo(bend(a[0], a[1]), a[1]); c.lineTo(bend(a[0] + (b[0] - a[0]) * f, b[1]), a[1] + (b[1] - a[1]) * f)
+            c.lineWidth = .7 + (8.6 * Math.pow(1 - a[2] / REACH, 1.35) + .5) * Math.pow(old, .75)
+            c.strokeStyle = 'rgb(' + (70 + (122 - 98 * go) * wood | 0) + ',' + (170 - (42 + 75 * go) * wood | 0) + ',' + (140 - (52 + 50 * go) * wood | 0) + ')'; c.stroke()
+          }
+        }
+        // the first two leaves ride the tip of the shoot, then give way to the crown
+        var tip = limbs[limbs.length - 1], first = sat((front - 3) / 12) * (1 - ease((front - 34) / 26))
+        if (first > .01) {
+          var e = Math.min(tip.length - 1.001, front / 38 * (tip.length - 1)), i0 = e | 0, fr = e - i0
+          x = tip[i0][0] + (tip[i0 + 1][0] - tip[i0][0]) * fr; y = tip[i0][1] + (tip[i0 + 1][1] - tip[i0][1]) * fr
+          leaf(bend(x, y), y, -2.55 + sin(t * 2) * .08, 17 * first, '#8fd0c0'); leaf(bend(x, y), y, -.6 - sin(t * 2) * .08, 17 * first, '#2f9a92')
+        }
+        for (i = 0; i < leaves.length; i++) {
+          var l = leaves[i], k = sat((front - l.d - 3) / 34); if (!k) continue
+          k = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)
+          leaf(bend(l.x, l.y), l.y, l.a + (1 - k) * 1.3 + sin(t * 1.9 + l.f) * .16, l.s * k, l.c)
+        }
+        for (i = 0; i < flyers.length; i++) {
+          var o = flyers[i], u = t - o.t; if (u <= 0 || u > 5) continue
+          c.globalAlpha = sat(u * 3) * sat((5 - u) / 1.5)
+          leaf(o.l.x + u * o.v + sin(u * 1.8 + o.f) * 9, o.l.y - 6 * u + sin(u * 1.3 + o.f) * 14 + u * u * 1.6, o.l.a + u * 1.3 + sin(u * 2 + o.f), o.l.s * (.55 + .45 * Math.abs(cos(u * 1.7 + o.f))), o.l.c)
+        }
+        c.globalAlpha = out(t / .9)
+
+        // pages lift like a breath
+        var w = 74 * out((t - .05) / 1.2), air = 13 + sin(t * 1.25 + .6) * 1.1
+        c.fillStyle = '#b85d3b'; c.beginPath(); c.moveTo(-w - 5, -3); c.quadraticCurveTo(-w * .45, -air - 2, 0, 5); c.quadraticCurveTo(w * .45, -air - 2, w + 5, -3); c.lineTo(w + 5, 5); c.quadraticCurveTo(w * .45, -air + 7, 0, 13); c.quadraticCurveTo(-w * .45, -air + 7, -w - 5, 5); c.fill()
+        ;[[-1, '#f9f7f2'], [1, '#ebe3d3']].forEach(function (s) {
+          c.fillStyle = s[1]; c.beginPath(); c.moveTo(0, 3); c.quadraticCurveTo(s[0] * w * .45, -air - 8, s[0] * w, -8); c.lineTo(s[0] * w, 0); c.quadraticCurveTo(s[0] * w * .45, -air + 1, 0, 10); c.fill()
+          c.strokeStyle = 'rgba(23,89,106,.22)'; c.lineWidth = .8; c.beginPath(); c.moveTo(s[0] * w * .16, 2.4); c.quadraticCurveTo(s[0] * w * .5, -air + 1.5, s[0] * w * .92, -3.6); c.stroke()
+        })
+
+        // ---- the seed swings down like a feather, trailing light
+        var fall = function (tt) { var k = sat((tt - .1) / (LAND - .1)); return [sin(k * 8.2) * 30 * Math.pow(1 - k, .8), -190 + 188 * Math.pow(k, 1.45), cos(k * 8.2) * .9 * (1 - k)] }
+        for (i = 13; i > 0; i--) { var tt = t - i * .035, v = fall(tt); if (tt < .1 || tt > LAND) continue; c.globalAlpha = (1 - i / 14) * .5; c.beginPath(); c.arc(v[0], v[1], 2.6 * (1 - i / 14), 0, 6.3); c.fillStyle = '#ffd97a'; c.fill() }
+        var sk = sat((t - .1) * 4) * (1 - ease((q - .15) / .8))
+        if (sk > 0) {
+          v = fall(t); c.globalAlpha = 1; glow(v[0], v[1], 26, '255,217,122', .5 * sk)
+          c.save(); c.translate(v[0], v[1]); c.rotate(v[2]); c.scale(sk, sk); c.beginPath(); c.moveTo(0, -7); c.bezierCurveTo(5.5, -2, 5, 6, 0, 6.5); c.bezierCurveTo(-5, 6, -5.5, -2, 0, -7); c.fillStyle = '#f4b63f'; c.fill(); c.restore()
+        }
+        // its landing opens in rings
+        for (i = 0; i < 3; i++) { u = (q - i * .2) / 1.7; if (u <= 0 || u >= 1) continue; c.globalAlpha = (1 - u) * (1 - u) * .7; c.beginPath(); c.ellipse(0, 3, 10 + 120 * out(u), (10 + 120 * out(u)) * .2, 0, 0, 6.3); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.4 * (1 - u) + .3; c.stroke() }
+        c.restore(); c.globalAlpha = 1
+
+        c = ctx[2]; c.clearRect(0, 0, W, H); c.lineCap = 'round'
+        water(sea + 10 * S, t * 1.3, 1, '#155062', 'rgba(143,208,192,.6)')
+        // the tree's light, broken on the water
+        for (i = 0; i < 8; i++) { var len = (62 - i * 5) * S * grown * (.55 + .45 * sin(t * 1.6 + i * 1.9)); y = sea + (22 + i * 5.5) * S; c.globalAlpha = .2 * grown * (1 - i / 9); c.beginPath(); c.moveTo(X - len + sin(t * 1.2 + i) * 8, y); c.lineTo(X + len + sin(t * 1.2 + i) * 8, y); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.6; c.stroke() }
+        c.globalAlpha = 1
+        water(sea + H * .2, t * 1.15 + 9, 1.25, 'rgba(14,59,71,.55)', 'rgba(143,208,192,.28)')
+        water(sea + H * .31, t + 15, 1.5, 'rgba(10,39,52,.5)', 'rgba(143,208,192,.18)')
+
+      }
+
+      var t = 0, last = 0, gone = 0, told = false, grownUp
+      var ready = new Promise(function (r) { grownUp = r })
+      function frame(now) {
+        // A busy moment slows the scene for an instant instead of making it jump.
+        var dt = Math.min(.034, last ? (now - last) / 1000 : .016); last = now; t += dt
+        if (t > 6.4) grownUp()
+        if (told) gone += dt / 2.3
+        if (gone >= 1) return box.remove()
+        draw(t, gone)
+        requestAnimationFrame(frame)
+      }
+      function leave() {
+        if (told) return
+        told = true; home(); box.classList.add('done'); root.classList.remove('loading')
+        if (calm) setTimeout(function () { box.remove() }, 200)
+      }
+      size(); home(); addEventListener('resize', function () { size(); home(); if (calm) draw(8, 0) })
+      if (calm) { draw(8, 0); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
+      box.addEventListener('click', leave)
+      setTimeout(leave, 13000) // whatever happens, the page is never held back
+      window.loadingScene = { ready: ready, leave: leave, draw: draw, home: home }
+    })()
+    </script>
     <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

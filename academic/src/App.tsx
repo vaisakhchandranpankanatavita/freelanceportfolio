@@ -5,6 +5,7 @@ import { ATTENDED, FIELDS, FIGURES, NAV, PATENTS, PROFILES, RECORD, STUDENTS, TE
 import { SCENE } from './scene'
 import { isStill, onStill, startMotion, toggleStill } from './motion'
 import { flyingName } from './flyingName'
+import Tide from './Tide'
 import Contact from './Contact'
 
 const SCOPUS = PROFILES[1][1]
@@ -15,8 +16,8 @@ const Html = ({ as: Tag = 'span', text, className }: { as?: 'span' | 'p' | 'li';
 /** Heading in the left columns, content in the right: the page's one repeating layout. */
 function Section({ id, title, intro, oat, children }: { id: string; title: ReactNode; intro?: ReactNode; oat?: boolean; children: ReactNode }) {
   return (
-    <section id={id} data-spy className={`relative border-t border-rule ${oat ? 'bg-oat' : ''}`}>
-      {oat && <canvas className="ripple" aria-hidden="true" />}
+    <section id={id} data-spy className={oat ? 'shoal relative bg-oat' : 'relative border-t border-rule'}>
+      {oat && <><Tide className="above text-oat" /><canvas className="ripple" aria-hidden="true" /><Tide className="below text-oat" /></>}
       <div className="wrap grid12 relative gap-y-10 py-20 lg:py-32">
         <header className="col-span-12 self-start lg:sticky lg:top-28 lg:col-span-4">
           <h2>{title}</h2>
@@ -81,9 +82,10 @@ function Hero() {
             ? <img key={i} className={cls} src={src} alt="" style={box && { left: `${box[0]}%`, top: `${box[1]}%`, width: `${box[2]}%`, height: `${box[3]}%` }} />
             : <span key={i} className={cls} />)}
         </div>
-        <button type="button" onClick={toggleStill} className="absolute bottom-4 right-[max(4.5vw,20px)] z-[3] min-h-11 bg-ink/90 small px-4 text-paper! transition-colors hover:bg-clay">{still ? 'Play motion' : 'Pause motion'}</button>
+        <button type="button" onClick={toggleStill} className="absolute bottom-[calc(var(--tide)+8px)] right-[max(4.5vw,20px)] z-[3] min-h-11 bg-ink/90 small px-4 text-paper! transition-colors hover:bg-clay">{still ? 'Play motion' : 'Pause motion'}</button>
       </div>
       <canvas id="wind" className="wind" aria-hidden="true" />
+      <Tide className="inside text-paper" />
       <div className="hero-copy wrap grid12 items-end gap-y-6">
         <div className="col-span-12 text-white md:col-span-7">
           <h1 className="display"><span data-from className="inline-block">Dr. Divya</span><br /><i data-from className="inline-block">Hariharan</i></h1>
@@ -186,8 +188,9 @@ function Publications() {
     <Section id="publications" title={<>Papers and <i>publications</i></>} intro={<>Book chapters with Springer Nature, conference papers in IEEE Xplore and articles in peer-reviewed journals. Scopus records five documents and five citations as of December 2026. <a className="link" href={SCOPUS}>View the Scopus profile</a></>}>
       <div ref={tabs} role="group" aria-label="Filter publications by theme" className="noprint scroll-mt-3 flex gap-x-6 gap-y-1 max-sm:-mx-[max(4.5vw,20px)] max-sm:overflow-x-auto max-sm:px-[max(4.5vw,20px)] max-sm:[scrollbar-width:none] sm:flex-wrap">
         {FILTERS.map(([t, f], i) => (
-          <button key={t} aria-pressed={i === filter} onClick={() => pick(i)} className="min-h-11 flex-none border-b border-transparent small text-left transition-colors hover:text-ink aria-pressed:border-clay aria-pressed:text-ink">
+          <button key={t} aria-pressed={i === filter} onClick={() => pick(i)} className="min-h-11 flex-none relative small text-left transition-colors hover:text-ink aria-pressed:text-ink">
             {t} <span className="label ml-1">{P.filter(f).length}</span>
+            {i === filter && <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-clay" style={{ viewTransitionName: gliding ? 'tab-line' : undefined }} />}
           </button>
         ))}
       </div>
