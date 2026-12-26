@@ -49,7 +49,14 @@ function Header() {
         <a href="#top" className={`flex min-h-11 items-center font-serif text-[21px] font-light leading-[1.02] tracking-[-.02em] transition-colors duration-200 ${filled ? '' : 'pointer-events-none text-white'}`} tabIndex={filled ? 0 : -1} aria-hidden={!filled}>
           <span><span data-to className="inline-block origin-top-left">Dr. Divya</span> <i data-to className="inline-block origin-top-left">Hariharan</i></span>
         </a>
-        <button ref={button} className={`min-h-11 pl-5 font-medium lg:hidden ${filled ? '' : 'text-white'}`} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <button ref={button} className={`-mr-2.5 grid size-11 place-items-center transition-colors duration-200 lg:hidden ${filled ? '' : 'text-white'}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
+          {/* three lines that fold into a cross */}
+          <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+            {['M4 6h16', 'M4 12h16', 'M4 18h16'].map((d, i) => (
+              <path key={d} d={d} className={`origin-center transition duration-200 motion-reduce:transition-none ${!open ? '' : i === 1 ? 'opacity-0' : i ? '-translate-y-1.5 -rotate-45' : 'translate-y-1.5 rotate-45'}`} />
+            ))}
+          </svg>
+        </button>
         <nav id="nav" aria-label="Sections" onClick={e => { if ((e.target as Element).closest('a')) setOpen(false) }}
           className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-auto border-b border-rule bg-paper px-[max(4.5vw,20px)] pb-6 lg:static lg:flex lg:gap-[clamp(16px,2vw,30px)] lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0`}>
           {NAV.map(([id, label]) => (
