@@ -10,27 +10,20 @@
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
-      html.loading { overflow: hidden; background: #0a2734; }
+      html.loading { overflow: hidden; background: #0e3b47; }
       html.loading .stage { animation-play-state: paused; }
-      #loader { position: fixed; inset: 0; z-index: 50; --s: min(80vw, 50vh, 430px); }
-      #loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-      #loader p { position: absolute; left: 0; right: 0; top: calc(56% + var(--s) * .24); margin: 0; text-align: center; color: #f9f7f2; font: 300 clamp(26px, 7vw, 36px)/1.3 'Fraunces', Georgia, serif; letter-spacing: -.02em;
-        -webkit-mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 300% 100%;
-        animation: ink 3s 1s cubic-bezier(.4, 0, .2, 1) both; transition: opacity .9s ease-in-out; }
-      @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: translateY(10px); } to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; } }
-      #loader.done { pointer-events: none; }
-      #loader.done p { opacity: 0; transform: none; animation: none; -webkit-mask: none; mask: none; }
-      #loader.calm { transition: opacity .15s; } #loader.calm p { animation: none; -webkit-mask: none; mask: none; } #loader.calm.done { opacity: 0; }
+      #loader { position: fixed; inset: 0; z-index: 50; background: #0e3b47; transition: opacity 1.1s ease-in-out; }
+      #loader canvas { width: 100%; height: 100%; }
+      #loader.done { opacity: 0; pointer-events: none; } #loader.calm { transition-duration: .15s; }
       @media print { #loader { display: none; } }
     </style>
     <noscript><style>#loader { display: none; } html.loading { overflow: auto; }</style></noscript>
   </head>
-<body><div id="loader" role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><p>Dr. Divya <i>Hariharan</i></p></div>
+<body><div id="loader" role="status" aria-label="Loading"><canvas aria-hidden="true"></canvas></div>
     <script>
-    // Loading scene, inline so it starts before anything else has arrived. One clock drives all of it:
-    // a seed drifts down to a book afloat on the water, and a tree grows from it. Units: 240 across the scene.
+    // Loading scene, inline so it starts before anything else has arrived: a seed falls, and a tree grows from it.
     (function () {
-      var box = document.getElementById('loader'), cvs = [].slice.call(box.querySelectorAll('canvas')), ctx = cvs.map(function (v) { return v.getContext('2d') }), c = ctx[0], root = document.documentElement
+      var box = document.getElementById('loader'), cv = box.firstChild, c = cv.getContext('2d'), root = document.documentElement
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
       try { var m = localStorage.getItem('motion'); if (m) calm = m === 'off' } catch (e) {}
       if (calm) box.classList.add('calm')
@@ -38,7 +31,6 @@
       var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
       var sat = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n }
       var ease = function (n) { n = sat(n); return n * n * n * (n * (n * 6 - 15) + 10) }
-      var out = function (n) { return 1 - Math.pow(1 - sat(n), 3) }
       var sin = Math.sin, cos = Math.cos
       var LEAF = ['#2f9a92', '#8fd0c0', '#f4b63f', '#ffd97a', '#e2543f', '#f3806b', '#fdf0c4']
 
@@ -68,79 +60,24 @@
       var fit = function (x, y) { var up = sat(-y / 38); return [x * (1 + ((x < 0 ? -56 / lo : 56 / hi) - 1) * up), y * (1 + (-106 / top - 1) * up)] }
       limbs.forEach(function (p) { p.forEach(function (q) { var f = fit(q[0], q[1]); q[0] = f[0]; q[1] = f[1] }) })
       leaves.forEach(function (l) { var f = fit(l.x, l.y); l.x = f[0]; l.y = f[1] })
-      var MOON = new Path2D('M-7-17a17 17 0 1 0 20 22 14 14 0 0 1-20-22z')
-      var stars = [], flyers = []
-      for (var i = 0; i < 46; i++) stars.push([rnd(), rnd() * .5, .5 + rnd() * 1.1, rnd() * 6.3])
-      for (i = 0; i < 22; i++) flyers.push({ l: leaves[rnd() * leaves.length | 0], t: 3.9 + i * .2, v: 26 + rnd() * 22, f: rnd() * 6.3 })
-
       function size() {
         var r = Math.min(2, devicePixelRatio || 1)
-        W = innerWidth; H = innerHeight
-        cvs.forEach(function (v, i) { var q = i ? r : Math.min(r, 1.5); v.width = W * q; v.height = H * q; ctx[i].setTransform(q, 0, 0, q, 0, 0) })
-        S = Math.min(W * .8, H * .5, 430) / 240; X = W / 2; Y = H * .56
-      }
-      // One water line; every surface in the scene is cut from it.
-      function wave(x, t, k) { return (sin(x * .011 / k + t * .9) * 7 + sin(x * .019 / k - t * 1.25 + 2) * 4 + sin(x * .005 / k + t * .5) * 6) * k }
-      function water(y, t, k, fill, line) {
-        c.beginPath(); c.moveTo(-10, H + 10)
-        for (var x = -10; x <= W + 16; x += 8) c.lineTo(x, y + wave(x, t, k))
-        c.lineTo(W + 16, H + 10); c.closePath(); c.fillStyle = fill; c.fill()
-        if (line) { c.beginPath(); for (x = -10; x <= W + 16; x += 8) c.lineTo(x, y + wave(x, t, k)); c.strokeStyle = line; c.lineWidth = 1.5; c.stroke() }
+        W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0)
+        S = Math.min(W * .6 / 124, H * .42 / 114); X = W / 2; Y = H * .5 + 57 * S
       }
       function leaf(x, y, a, s, col) {
         c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, 0)
         c.quadraticCurveTo(s * .45, -s * .42, s, 0); c.quadraticCurveTo(s * .45, s * .42, 0, 0); c.fillStyle = col; c.fill(); c.restore()
       }
-      function glow(x, y, r, rgb, a) {
-        var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(.5, 'rgba(' + rgb + ',' + a * .35 + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)')
-        c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2)
-      }
-
       var LAND = 1.6
-      function draw(t, leave) {
-        var front = REACH * 1.3 * ease((t - LAND + .1) / 4), grown = sat(front / REACH), i, x, y
-        // Leaving, nothing moves away: the tree and its light fade where they stand, then the night melts into the page.
-        var stay = 1 - ease(leave / .55)
-        cvs[1].style.opacity = stay
-        cvs[0].style.opacity = cvs[2].style.opacity = 1 - ease((leave - .28) / .72)
-
-        c = ctx[0]; c.globalAlpha = 1; c.lineCap = 'round'; c.lineJoin = 'round'
-        var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#081f2b'); g.addColorStop(.55, '#0f4252'); g.addColorStop(1, '#17596a')
-        c.fillStyle = g; c.fillRect(0, 0, W, H)
-        // slow light: clouds of colour circling through the sky, and dawn on the right as the tree wakes
-        var big = Math.max(W, H), dawn = ease((t - 2) / 4)
-        glow(W * (.22 + .2 * sin(t * .42)), H * (.26 + .1 * cos(t * .55)), big * .5, '47,154,146', .34)
-        glow(W * (.72 + .18 * sin(t * .36 + 2)), H * (.16 + .12 * sin(t * .5 + 1)), big * .46, '30,96,140', .42)
-        glow(W * (.5 + .3 * sin(t * .31 + 4)), H * (.5 + .08 * cos(t * .6)), big * .36, '111,167,164', .2)
-        glow(W * (1 - .1 * dawn + .04 * sin(t * .5)), Y - H * .02, big * .55 * (.6 + .4 * dawn), '246,176,130', .5 * dawn)
-        // ribbons of northern light
-        for (var b = 0; b < 3; b++) {
-          var ry = H * (.16 + b * .085) + sin(t * .5 + b * 2) * H * .03, th = H * (.2 - b * .03)
-          var rg = c.createLinearGradient(0, ry - th * .2, 0, ry + th); rg.addColorStop(0, 'rgba(143,208,192,0)'); rg.addColorStop(.25, ['rgba(143,208,192,.13)', 'rgba(47,154,146,.17)', 'rgba(255,217,122,.07)'][b]); rg.addColorStop(1, 'rgba(47,154,146,0)')
-          c.beginPath(); for (x = -20; x <= W + 20; x += 14) c.lineTo(x, ry + wave(x * .55 + b * 300, t * 1.1 + b, 1.1) * H * .0036)
-          for (x = W + 20; x >= -20; x -= 14) c.lineTo(x, ry + th + wave(x * .45 + b * 200, t * .9 + b * 2, 1.2) * H * .0036)
-          c.closePath(); c.fillStyle = rg; c.globalAlpha = out(t / 1.6); c.fill()
-        }
-        for (i = 0; i < stars.length; i++) {
-          var s = stars[i], tw = out(t / 1.4) * (.4 + .4 * sin(t * 1.6 + s[3])); if (tw <= 0) continue
-          c.globalAlpha = tw; c.beginPath(); c.arc(((s[0] + t * .006) % 1) * W, s[1] * H + sin(t * .4 + s[3]) * 4, s[2], 0, 6.3); c.fillStyle = '#f9f7f2'; c.fill()
-        }
-        var mk = out((t - .1) / 2) * stay, mx = X - 88 * S, my = Y - (118 + mk * 16) * S
-        c.globalAlpha = 1; glow(mx, my, 64 * S, '253,240,196', .2 * mk * (1 + .15 * sin(t * 1.4)))
-        glow(X, Y - 62 * S, 150 * S, '244,182,63', .24 * grown * stay * (1 + .12 * sin(t * 1.1)))
-        c.save(); c.globalAlpha = mk; c.translate(mx, my); c.rotate(-.25 + .2 * mk + sin(t * .6) * .03); c.scale(S * .82, S * .82); c.fillStyle = '#fdf0c4'; c.fill(MOON); c.restore()
-        c.globalAlpha = 1
-
-        // water comes in under the book, and drains away again at the end
-        var sea = Y + 5 * S + (1 - out(t / 1.5)) * H * .5
-        water(sea - 7 * S, t * 1.1 + 4, .9, '#1b6676', 'rgba(143,208,192,.35)')
-
-        c = ctx[1]; c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round'
-        // ---- the book, afloat, and everything it carries
-        var q = t - LAND, dip = q > 0 ? 5 * Math.exp(-2.4 * q) * sin(7 * q) : 0
-        c.save()
-        c.translate(X, Y + (1 - out(t / 1.3)) * 40 * S + (sin(t * 1.25) * 1.7 + dip) * S); c.rotate(sin(t * .95) * .016 + (q > 0 ? .02 * Math.exp(-2 * q) * sin(6 * q) : 0)); c.scale(S, S)
-        c.globalAlpha = out(t / .9)
+      function draw(t) {
+        var front = REACH * 1.3 * ease((t - LAND + .1) / 4.2), q = t - LAND, i, x, y
+        c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round'
+        c.save(); c.translate(X, Y); c.scale(S, S)
+        // the ground: one fine line, opening from where the seed lands
+        var gw = 46 * ease((t - LAND + .5) / 2.2)
+        if (gw > 0) { c.beginPath(); c.moveTo(-gw, 0); c.lineTo(gw, 0); c.strokeStyle = 'rgba(249,247,242,.4)'; c.lineWidth = .8; c.stroke() }
+        c.beginPath(); c.rect(-200, -400, 400, 400); c.clip() // nothing shows below it
 
         // wind bends the tree more the higher it goes
         var bend = function (px, py) { var k = -py / 130; return px + (sin(t * 1.15 + py * .016) * 3.6 + sin(t * 2.1 + px * .05) * .9) * k * k * (k < 0 ? 0 : 1) }
@@ -166,41 +103,14 @@
           k = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)
           leaf(bend(l.x, l.y), l.y, l.a + (1 - k) * 1.3 + sin(t * 1.9 + l.f) * .16, l.s * k, l.c)
         }
-        for (i = 0; i < flyers.length; i++) {
-          var o = flyers[i], u = t - o.t; if (u <= 0 || u > 5) continue
-          c.globalAlpha = sat(u * 3) * sat((5 - u) / 1.5)
-          leaf(o.l.x + u * o.v + sin(u * 1.8 + o.f) * 9, o.l.y - 6 * u + sin(u * 1.3 + o.f) * 14 + u * u * 1.6, o.l.a + u * 1.3 + sin(u * 2 + o.f), o.l.s * (.55 + .45 * Math.abs(cos(u * 1.7 + o.f))), o.l.c)
-        }
-        c.globalAlpha = out(t / .9)
-
-        // pages lift like a breath
-        var w = 74 * out((t - .05) / 1.2), air = 13 + sin(t * 1.25 + .6) * 1.1
-        c.fillStyle = '#b85d3b'; c.beginPath(); c.moveTo(-w - 5, -3); c.quadraticCurveTo(-w * .45, -air - 2, 0, 5); c.quadraticCurveTo(w * .45, -air - 2, w + 5, -3); c.lineTo(w + 5, 5); c.quadraticCurveTo(w * .45, -air + 7, 0, 13); c.quadraticCurveTo(-w * .45, -air + 7, -w - 5, 5); c.fill()
-        ;[[-1, '#f9f7f2'], [1, '#ebe3d3']].forEach(function (s) {
-          c.fillStyle = s[1]; c.beginPath(); c.moveTo(0, 3); c.quadraticCurveTo(s[0] * w * .45, -air - 8, s[0] * w, -8); c.lineTo(s[0] * w, 0); c.quadraticCurveTo(s[0] * w * .45, -air + 1, 0, 10); c.fill()
-          c.strokeStyle = 'rgba(23,89,106,.22)'; c.lineWidth = .8; c.beginPath(); c.moveTo(s[0] * w * .16, 2.4); c.quadraticCurveTo(s[0] * w * .5, -air + 1.5, s[0] * w * .92, -3.6); c.stroke()
-        })
-
-        // ---- the seed swings down like a feather, trailing light
-        var fall = function (tt) { var k = sat((tt - .1) / (LAND - .1)); return [sin(k * 8.2) * 30 * Math.pow(1 - k, .8), -190 + 188 * Math.pow(k, 1.45), cos(k * 8.2) * .9 * (1 - k)] }
-        for (i = 13; i > 0; i--) { var tt = t - i * .035, v = fall(tt); if (tt < .1 || tt > LAND) continue; c.globalAlpha = (1 - i / 14) * .5; c.beginPath(); c.arc(v[0], v[1], 2.6 * (1 - i / 14), 0, 6.3); c.fillStyle = '#ffd97a'; c.fill() }
-        var sk = sat((t - .1) * 4) * (1 - ease((q - .15) / .8))
+        // the seed swings down like a feather and gives itself to the shoot
+        var sk = sat((t - .1) * 3) * (1 - ease((q - .15) / .8))
         if (sk > 0) {
-          v = fall(t); c.globalAlpha = 1; glow(v[0], v[1], 26, '255,217,122', .5 * sk)
-          c.save(); c.translate(v[0], v[1]); c.rotate(v[2]); c.scale(sk, sk); c.beginPath(); c.moveTo(0, -7); c.bezierCurveTo(5.5, -2, 5, 6, 0, 6.5); c.bezierCurveTo(-5, 6, -5.5, -2, 0, -7); c.fillStyle = '#f4b63f'; c.fill(); c.restore()
+          var n0 = sat((t - .1) / (LAND - .1)), sw = Math.pow(1 - n0, .8)
+          c.save(); c.translate(sin(n0 * 8.2) * 22 * sw, -120 + 114 * Math.pow(n0, 1.45)); c.rotate(cos(n0 * 8.2) * .9 * (1 - n0)); c.scale(sk, sk)
+          c.beginPath(); c.moveTo(0, -7); c.bezierCurveTo(5.5, -2, 5, 6, 0, 6.5); c.bezierCurveTo(-5, 6, -5.5, -2, 0, -7); c.fillStyle = '#f4b63f'; c.fill(); c.restore()
         }
-        // its landing opens in rings
-        for (i = 0; i < 3; i++) { u = (q - i * .2) / 1.7; if (u <= 0 || u >= 1) continue; c.globalAlpha = (1 - u) * (1 - u) * .7; c.beginPath(); c.ellipse(0, 3, 10 + 120 * out(u), (10 + 120 * out(u)) * .2, 0, 0, 6.3); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.4 * (1 - u) + .3; c.stroke() }
-        c.restore(); c.globalAlpha = 1
-
-        c = ctx[2]; c.clearRect(0, 0, W, H); c.lineCap = 'round'
-        water(sea + 10 * S, t * 1.3, 1, '#155062', 'rgba(143,208,192,.6)')
-        // the tree's light, broken on the water
-        for (i = 0; i < 8; i++) { var len = (62 - i * 5) * S * grown * (.55 + .45 * sin(t * 1.6 + i * 1.9)); y = sea + (22 + i * 5.5) * S; c.globalAlpha = .2 * grown * stay * (1 - i / 9); c.beginPath(); c.moveTo(X - len + sin(t * 1.2 + i) * 8, y); c.lineTo(X + len + sin(t * 1.2 + i) * 8, y); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.6; c.stroke() }
-        c.globalAlpha = 1
-        water(sea + H * .2, t * 1.15 + 9, 1.25, 'rgba(14,59,71,.55)', 'rgba(143,208,192,.28)')
-        water(sea + H * .31, t + 15, 1.5, 'rgba(10,39,52,.5)', 'rgba(143,208,192,.18)')
-
+        c.restore()
       }
 
       var t = 0, last = 0, gone = 0, told = false, grownUp
@@ -208,10 +118,10 @@
       function frame(now) {
         // A busy moment slows the scene for an instant instead of making it jump.
         var dt = Math.min(.034, last ? (now - last) / 1000 : .016); last = now; t += dt
-        if (t > 6.4) grownUp()
-        if (told) gone += dt / 2.3
+        if (t > 6) grownUp()
+        if (told) gone += dt / 1.2
         if (gone >= 1) return box.remove()
-        draw(t, gone)
+        draw(t)
         requestAnimationFrame(frame)
       }
       function leave() {
@@ -219,8 +129,8 @@
         told = true; box.classList.add('done'); root.classList.remove('loading')
         if (calm) setTimeout(function () { box.remove() }, 200)
       }
-      size(); addEventListener('resize', function () { size(); if (calm) draw(8, 0) })
-      if (calm) { draw(8, 0); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
+      size(); addEventListener('resize', function () { size(); if (calm) draw(8) })
+      if (calm) { draw(8); setTimeout(grownUp, 300) } else requestAnimationFrame(frame)
       box.addEventListener('click', leave)
       setTimeout(leave, 13000) // whatever happens, the page is never held back
       window.loadingScene = { ready: ready, leave: leave, draw: draw }
